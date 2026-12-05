@@ -72,7 +72,7 @@ export default function RevealImage({
               loading={loading}
               className={`w-full h-full object-cover object-top ${
                 hoverZoom
-                  ? 'transition-transform duration-[400ms] ease-out group-hover:scale-[1.04]'
+                  ? 'origin-[50%_35%] transition-transform duration-[400ms] ease-out group-hover:scale-[1.04]'
                   : ''
               } ${imgClassName}`}
             />

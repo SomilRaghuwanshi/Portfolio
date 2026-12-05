@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export const HALFTONE_OVERLAY = false;
 
@@ -26,6 +26,14 @@ export default function HeroParticleCanvas({
   const isVisibleRef = useRef(true);
   const [imgLoaded, setImgLoaded] = useState(false);
   const [photoOpacity, setPhotoOpacity] = useState(isMotionDisabled ? 1 : 0);
+
+  // Subtle GPU-only spring hover animation (scale + micro cursor parallax, zero filters/glows)
+  const hoverScaleTarget = useMotionValue(1);
+  const hoverXTarget = useMotionValue(0);
+  const hoverYTarget = useMotionValue(0);
+  const hoverScale = useSpring(hoverScaleTarget, { stiffness: 180, damping: 24, mass: 0.6 });
+  const hoverX = useSpring(hoverXTarget, { stiffness: 180, damping: 24, mass: 0.6 });
+  const hoverY = useSpring(hoverYTarget, { stiffness: 180, damping: 24, mass: 0.6 });
 
   // Immediately show static photo when MOTION OFF or reduced-motion
   useEffect(() => {
@@ -305,15 +313,28 @@ export default function HeroParticleCanvas({
   const handleMouseMove = (e) => {
     if (isMotionDisabled || !stageRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
+    const relX = e.clientX - rect.left;
+    const relY = e.clientY - rect.top;
     pointerRef.current = {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+      x: relX,
+      y: relY,
       active: true,
     };
+
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const nx = (relX / rect.width - 0.5) * 2;
+      const ny = (relY / rect.height - 0.5) * 2;
+      hoverScaleTarget.set(1.035);
+      hoverXTarget.set(nx * 5);
+      hoverYTarget.set(ny * 4);
+    }
   };
 
   const handleMouseLeave = () => {
     pointerRef.current.active = false;
+    hoverScaleTarget.set(1);
+    hoverXTarget.set(0);
+    hoverYTarget.set(0);
   };
 
   return (
@@ -325,7 +346,7 @@ export default function HeroParticleCanvas({
       className="relative w-[min(92vw,460px)] sm:w-[min(60vh,576px)] lg:w-[min(62vh,620px)] aspect-[1/0.95] mx-auto overflow-hidden select-none will-change-transform"
     >
       {/* Real Untouched Portrait (always in DOM for instant fallback & final crisp state) */}
-      <img
+      <motion.img
         src={src}
         alt={alt}
         loading="eager"
@@ -333,9 +354,13 @@ export default function HeroParticleCanvas({
         onLoad={() => setImgLoaded(true)}
         style={{
           opacity: isMotionDisabled ? 1 : photoOpacity,
+          scale: isMotionDisabled ? 1 : hoverScale,
+          x: isMotionDisabled ? 0 : hoverX,
+          y: isMotionDisabled ? 0 : hoverY,
+          transformOrigin: '50% 35%',
           transition: isMotionDisabled ? 'none' : 'opacity 180ms linear',
         }}
-        className="w-full h-full object-cover object-top portrait-fade-mask"
+        className="w-full h-full object-cover object-top portrait-fade-mask will-change-transform"
       />
 
       {/* Optional subtle halftone overlay (default false) */}

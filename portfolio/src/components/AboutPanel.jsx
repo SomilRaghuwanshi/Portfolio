@@ -9,10 +9,11 @@ export default function AboutPanel() {
     <div className="space-y-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Second untouched crop of the same portrait (top ~71%, sparkle mark hidden) */}
-        <div className="lg:col-span-4 flex justify-center lg:justify-start">
+        <div className="group lg:col-span-4 flex justify-center lg:justify-start">
           <RevealImage
             src={heroPortrait}
             alt={SITE_CONTENT.hero.portraitAlt}
+            hoverZoom
             className="w-full max-w-[280px] aspect-[1/0.95] portrait-fade-mask"
             imgClassName="select-none"
           />
