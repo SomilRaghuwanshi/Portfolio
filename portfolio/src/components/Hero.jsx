@@ -150,9 +150,9 @@ export default function Hero({ onJumpToSection }) {
         )}
 
         {/* Main Centered Editorial Stage */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-3 pb-5 text-center">
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-1 pb-3 text-center">
           {/* 1. Portrait (back layer) + Dot Wave (middle layer) + Right-side Identity Stack */}
-          <div className="relative z-0 w-full flex flex-col items-center justify-center mb-6 lg:mb-0">
+          <div className="relative z-0 w-full flex flex-col items-center justify-center mb-4 lg:mb-0">
             <HeroParticleCanvas
               src={heroPortrait}
               alt={hero.portraitAlt}
@@ -175,7 +175,7 @@ export default function Hero({ onJumpToSection }) {
               <motion.ul
                 aria-label="Core disciplines"
                 style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
-                className="relative z-20 mt-4 lg:mt-0 flex flex-wrap justify-center gap-x-4 gap-y-2 lg:absolute lg:right-0 lg:top-[38%] lg:-translate-y-1/2 lg:flex-col lg:items-end lg:text-right lg:gap-3.5 lg:pr-5 will-change-transform"
+                className="relative z-20 mt-2 mb-1 lg:my-0 flex flex-wrap justify-center gap-2 lg:absolute lg:right-0 lg:top-[34%] lg:-translate-y-1/2 lg:flex-col lg:items-end lg:text-right lg:gap-3.5 lg:pr-5 will-change-transform"
               >
                 {/* Delicate vertical horizon spine linking the 3 disciplines on desktop */}
                 <span
@@ -187,13 +187,13 @@ export default function Hero({ onJumpToSection }) {
                   <motion.li
                     key={role}
                     {...enterUp(0.58 + idx * 0.14)}
-                    className="group relative flex items-center gap-2.5 lg:flex-row-reverse rounded-full px-3 py-1.5 lg:px-4 lg:py-2 border border-white/[0.04] lg:border-transparent bg-white/[0.02] lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none hover:border-[#F25943]/25 hover:bg-[#F25943]/[0.06] lg:hover:-translate-x-1.5 transition-all duration-300"
+                    className="group relative flex items-center gap-2 lg:flex-row-reverse rounded-full px-2.5 py-1 lg:px-4 lg:py-2 border border-white/[0.04] lg:border-transparent bg-white/[0.02] lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none hover:border-[#F25943]/25 hover:bg-[#F25943]/[0.06] lg:hover:-translate-x-1.5 transition-all duration-300"
                   >
                     <span
                       aria-hidden="true"
                       className="w-1.5 h-1.5 rounded-full bg-[#F25943] shadow-[0_0_12px_rgba(242,89,67,0.7)] flex-shrink-0 transition-transform duration-300 group-hover:scale-125"
                     />
-                    <span className="font-heading text-xs sm:text-sm lg:text-lg xl:text-[1.3rem] font-medium tracking-[-0.01em] whitespace-nowrap bg-gradient-to-r from-[#FF7D54] via-[#F25943] to-[#E8423F] bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(242,89,67,0.18)]">
+                    <span className="font-heading text-[11px] sm:text-sm lg:text-lg xl:text-[1.3rem] font-medium tracking-[-0.01em] whitespace-nowrap bg-gradient-to-r from-[#FF7D54] via-[#F25943] to-[#E8423F] bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(242,89,67,0.18)]">
                       {role}
                     </span>
                   </motion.li>
@@ -202,10 +202,10 @@ export default function Hero({ onJumpToSection }) {
             )}
           </div>
 
-          {/* 2. Eyebrow overlapping bottom of portrait */}
+          {/* 2. Eyebrow overlapping bottom edge of enlarged portrait on desktop; cleanly spaced below pills on mobile */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
-            className="-mt-6 sm:-mt-8 relative z-20 will-change-transform"
+            className="mt-1 lg:-mt-12 relative z-20 will-change-transform"
           >
             <motion.p
               {...enterUp(0.35)}
@@ -215,14 +215,14 @@ export default function Hero({ onJumpToSection }) {
             </motion.p>
           </motion.div>
 
-          {/* 3. Name (front layer, single line >= 640px/1024px, wraps to 2 lines on mobile) */}
+          {/* 3. Name (front layer, scaled +12% larger, wraps cleanly on narrow mobile) */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: nameY, opacity: nameOpacity }}
-            className="relative z-20 mt-2 sm:mt-3 will-change-transform"
+            className="relative z-20 mt-1.5 sm:mt-2 will-change-transform"
           >
             <motion.h1
               {...enterUp(0.55)}
-              className="font-normal text-ink tracking-[0.005em] leading-[0.95] text-[clamp(3rem,9.8vw,8.2rem)] sm:whitespace-nowrap [font-synthesis:none]"
+              className="font-normal text-ink tracking-[0.005em] leading-[0.94] text-[clamp(3.3rem,9.5vw,9.2rem)] sm:whitespace-nowrap [font-synthesis:none]"
             >
               <Display className="block sm:inline">{hero.firstName}</Display>{' '}
               <em className="block sm:inline font-serif italic font-normal">{hero.lastName}</em>
@@ -232,7 +232,7 @@ export default function Hero({ onJumpToSection }) {
           {/* 4. Tagline + 5. Actions */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: bodyY, opacity: bodyOpacity }}
-            className="relative z-20 mt-4 sm:mt-5 flex flex-col items-center will-change-transform"
+            className="relative z-20 mt-3 sm:mt-4 flex flex-col items-center will-change-transform"
           >
             <motion.p
               {...enterUp(0.75)}
@@ -243,7 +243,7 @@ export default function Hero({ onJumpToSection }) {
 
             <motion.div
               {...enterUp(0.95)}
-              className="mt-6 flex flex-wrap items-center justify-center gap-5 sm:gap-7"
+              className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-5 sm:gap-7"
             >
               <button
                 ref={magneticExplore.ref}
@@ -282,7 +282,7 @@ export default function Hero({ onJumpToSection }) {
           {/* 6. Spaced Caption */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: captionY, opacity: captionOpacity }}
-            className="relative z-20 mt-6 will-change-transform"
+            className="relative z-20 mt-4 sm:mt-5 will-change-transform"
           >
             <motion.p
               {...enterUp(1.12)}

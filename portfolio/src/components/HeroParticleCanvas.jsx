@@ -322,7 +322,7 @@ export default function HeroParticleCanvas({
       style={isMotionDisabled ? undefined : photoParallaxStyle}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-[min(84vw,320px)] sm:w-[min(46vh,400px)] lg:w-[min(48vh,430px)] aspect-[1/0.95] mx-auto overflow-hidden select-none will-change-transform"
+      className="relative w-[min(88vw,384px)] sm:w-[min(50vh,480px)] lg:w-[min(52vh,516px)] aspect-[1/0.95] mx-auto overflow-hidden select-none will-change-transform"
     >
       {/* Real Untouched Portrait (always in DOM for instant fallback & final crisp state) */}
       <img
