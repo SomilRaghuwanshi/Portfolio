@@ -1,0 +1,84 @@
+import { useEffect, useRef, useState } from 'react';
+import { useInView } from 'framer-motion';
+import { SITE_CONTENT } from '../data/content';
+import SectionTitle from './SectionTitle';
+import { usePortfolioMotion } from '../context/MotionContext';
+
+function BigStat({ prefix = '', value, decimals = 0, displaySuffix = '', caption }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.35 });
+  const { isMotionDisabled } = usePortfolioMotion();
+  const [current, setCurrent] = useState(isMotionDisabled ? value : 0);
+
+  useEffect(() => {
+    if (isMotionDisabled) {
+      setCurrent(value);
+      return undefined;
+    }
+    if (!inView) return undefined;
+
+    let rafId;
+    const duration = 950;
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setCurrent(value * eased);
+      if (p < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setCurrent(value);
+      }
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [inView, value, isMotionDisabled]);
+
+  const formatted =
+    decimals > 0
+      ? current.toFixed(decimals)
+      : Math.round(current).toLocaleString('en-US');
+
+  return (
+    <div
+      ref={ref}
+      className="bg-surface border border-hairline rounded-sm p-6 sm:p-8 flex flex-col justify-between"
+    >
+      <div className="font-serif text-4xl sm:text-5xl lg:text-[3.25rem] font-normal leading-none tracking-tight text-ink tabular-nums">
+        {prefix && <span className="text-coral">{prefix}</span>}
+        {formatted}
+        {displaySuffix && <span className="text-coral">{displaySuffix}</span>}
+      </div>
+      <p className="text-xs sm:text-sm text-muted mt-3">{caption}</p>
+    </div>
+  );
+}
+
+export default function MultipliedStats() {
+  const { eyebrow, headlineLead, headlineItalic, stats } = SITE_CONTENT.narrative.multiplied;
+
+  return (
+    <section className="border-b border-hairline bg-void py-20 sm:py-28">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+        <SectionTitle
+          eyebrow={eyebrow}
+          headlineLead={headlineLead}
+          headlineItalic={headlineItalic}
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {stats.map((item) => (
+            <BigStat
+              key={item.caption}
+              prefix={item.prefix || ''}
+              value={item.value}
+              decimals={item.decimals || 0}
+              displaySuffix={item.displaySuffix || ''}
+              caption={item.caption}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

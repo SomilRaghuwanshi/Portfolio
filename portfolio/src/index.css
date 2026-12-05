@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Cravelo';
+  src: url('/fonts/Cravelo-DEMO.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: 'Cravelo', 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-serif-fallback: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: #0A0A0A;
+    color: #F2F2F2;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #262626 #0A0A0A;
+  }
+
+  body {
+    background-color: #0A0A0A;
+    color: #F2F2F2;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0A0A;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #222222;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #333333;
+  }
+}
+
+.font-cravelo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+}
+
+/* Soft CSS radial vignette mask for untouched B&W hero portrait */
+.portrait-fade-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 68% 72% at 50% 44%,
+    #000 42%,
+    rgba(0, 0, 0, 0.65) 66%,
+    transparent 94%
+  );
+  mask-image: radial-gradient(
+    ellipse 68% 72% at 50% 44%,
+    #000 42%,
+    rgba(0, 0, 0, 0.65) 66%,
+    transparent 94%
+  );
+}
+
+/* Slow outlined keyword marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-group:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-outlined {
+  color: transparent;
+  -webkit-text-stroke: 1px #2E2E2E;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

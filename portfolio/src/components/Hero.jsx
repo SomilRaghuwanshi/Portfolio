@@ -1,0 +1,285 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  motion,
+  useInView,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
+import heroPortrait from '../assets/hero-portrait.jpg';
+import { SITE_CONTENT } from '../data/content';
+import { usePortfolioMotion } from '../context/MotionContext';
+import HeroParticleCanvas from './HeroParticleCanvas';
+import Display from './Display';
+
+function StripStat({ value, suffix = '', label }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.25 });
+  const { isMotionDisabled } = usePortfolioMotion();
+  const [count, setCount] = useState(isMotionDisabled ? value : 0);
+
+  useEffect(() => {
+    if (isMotionDisabled) {
+      setCount(value);
+      return undefined;
+    }
+    if (!inView) return undefined;
+
+    let rafId;
+    const duration = 950;
+    const start = performance.now();
+
+    const step = (now) => {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setCount(Math.round(value * eased));
+      if (p < 1) rafId = requestAnimationFrame(step);
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [inView, value, isMotionDisabled]);
+
+  return (
+    <div ref={ref} className="px-5 sm:px-8 py-5 sm:py-6 flex flex-col justify-between">
+      <div className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] leading-none text-ink tabular-nums">
+        {count.toLocaleString('en-US')}
+        {suffix && <span className="text-coral">{suffix}</span>}
+      </div>
+      <p className="text-[11px] sm:text-xs text-muted mt-2 leading-snug max-w-[26ch]">
+        {label}
+      </p>
+    </div>
+  );
+}
+
+export default function Hero({ onJumpToSection }) {
+  const { hero } = SITE_CONTENT;
+  const { isMotionDisabled } = usePortfolioMotion();
+  const heroRef = useRef(null);
+  const scrollProgressRef = useRef(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
+
+  // Layered scroll parallax across 150vh sticky hero
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    scrollProgressRef.current = latest;
+  });
+
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.5,
+  });
+
+  const m = isMobile ? 0.5 : 1;
+
+  // 1. Portrait (back layer): slow 0.3x drift, slight scale 1 -> 0.96, fades out by 78%
+  const portraitY = useTransform(smooth, [0, 1], [0, -45 * m]);
+  const portraitScale = useTransform(smooth, [0, 1], [1, 0.96]);
+  const portraitOpacity = useTransform(smooth, [0, 0.65, 0.82], [1, 0.9, 0]);
+
+  // 2. Dot wave (middle layer): 0.6x drift + horizontal flow (+40px desktop, 0 mobile)
+  const waveY = useTransform(smooth, [0, 1], [0, -85 * m]);
+  const waveX = useTransform(smooth, [0, 1], [0, isMobile ? 0 : 40]);
+
+  // 3. Name (front layer): faster 1.15x slide up overlapping portrait as user scrolls
+  const nameY = useTransform(smooth, [0, 1], [0, -170 * m]);
+  const nameOpacity = useTransform(smooth, [0, 0.55, 0.88], [1, 1, 0]);
+
+  // 4. Eyebrow, tagline, buttons, caption: staggered 1.05x to 1.28x
+  const eyebrowY = useTransform(smooth, [0, 1], [0, -145 * m]);
+  const eyebrowOpacity = useTransform(smooth, [0, 0.5, 0.82], [1, 0.85, 0]);
+
+  const bodyY = useTransform(smooth, [0, 1], [0, -190 * m]);
+  const bodyOpacity = useTransform(smooth, [0, 0.52, 0.85], [1, 0.85, 0]);
+
+  const captionY = useTransform(smooth, [0, 1], [0, -210 * m]);
+  const captionOpacity = useTransform(smooth, [0, 0.48, 0.8], [1, 0.75, 0]);
+
+  // 5. Stats strip: rises from below at 1.0x and overlaps bottom of hero
+  const statsY = useTransform(smooth, [0, 0.4, 1], [isMobile ? 20 : 40, 0, -70 * m]);
+
+  const handleResolved = useCallback(() => {}, []);
+
+  // Staggered entrance sequence (180ms apart)
+  const enterUp = (delay) =>
+    isMotionDisabled
+      ? {}
+      : {
+          initial: { opacity: 0, y: 16 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] },
+        };
+
+  return (
+    <section
+      id="home"
+      ref={heroRef}
+      className={`relative bg-void border-b border-hairline ${
+        isMotionDisabled ? '' : 'min-h-[145vh]'
+      }`}
+    >
+      <div
+        className={`${
+          isMotionDisabled
+            ? 'relative flex flex-col justify-between min-h-[calc(100vh-4rem)]'
+            : 'sticky top-16 min-h-[calc(100vh-4rem)] flex flex-col justify-between overflow-hidden'
+        }`}
+      >
+        {/* Main Centered Editorial Stage */}
+        <div className="flex-1 flex flex-col items-center justify-center max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-3 pb-5 text-center">
+          {/* 1. Portrait (back layer) + Dot Wave (middle layer) */}
+          <div className="relative z-0 w-full flex justify-center">
+            <HeroParticleCanvas
+              src={heroPortrait}
+              alt={hero.portraitAlt}
+              isMotionDisabled={isMotionDisabled}
+              scrollProgressRef={scrollProgressRef}
+              onResolved={handleResolved}
+              photoParallaxStyle={{
+                y: portraitY,
+                scale: portraitScale,
+                opacity: portraitOpacity,
+              }}
+              waveParallaxStyle={{
+                y: waveY,
+                x: waveX,
+              }}
+            />
+          </div>
+
+          {/* 2. Eyebrow overlapping bottom of portrait */}
+          <motion.div
+            style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
+            className="-mt-6 sm:-mt-8 relative z-20 will-change-transform"
+          >
+            <motion.p
+              {...enterUp(0.35)}
+              className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.22em] uppercase text-muted"
+            >
+              {hero.eyebrow}
+            </motion.p>
+          </motion.div>
+
+          {/* 3. Name (front layer, single line >= 640px/1024px, wraps to 2 lines on mobile) */}
+          <motion.div
+            style={isMotionDisabled ? undefined : { y: nameY, opacity: nameOpacity }}
+            className="relative z-20 mt-2 sm:mt-3 will-change-transform"
+          >
+            <motion.h1
+              {...enterUp(0.55)}
+              className="font-normal text-ink tracking-[0.005em] leading-[0.95] text-[clamp(3rem,9.8vw,8.2rem)] sm:whitespace-nowrap [font-synthesis:none]"
+            >
+              <Display className="block sm:inline">{hero.firstName}</Display>{' '}
+              <em className="block sm:inline font-serif italic font-normal">{hero.lastName}</em>
+            </motion.h1>
+          </motion.div>
+
+          {/* 4. Tagline + 5. Actions */}
+          <motion.div
+            style={isMotionDisabled ? undefined : { y: bodyY, opacity: bodyOpacity }}
+            className="relative z-20 mt-4 sm:mt-5 flex flex-col items-center will-change-transform"
+          >
+            <motion.p
+              {...enterUp(0.75)}
+              className="font-sans text-xs sm:text-sm text-muted leading-relaxed max-w-[44ch]"
+            >
+              {hero.tagline}
+            </motion.p>
+
+            <motion.div
+              {...enterUp(0.95)}
+              className="mt-6 flex flex-wrap items-center justify-center gap-5 sm:gap-7"
+            >
+              <button
+                type="button"
+                onClick={() =>
+                  onJumpToSection(hero.primaryCta.targetAccordion, hero.primaryCta.targetSection)
+                }
+                className="px-6 py-2.5 rounded-full bg-[#0B0B0B] border border-[#333333] hover:border-coral text-ink text-xs sm:text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+              >
+                {hero.primaryCta.label} ↓
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  onJumpToSection(
+                    hero.secondaryCta.targetAccordion,
+                    hero.secondaryCta.targetSection
+                  )
+                }
+                className="group inline-flex items-center gap-1.5 text-xs sm:text-sm text-ink hover:text-coral border-b border-hairline hover:border-coral pb-0.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+              >
+                <span>{hero.secondaryCta.label}</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-coral"
+                >
+                  ↗
+                </span>
+              </button>
+            </motion.div>
+          </motion.div>
+
+          {/* 6. Spaced Caption */}
+          <motion.div
+            style={isMotionDisabled ? undefined : { y: captionY, opacity: captionOpacity }}
+            className="relative z-20 mt-6 will-change-transform"
+          >
+            <motion.p
+              {...enterUp(1.12)}
+              className="font-mono text-[10px] tracking-[0.14em] sm:tracking-[0.22em] uppercase text-muted"
+            >
+              {hero.caption}
+            </motion.p>
+          </motion.div>
+        </div>
+
+        {/* 7. Bottom Stats Strip */}
+        <motion.div
+          style={isMotionDisabled ? undefined : { y: statsY }}
+          className="relative z-30 w-full bg-canvas border-t border-hairline will-change-transform"
+        >
+          <motion.div
+            {...enterUp(1.28)}
+            className="max-w-[1280px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-hairline"
+          >
+            {hero.stats.map((stat) => (
+              <StripStat
+                key={stat.label}
+                value={stat.value}
+                suffix={stat.suffix}
+                label={stat.label}
+              />
+            ))}
+
+            <div className="px-5 sm:px-8 py-5 sm:py-6 flex flex-col justify-center">
+              {hero.statsClosing.map((line) => (
+                <span
+                  key={line}
+                  className="font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-muted leading-relaxed"
+                >
+                  {line}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

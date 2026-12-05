@@ -1,0 +1,78 @@
+import { Download, ExternalLink, FileText } from 'lucide-react';
+import { SITE_CONTENT } from '../data/content';
+
+export default function ResumePanel() {
+  const { pdfPath, downloadFilename, lastUpdated } = SITE_CONTENT.sections.resume;
+  const previewSrc = `${pdfPath}#page=1&view=FitH`;
+
+  return (
+    <div className="space-y-6">
+      {/* Resume PDF Preview Card */}
+      <div className="bg-surface border border-hairline rounded-sm overflow-hidden">
+        <div className="px-4 py-3 border-b border-hairline flex items-center justify-between gap-2 bg-canvas/60">
+          <div className="flex items-center gap-2 min-w-0">
+            <FileText className="w-4 h-4 text-coral flex-shrink-0" aria-hidden="true" />
+            <span className="font-mono text-xs text-ink truncate">{downloadFilename}</span>
+          </div>
+          <span className="font-mono text-[11px] text-muted flex-shrink-0">PDF Preview</span>
+        </div>
+
+        {/* Desktop / Supported Browser Inline PDF Preview */}
+        <div className="hidden sm:block w-full h-[520px] bg-[#0D0D0D]">
+          <object
+            data={previewSrc}
+            type="application/pdf"
+            aria-label="Resume PDF preview"
+            className="w-full h-full"
+          >
+            <div className="h-full flex flex-col items-center justify-center p-6 text-center gap-3">
+              <FileText className="w-8 h-8 text-muted" aria-hidden="true" />
+              <p className="text-sm text-ink">
+                Inline PDF preview is unavailable in this browser.
+              </p>
+              <p className="text-xs text-muted max-w-md">
+                Use the buttons below to download the PDF or open it in a new tab.
+              </p>
+            </div>
+          </object>
+        </div>
+
+        {/* Mobile Fallback Card */}
+        <div className="sm:hidden p-6 text-center space-y-2 bg-[#0D0D0D]">
+          <FileText className="w-7 h-7 text-coral mx-auto" aria-hidden="true" />
+          <p className="text-sm text-ink font-medium">Resume PDF Ready</p>
+          <p className="text-xs text-muted">
+            Mobile browsers do not reliably embed inline PDFs. Tap &ldquo;View in new tab&rdquo; or
+            &ldquo;Download Resume (PDF)&rdquo; below.
+          </p>
+        </div>
+      </div>
+
+      {/* Action Buttons & Last Updated */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-3.5">
+          <a
+            href={pdfPath}
+            download={downloadFilename}
+            className="inline-flex items-center gap-2 px-5 py-3 bg-coral hover:bg-[#d63835] text-white text-xs sm:text-sm font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+          >
+            <Download className="w-4 h-4" aria-hidden="true" />
+            <span>Download Resume (PDF)</span>
+          </a>
+
+          <a
+            href={pdfPath}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-3 border border-hairline hover:border-coral text-ink text-xs sm:text-sm font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+          >
+            <span>View in new tab</span>
+            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <p className="font-mono text-xs text-muted">Last updated: {lastUpdated}</p>
+      </div>
+    </div>
+  );
+}

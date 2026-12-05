@@ -1,0 +1,207 @@
+import { useEffect, useState } from 'react';
+import { Github, Linkedin, Mail, Menu, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import AsteriskLogo from './AsteriskLogo';
+import { SITE_CONTENT } from '../data/content';
+import { usePortfolioMotion } from '../context/MotionContext';
+
+export default function Navbar({ activeNav, onNavigate }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { motionEnabled, toggleMotion } = usePortfolioMotion();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleLinkClick = (e, item) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    onNavigate(item);
+  };
+
+  return (
+    <header
+      className={`sticky top-0 z-50 transition-colors duration-300 ${
+        scrolled
+          ? 'bg-canvas/85 backdrop-blur-md border-b border-hairline'
+          : 'bg-transparent border-b border-transparent'
+      }`}
+    >
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 grid grid-cols-2 lg:grid-cols-3 items-center">
+        {/* Left: Minimal text nav links (Desktop) */}
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5">
+          {SITE_CONTENT.navLinks.map((item) => {
+            const isActive = activeNav === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => handleLinkClick(e, item)}
+                className={`whitespace-nowrap text-xs uppercase tracking-[0.08em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm py-1 ${
+                  isActive ? 'text-coral font-medium' : 'text-muted hover:text-ink'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Center: Asterisk mark (Left on mobile, Dead-center on desktop) */}
+        <div className="flex items-center lg:justify-center">
+          <a
+            href="#home"
+            aria-label="Back to top"
+            onClick={(e) => handleLinkClick(e, { id: 'home', accordionKey: null })}
+            className="inline-flex items-center justify-center p-1.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral transition-transform duration-200 hover:scale-110"
+          >
+            <AsteriskLogo className="w-5 h-5" />
+          </a>
+        </div>
+
+        {/* Right: Motion Toggle + Small Social Icons + Mobile Hamburger */}
+        <div className="flex items-center justify-end gap-3 sm:gap-4">
+          <button
+            type="button"
+            onClick={toggleMotion}
+            aria-pressed={!motionEnabled}
+            aria-label={motionEnabled ? 'Turn animations off' : 'Turn animations on'}
+            className={`hidden sm:inline-flex items-center px-2 py-1 border rounded-sm font-mono text-[10px] tracking-[0.08em] uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+              motionEnabled
+                ? 'border-hairline text-muted hover:text-ink hover:border-coral/60'
+                : 'border-coral text-coral bg-coral/10'
+            }`}
+          >
+            {motionEnabled ? 'MOTION ON' : 'MOTION OFF'}
+          </button>
+
+          <div className="hidden sm:flex items-center gap-3.5">
+            <a
+              href={SITE_CONTENT.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="text-muted hover:text-coral transition-colors duration-200 p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+            >
+              <Github className="w-4 h-4" />
+            </a>
+            <a
+              href={SITE_CONTENT.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              className="text-muted hover:text-coral transition-colors duration-200 p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+            >
+              <Linkedin className="w-4 h-4" />
+            </a>
+            <a
+              href={`mailto:${SITE_CONTENT.socials.email}`}
+              aria-label="Send email"
+              className="text-muted hover:text-coral transition-colors duration-200 p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+            >
+              <Mail className="w-4 h-4" />
+            </a>
+          </div>
+
+          <button
+            type="button"
+            className="lg:hidden inline-flex items-center justify-center p-2 text-ink hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-panel"
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Dropdown Navigation */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            id="mobile-nav-panel"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:hidden overflow-hidden bg-canvas/95 backdrop-blur-md border-b border-hairline"
+          >
+            <div className="px-5 py-5 flex flex-col gap-3">
+              {SITE_CONTENT.navLinks.map((item) => {
+                const isActive = activeNav === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={(e) => handleLinkClick(e, item)}
+                    className={`py-2 text-sm uppercase tracking-[0.08em] border-b border-hairline/60 last:border-none transition-colors ${
+                      isActive ? 'text-coral font-medium' : 'text-ink hover:text-coral'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+
+              <div className="flex items-center justify-between gap-4 pt-2">
+                <div className="flex items-center gap-5">
+                  <a
+                    href={SITE_CONTENT.socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    className="text-muted hover:text-coral transition-colors"
+                  >
+                    <Github className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={SITE_CONTENT.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    className="text-muted hover:text-coral transition-colors"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={`mailto:${SITE_CONTENT.socials.email}`}
+                    aria-label="Email"
+                    className="text-muted hover:text-coral transition-colors"
+                  >
+                    <Mail className="w-4 h-4" />
+                  </a>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={toggleMotion}
+                  aria-pressed={!motionEnabled}
+                  className={`px-2.5 py-1 border rounded-sm font-mono text-[10px] tracking-[0.08em] uppercase transition-colors ${
+                    motionEnabled
+                      ? 'border-hairline text-muted hover:text-ink'
+                      : 'border-coral text-coral bg-coral/10'
+                  }`}
+                >
+                  {motionEnabled ? 'MOTION ON' : 'MOTION OFF'}
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

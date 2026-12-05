@@ -1,0 +1,56 @@
+import heroPortrait from '../assets/hero-portrait.jpg';
+import { SITE_CONTENT } from '../data/content';
+import RevealImage from './RevealImage';
+
+export default function AboutPanel() {
+  const { paragraphs, facts, achievements } = SITE_CONTENT.sections.about;
+
+  return (
+    <div className="space-y-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        {/* Second untouched crop of the same portrait (top ~71%, sparkle mark hidden) */}
+        <div className="lg:col-span-4 flex justify-center lg:justify-start">
+          <RevealImage
+            src={heroPortrait}
+            alt={SITE_CONTENT.hero.portraitAlt}
+            className="w-full max-w-[280px] aspect-[1/0.95] portrait-fade-mask"
+            imgClassName="select-none"
+          />
+        </div>
+
+        {/* Bio + Quick Facts */}
+        <div className="lg:col-span-8 space-y-5">
+          {paragraphs.map((text, idx) => (
+            <p key={idx} className="text-sm sm:text-base text-ink/90 leading-relaxed">
+              {text}
+            </p>
+          ))}
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-hairline">
+            {facts.map((fact) => (
+              <div key={fact.label}>
+                <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                  {fact.label}
+                </div>
+                <div className="text-xs sm:text-sm text-ink mt-1">{fact.value}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Achievements Row */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {achievements.map((item) => (
+          <div
+            key={item}
+            className="bg-surface border border-hairline rounded-sm px-4 py-3 text-xs text-ink flex items-center gap-2.5"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-coral flex-shrink-0" aria-hidden="true" />
+            <span>{item}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

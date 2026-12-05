@@ -1,0 +1,208 @@
+import { useState } from 'react';
+import { Check, Copy, Github, Linkedin, Mail, Phone, Send } from 'lucide-react';
+import { SITE_CONTENT } from '../data/content';
+
+const ICON_MAP = {
+  github: Github,
+  linkedin: Linkedin,
+  email: Mail,
+  phone: Phone,
+};
+
+export default function ContactPanel() {
+  const { channels, formspreeEndpoint } = SITE_CONTENT.sections.contact;
+  const [copiedId, setCopiedId] = useState(null);
+
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formStatus, setFormStatus] = useState({ type: 'idle', text: '' });
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleCopy = async (id, value) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 2000);
+    } catch {
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(null), 2000);
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (name.length < 2) {
+      setFormStatus({ type: 'error', text: 'Please enter your name (at least 2 characters).' });
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setFormStatus({ type: 'error', text: 'Please enter a valid email address.' });
+      return;
+    }
+    if (message.length < 10) {
+      setFormStatus({ type: 'error', text: 'Please enter a message (at least 10 characters).' });
+      return;
+    }
+
+    setSubmitting(true);
+    setFormStatus({ type: 'idle', text: '' });
+
+    try {
+      // If placeholder Formspree ID hasn't been replaced yet, confirm locally without failing
+      if (formspreeEndpoint.includes('your-form-id')) {
+        setFormStatus({
+          type: 'success',
+          text: 'Message validated. Add your Formspree ID in src/data/content.js or email somilraghuwanshi11@gmail.com directly.',
+        });
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        const res = await fetch(formspreeEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ name, email, message }),
+        });
+        if (!res.ok) throw new Error('Submission failed');
+        setFormStatus({
+          type: 'success',
+          text: 'Message sent successfully. Thank you for reaching out!',
+        });
+        setFormData({ name: '', email: '', message: '' });
+      }
+    } catch {
+      setFormStatus({
+        type: 'error',
+        text: 'Could not send right now. Please email somilraghuwanshi11@gmail.com directly.',
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="space-y-8">
+      {/* Large Channel Link Buttons */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {channels.map((ch) => {
+          const Icon = ICON_MAP[ch.id] || Mail;
+          const isCopied = copiedId === ch.id;
+
+          return (
+            <div
+              key={ch.id}
+              className="bg-surface border border-hairline rounded-sm p-4 flex items-center justify-between gap-3 hover:border-coral/60 transition-colors"
+            >
+              <a
+                href={ch.href}
+                target={ch.id === 'github' || ch.id === 'linkedin' ? '_blank' : undefined}
+                rel={ch.id === 'github' || ch.id === 'linkedin' ? 'noopener noreferrer' : undefined}
+                className="flex items-center gap-3 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+              >
+                <Icon className="w-4 h-4 text-coral flex-shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+                    {ch.label}
+                  </div>
+                  <div className="text-xs sm:text-sm text-ink truncate">{ch.value}</div>
+                </div>
+              </a>
+
+              {ch.copyable && (
+                <button
+                  type="button"
+                  onClick={() => handleCopy(ch.id, ch.value)}
+                  aria-label={`Copy ${ch.label}`}
+                  className="flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 border border-hairline hover:border-coral rounded-sm font-mono text-[11px] text-muted hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                >
+                  {isCopied ? (
+                    <>
+                      <Check className="w-3 h-3 text-coral" />
+                      <span className="text-coral">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3 h-3" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Validated Contact Form */}
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="bg-surface border border-hairline rounded-sm p-6 max-w-2xl space-y-4"
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor="contact-name" className="block font-mono text-xs text-muted mb-1.5">
+              Name
+            </label>
+            <input
+              id="contact-name"
+              type="text"
+              value={formData.name}
+              onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
+              placeholder="Your name"
+              className="w-full bg-canvas border border-hairline focus:border-coral rounded-sm px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label htmlFor="contact-email" className="block font-mono text-xs text-muted mb-1.5">
+              Email
+            </label>
+            <input
+              id="contact-email"
+              type="email"
+              value={formData.email}
+              onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
+              placeholder="you@example.com"
+              className="w-full bg-canvas border border-hairline focus:border-coral rounded-sm px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="contact-message" className="block font-mono text-xs text-muted mb-1.5">
+            Message
+          </label>
+          <textarea
+            id="contact-message"
+            rows={4}
+            value={formData.message}
+            onChange={(e) => setFormData((p) => ({ ...p, message: e.target.value }))}
+            placeholder="Share opportunity details, project inquiry, or feedback..."
+            className="w-full bg-canvas border border-hairline focus:border-coral rounded-sm px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none resize-y"
+          />
+        </div>
+
+        {formStatus.type !== 'idle' && (
+          <p
+            role="status"
+            className={`text-xs font-mono ${
+              formStatus.type === 'error' ? 'text-coral' : 'text-ink'
+            }`}
+          >
+            {formStatus.text}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex items-center gap-2 px-6 py-3 bg-coral hover:bg-[#d63835] disabled:opacity-50 text-white text-xs sm:text-sm font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+        >
+          <Send className="w-3.5 h-3.5" />
+          <span>{submitting ? 'Sending...' : 'Send Message'}</span>
+        </button>
+      </form>
+    </div>
+  );
+}
