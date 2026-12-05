@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Github, Linkedin, Mail, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import AsteriskLogo from './AsteriskLogo';
-import signatureLogo from '../assets/sragh-signature.svg';
 import { SITE_CONTENT } from '../data/content';
 import { usePortfolioMotion } from '../context/MotionContext';
 
@@ -55,55 +54,39 @@ export default function Navbar({ activeNav, onNavigate }) {
       }`}
     >
       <div
-        className={`max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-[1fr_auto_1fr] items-center gap-3 transition-[height] duration-300 ease-out ${
+        className={`max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-3 items-center transition-[height] duration-300 ease-out ${
           scrolled ? 'h-14' : 'h-16'
         }`}
       >
-        {/* Left: Rotated Signature Brand Mark + Desktop Text Nav Links */}
-        <div className="flex items-center gap-4 xl:gap-6 min-w-0">
-          <a
-            href="#home"
-            aria-label="Somil Raghuwanshi — back to top"
-            onClick={(e) => handleLinkClick(e, { id: 'home', accordionKey: null })}
-            className="group inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
-          >
-            <img
-              src={signatureLogo}
-              alt="S. Ragh signature"
-              draggable={false}
-              className="h-[15px] sm:h-[16px] w-auto max-w-none select-none -rotate-45 origin-center transition-all duration-300 group-hover:scale-110 group-hover:brightness-110 drop-shadow-[0_0_12px_rgba(232,93,63,0.25)]"
-            />
-          </a>
+        {/* Left: Minimal text nav links (Desktop) */}
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5">
+          {SITE_CONTENT.navLinks.map((item) => {
+            const isActive = activeNav === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => handleLinkClick(e, item)}
+                className={`relative whitespace-nowrap text-xs uppercase tracking-[0.08em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm py-1 ${
+                  isActive ? 'text-ink font-medium' : 'text-muted hover:text-ink'
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId={isMotionDisabled ? undefined : 'nav-active-pill'}
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    aria-hidden="true"
+                    className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-coral rounded-full"
+                  />
+                )}
+              </a>
+            );
+          })}
+        </nav>
 
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-4 xl:gap-5">
-            {SITE_CONTENT.navLinks.map((item) => {
-              const isActive = activeNav === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={(e) => handleLinkClick(e, item)}
-                  className={`relative whitespace-nowrap text-xs uppercase tracking-[0.08em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm py-1 ${
-                    isActive ? 'text-ink font-medium' : 'text-muted hover:text-ink'
-                  }`}
-                >
-                  {item.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId={isMotionDisabled ? undefined : 'nav-active-pill'}
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      aria-hidden="true"
-                      className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-coral rounded-full"
-                    />
-                  )}
-                </a>
-              );
-            })}
-          </nav>
-        </div>
-
-        {/* Center: Asterisk mark (Dead-center across breakpoints) */}
-        <div className="flex items-center justify-center">
+        {/* Center: Asterisk mark (Left on mobile, Dead-center on desktop) */}
+        <div className="flex items-center lg:justify-center">
           <a
             href="#home"
             aria-label="Back to top"

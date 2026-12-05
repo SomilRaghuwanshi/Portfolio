@@ -8,6 +8,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import heroPortrait from '../assets/hero-portrait.jpg';
+import signatureLogo from '../assets/sragh-signature.svg';
 import { SITE_CONTENT } from '../data/content';
 import { usePortfolioMotion } from '../context/MotionContext';
 import HeroParticleCanvas from './HeroParticleCanvas';
@@ -148,6 +149,30 @@ export default function Hero({ onJumpToSection }) {
             className="hero-ambient-grid pointer-events-none absolute -inset-8 z-0 opacity-60"
           />
         )}
+
+        {/* Rotated warm-orange "S. Ragh" signature mark anchored in the Hero top-left corner */}
+        <motion.div
+          style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
+          className="absolute top-6 left-4 sm:top-9 sm:left-8 lg:top-12 lg:left-12 z-20 will-change-transform"
+        >
+          <motion.a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            aria-label="S. Ragh signature"
+            {...enterUp(0.42)}
+            className="group inline-flex items-center justify-center p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-md"
+          >
+            <img
+              src={signatureLogo}
+              alt="S. Ragh signature"
+              draggable={false}
+              className="h-[22px] sm:h-[34px] lg:h-[42px] w-auto max-w-none select-none -rotate-[38deg] origin-center transition-all duration-300 group-hover:scale-105 group-hover:brightness-110 drop-shadow-[0_0_20px_rgba(242,89,67,0.3)]"
+            />
+          </motion.a>
+        </motion.div>
 
         {/* Main Centered Editorial Stage */}
         <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-1 pb-3 text-center">
