@@ -8,13 +8,27 @@ import { usePortfolioMotion } from '../context/MotionContext';
 export default function Navbar({ activeNav, onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { motionEnabled, toggleMotion } = usePortfolioMotion();
+  const { motionEnabled, isMotionDisabled, toggleMotion } = usePortfolioMotion();
 
+  // rAF-throttled scroll listener to avoid unnecessary re-renders while driving blur + shrink
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
-    onScroll();
+    let rafId = 0;
+    const updateScrolled = () => {
+      rafId = 0;
+      const next = window.scrollY > 18;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScrolled);
+      }
+    };
+    updateScrolled();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -33,13 +47,17 @@ export default function Navbar({ activeNav, onNavigate }) {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-colors duration-300 ${
+      className={`sticky top-0 z-50 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
         scrolled
-          ? 'bg-canvas/85 backdrop-blur-md border-b border-hairline'
+          ? 'bg-canvas/80 backdrop-blur-xl border-b border-hairline shadow-[0_8px_32px_-8px_rgba(0,0,0,0.75)]'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 grid grid-cols-2 lg:grid-cols-3 items-center">
+      <div
+        className={`max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-3 items-center transition-[height] duration-300 ease-out ${
+          scrolled ? 'h-14' : 'h-16'
+        }`}
+      >
         {/* Left: Minimal text nav links (Desktop) */}
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5">
           {SITE_CONTENT.navLinks.map((item) => {
@@ -49,11 +67,19 @@ export default function Navbar({ activeNav, onNavigate }) {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={(e) => handleLinkClick(e, item)}
-                className={`whitespace-nowrap text-xs uppercase tracking-[0.08em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm py-1 ${
-                  isActive ? 'text-coral font-medium' : 'text-muted hover:text-ink'
+                className={`relative whitespace-nowrap text-xs uppercase tracking-[0.08em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm py-1 ${
+                  isActive ? 'text-ink font-medium' : 'text-muted hover:text-ink'
                 }`}
               >
                 {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId={isMotionDisabled ? undefined : 'nav-active-pill'}
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    aria-hidden="true"
+                    className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-coral rounded-full"
+                  />
+                )}
               </a>
             );
           })}
@@ -93,7 +119,7 @@ export default function Navbar({ activeNav, onNavigate }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="text-muted hover:text-coral transition-colors duration-200 p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+              className="text-muted hover:text-coral hover:-translate-y-0.5 transition-[color,transform] duration-200 p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
             >
               <Github className="w-4 h-4" />
             </a>
@@ -102,14 +128,14 @@ export default function Navbar({ activeNav, onNavigate }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="text-muted hover:text-coral transition-colors duration-200 p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+              className="text-muted hover:text-coral hover:-translate-y-0.5 transition-[color,transform] duration-200 p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
             >
               <Linkedin className="w-4 h-4" />
             </a>
             <a
               href={`mailto:${SITE_CONTENT.socials.email}`}
               aria-label="Send email"
-              className="text-muted hover:text-coral transition-colors duration-200 p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+              className="text-muted hover:text-coral hover:-translate-y-0.5 transition-[color,transform] duration-200 p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
             >
               <Mail className="w-4 h-4" />
             </a>
@@ -140,19 +166,26 @@ export default function Navbar({ activeNav, onNavigate }) {
             className="lg:hidden overflow-hidden bg-canvas/95 backdrop-blur-md border-b border-hairline"
           >
             <div className="px-5 py-5 flex flex-col gap-3">
-              {SITE_CONTENT.navLinks.map((item) => {
+              {SITE_CONTENT.navLinks.map((item, idx) => {
                 const isActive = activeNav === item.id;
                 return (
-                  <a
+                  <motion.a
                     key={item.id}
                     href={`#${item.id}`}
                     onClick={(e) => handleLinkClick(e, item)}
+                    initial={isMotionDisabled ? false : { opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={
+                      isMotionDisabled
+                        ? { duration: 0 }
+                        : { duration: 0.25, delay: idx * 0.035, ease: [0.22, 1, 0.36, 1] }
+                    }
                     className={`py-2 text-sm uppercase tracking-[0.08em] border-b border-hairline/60 last:border-none transition-colors ${
                       isActive ? 'text-coral font-medium' : 'text-ink hover:text-coral'
                     }`}
                   >
                     {item.label}
-                  </a>
+                  </motion.a>
                 );
               })}
 

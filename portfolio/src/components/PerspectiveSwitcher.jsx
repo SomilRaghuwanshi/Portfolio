@@ -3,11 +3,13 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { SITE_CONTENT } from '../data/content';
 import { usePortfolioMotion } from '../context/MotionContext';
 import Display from './Display';
+import { useMagnetic } from '../utils/useInteractiveMotion';
 
 export default function PerspectiveSwitcher({ onSelectAction }) {
   const { eyebrow, items } = SITE_CONTENT.narrative.perspective;
   const [selectedId, setSelectedId] = useState(items[0].id);
   const { isMotionDisabled } = usePortfolioMotion();
+  const magneticCta = useMagnetic(5);
 
   const current = items.find((item) => item.id === selectedId) || items[0];
 
@@ -23,7 +25,13 @@ export default function PerspectiveSwitcher({ onSelectAction }) {
 
   return (
     <section className="border-b border-hairline py-20 sm:py-24">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+      <motion.div
+        initial={isMotionDisabled ? false : { opacity: 0, x: -18 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="max-w-[1280px] mx-auto px-5 sm:px-8"
+      >
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted mb-6">
           {eyebrow}
         </p>
@@ -43,13 +51,21 @@ export default function PerspectiveSwitcher({ onSelectAction }) {
                 aria-selected={active}
                 onClick={() => setSelectedId(item.id)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
-                className={`px-5 py-2.5 rounded-sm border font-heading text-sm sm:text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+                className={`relative px-5 py-2.5 rounded-md border font-heading text-sm sm:text-base font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
                   active
-                    ? 'bg-coral text-white border-coral'
-                    : 'bg-surface border-hairline text-muted hover:text-ink hover:border-coral/60'
+                    ? 'text-white border-coral'
+                    : 'glass-card border-hairline text-muted hover:text-ink hover:border-coral/60'
                 }`}
               >
-                {item.label}
+                {active && (
+                  <motion.span
+                    layoutId={isMotionDisabled ? undefined : 'perspective-active-bg'}
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-coral rounded-[5px] -z-0"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
               </button>
             );
           })}
@@ -58,7 +74,7 @@ export default function PerspectiveSwitcher({ onSelectAction }) {
         <AnimatePresence mode="wait">
           <motion.div
             key={current.id}
-            initial={isMotionDisabled ? false : { opacity: 0, y: 8 }}
+            initial={isMotionDisabled ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={isMotionDisabled ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
@@ -71,9 +87,12 @@ export default function PerspectiveSwitcher({ onSelectAction }) {
               {current.line}
             </p>
             <button
+              ref={magneticCta.ref}
+              onMouseMove={magneticCta.onMouseMove}
+              onMouseLeave={magneticCta.onMouseLeave}
               type="button"
               onClick={() => onSelectAction(current.accordionKey, current.targetSection)}
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm py-1"
+              className="btn-sheen group inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm px-1 py-1"
             >
               <span>{current.ctaLabel}</span>
               <span
@@ -85,7 +104,7 @@ export default function PerspectiveSwitcher({ onSelectAction }) {
             </button>
           </motion.div>
         </AnimatePresence>
-      </div>
+      </motion.div>
     </section>
   );
 }

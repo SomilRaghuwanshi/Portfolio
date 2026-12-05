@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCardTilt } from '../utils/useInteractiveMotion';
 import {
   Area,
   AreaChart,
@@ -609,6 +610,77 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
   );
 }
 
+function SummaryMetricCard({ card, reduced, onSelect }) {
+  const tilt = useCardTilt(2);
+  return (
+    <article
+      ref={tilt.ref}
+      onMouseMove={tilt.onMouseMove}
+      onMouseLeave={tilt.onMouseLeave}
+      className="glass-card border border-hairline rounded-md p-6 flex flex-col justify-between gap-5 hover:border-coral/50"
+    >
+      <div>
+        <div className="flex items-center justify-between gap-2 pb-4 border-b border-hairline mb-4">
+          <div className="flex items-center gap-2">
+            <PlatformLogo platform={card.platform} />
+            <h3 className="font-heading text-lg font-semibold text-ink">{card.platform}</h3>
+          </div>
+          <a
+            href={card.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-[11px] px-2.5 py-1 border border-hairline hover:border-coral rounded-sm text-muted hover:text-ink transition-colors"
+          >
+            View Profile
+          </a>
+        </div>
+
+        <div className="font-mono text-xs text-muted mb-2">@{card.username}</div>
+        <div className="font-heading text-3xl font-bold text-ink">
+          {card.rating.toLocaleString('en-US')}
+        </div>
+        <div className="flex items-center justify-between text-xs text-muted mt-2">
+          <span>Max: {card.maxRating.toLocaleString('en-US')}</span>
+          <span style={{ color: card.accent }}>{card.rank}</span>
+        </div>
+        <div className="font-mono text-[11px] text-muted mt-1">{card.contests} contests</div>
+
+        {/* Sparkline with true dataMin -> dataMax slope */}
+        <div className="h-16 mt-4" aria-hidden="true">
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={card.history} margin={{ top: 4, right: 2, left: 2, bottom: 2 }}>
+              <defs>
+                <linearGradient id={`spark-${card.key}`} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={card.accent} stopOpacity={0.22} />
+                  <stop offset="100%" stopColor={card.accent} stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <YAxis hide domain={['dataMin - 20', 'dataMax + 15']} />
+              <Area
+                type="linear"
+                dataKey="rating"
+                stroke="#F2F2F2"
+                strokeWidth={1.75}
+                fill={`url(#spark-${card.key})`}
+                dot={false}
+                isAnimationActive={!reduced}
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => onSelect(card.key)}
+        className="btn-sheen w-full py-2.5 border border-hairline hover:border-coral text-ink text-xs font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+      >
+        <span className="relative z-10">View details</span>
+      </button>
+    </article>
+  );
+}
+
 export default function CodingPanel() {
   const [activeTab, setActiveTab] = useState('all');
   const [cfData, setCfData] = useState(CODEFORCES_STATIC);
@@ -697,7 +769,7 @@ export default function CodingPanel() {
           </div>
         </div>
 
-        <div className="bg-surface border border-hairline rounded-sm p-4 sm:p-5">
+        <div className="glass-card border border-hairline rounded-md p-4 sm:p-5">
           <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
             Total Contests
           </div>
@@ -709,7 +781,7 @@ export default function CodingPanel() {
           </div>
         </div>
 
-        <div className="bg-surface border border-hairline rounded-sm p-4 sm:p-5">
+        <div className="glass-card border border-hairline rounded-md p-4 sm:p-5">
           <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
             Highest Rating
           </div>
@@ -721,7 +793,7 @@ export default function CodingPanel() {
           </div>
         </div>
 
-        <div className="bg-surface border border-hairline rounded-sm p-4 sm:p-5">
+        <div className="glass-card border border-hairline rounded-md p-4 sm:p-5">
           <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
             Active Days (1Y)
           </div>
@@ -782,73 +854,12 @@ export default function CodingPanel() {
           {activeTab === 'all' ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {summaryCards.map((card) => (
-                <article
+                <SummaryMetricCard
                   key={card.key}
-                  className="bg-surface border border-hairline rounded-sm p-6 flex flex-col justify-between gap-5 hover:border-coral/50 transition-colors"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 pb-4 border-b border-hairline mb-4">
-                      <div className="flex items-center gap-2">
-                        <PlatformLogo platform={card.platform} />
-                        <h3 className="font-heading text-lg font-semibold text-ink">
-                          {card.platform}
-                        </h3>
-                      </div>
-                      <a
-                        href={card.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-mono text-[11px] px-2.5 py-1 border border-hairline hover:border-coral rounded-sm text-muted hover:text-ink transition-colors"
-                      >
-                        View Profile
-                      </a>
-                    </div>
-
-                    <div className="font-mono text-xs text-muted mb-2">@{card.username}</div>
-                    <div className="font-heading text-3xl font-bold text-ink">
-                      {card.rating.toLocaleString('en-US')}
-                    </div>
-                    <div className="flex items-center justify-between text-xs text-muted mt-2">
-                      <span>Max: {card.maxRating.toLocaleString('en-US')}</span>
-                      <span style={{ color: card.accent }}>{card.rank}</span>
-                    </div>
-                    <div className="font-mono text-[11px] text-muted mt-1">
-                      {card.contests} contests
-                    </div>
-
-                    {/* Sparkline with true dataMin -> dataMax slope */}
-                    <div className="h-16 mt-4" aria-hidden="true">
-                      <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={card.history} margin={{ top: 4, right: 2, left: 2, bottom: 2 }}>
-                          <defs>
-                            <linearGradient id={`spark-${card.key}`} x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="0%" stopColor={card.accent} stopOpacity={0.22} />
-                              <stop offset="100%" stopColor={card.accent} stopOpacity={0} />
-                            </linearGradient>
-                          </defs>
-                          <YAxis hide domain={['dataMin - 20', 'dataMax + 15']} />
-                          <Area
-                            type="linear"
-                            dataKey="rating"
-                            stroke="#F2F2F2"
-                            strokeWidth={1.75}
-                            fill={`url(#spark-${card.key})`}
-                            dot={false}
-                            isAnimationActive={!reduced}
-                          />
-                        </AreaChart>
-                      </ResponsiveContainer>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab(card.key)}
-                    className="w-full py-2.5 border border-hairline hover:border-coral text-ink text-xs font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
-                  >
-                    View details
-                  </button>
-                </article>
+                  card={card}
+                  reduced={reduced}
+                  onSelect={setActiveTab}
+                />
               ))}
             </div>
           ) : (

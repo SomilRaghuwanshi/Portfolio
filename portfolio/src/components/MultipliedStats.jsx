@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { useInView } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { SITE_CONTENT } from '../data/content';
 import SectionTitle from './SectionTitle';
 import { usePortfolioMotion } from '../context/MotionContext';
+import { useCardTilt } from '../utils/useInteractiveMotion';
 
-function BigStat({ prefix = '', value, decimals = 0, displaySuffix = '', caption }) {
+function BigStat({ prefix = '', value, decimals = 0, displaySuffix = '', caption, idx = 0 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.35 });
   const { isMotionDisabled } = usePortfolioMotion();
   const [current, setCurrent] = useState(isMotionDisabled ? value : 0);
+  const tilt = useCardTilt(2.5);
 
   useEffect(() => {
     if (isMotionDisabled) {
@@ -40,17 +42,32 @@ function BigStat({ prefix = '', value, decimals = 0, displaySuffix = '', caption
       : Math.round(current).toLocaleString('en-US');
 
   return (
-    <div
+    <motion.div
       ref={ref}
-      className="bg-surface border border-hairline rounded-sm p-6 sm:p-8 flex flex-col justify-between"
+      initial={isMotionDisabled ? false : { opacity: 0, scale: 0.96, y: 12 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={
+        isMotionDisabled
+          ? { duration: 0 }
+          : { duration: 0.5, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }
+      }
+      className="h-full"
     >
-      <div className="font-serif text-4xl sm:text-5xl lg:text-[3.25rem] font-normal leading-none tracking-tight text-ink tabular-nums">
-        {prefix && <span className="text-coral">{prefix}</span>}
-        {formatted}
-        {displaySuffix && <span className="text-coral">{displaySuffix}</span>}
+      <div
+        ref={tilt.ref}
+        onMouseMove={tilt.onMouseMove}
+        onMouseLeave={tilt.onMouseLeave}
+        className="glass-card border border-hairline hover:border-coral/40 rounded-md p-6 sm:p-8 h-full flex flex-col justify-between"
+      >
+        <div className="font-serif text-4xl sm:text-5xl lg:text-[3.25rem] font-normal leading-none tracking-tight text-ink tabular-nums">
+          {prefix && <span className="text-coral">{prefix}</span>}
+          {formatted}
+          {displaySuffix && <span className="text-coral">{displaySuffix}</span>}
+        </div>
+        <p className="text-xs sm:text-sm text-muted mt-3">{caption}</p>
       </div>
-      <p className="text-xs sm:text-sm text-muted mt-3">{caption}</p>
-    </div>
+    </motion.div>
   );
 }
 
@@ -64,10 +81,11 @@ export default function MultipliedStats() {
           eyebrow={eyebrow}
           headlineLead={headlineLead}
           headlineItalic={headlineItalic}
+          variant="scale"
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {stats.map((item) => (
+          {stats.map((item, idx) => (
             <BigStat
               key={item.caption}
               prefix={item.prefix || ''}
@@ -75,6 +93,7 @@ export default function MultipliedStats() {
               decimals={item.decimals || 0}
               displaySuffix={item.displaySuffix || ''}
               caption={item.caption}
+              idx={idx}
             />
           ))}
         </div>

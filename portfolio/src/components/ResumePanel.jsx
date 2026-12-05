@@ -1,14 +1,16 @@
 import { Download, ExternalLink, FileText } from 'lucide-react';
 import { SITE_CONTENT } from '../data/content';
+import { useMagnetic } from '../utils/useInteractiveMotion';
 
 export default function ResumePanel() {
   const { pdfPath, downloadFilename, lastUpdated } = SITE_CONTENT.sections.resume;
   const previewSrc = `${pdfPath}#page=1&view=FitH`;
+  const magneticDownload = useMagnetic(5);
 
   return (
     <div className="space-y-6">
       {/* Resume PDF Preview Card */}
-      <div className="bg-surface border border-hairline rounded-sm overflow-hidden">
+      <div className="glass-card border border-hairline rounded-md overflow-hidden">
         <div className="px-4 py-3 border-b border-hairline flex items-center justify-between gap-2 bg-canvas/60">
           <div className="flex items-center gap-2 min-w-0">
             <FileText className="w-4 h-4 text-coral flex-shrink-0" aria-hidden="true" />
@@ -52,22 +54,25 @@ export default function ResumePanel() {
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-3.5">
           <a
+            ref={magneticDownload.ref}
+            onMouseMove={magneticDownload.onMouseMove}
+            onMouseLeave={magneticDownload.onMouseLeave}
             href={pdfPath}
             download={downloadFilename}
-            className="inline-flex items-center gap-2 px-5 py-3 bg-coral hover:bg-[#d63835] text-white text-xs sm:text-sm font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+            className="btn-sheen inline-flex items-center gap-2 px-5 py-3 bg-coral hover:bg-[#d63835] text-white text-xs sm:text-sm font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
           >
-            <Download className="w-4 h-4" aria-hidden="true" />
-            <span>Download Resume (PDF)</span>
+            <Download className="relative z-10 w-4 h-4" aria-hidden="true" />
+            <span className="relative z-10">Download Resume (PDF)</span>
           </a>
 
           <a
             href={pdfPath}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 border border-hairline hover:border-coral text-ink text-xs sm:text-sm font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+            className="btn-sheen inline-flex items-center gap-2 px-5 py-3 border border-hairline hover:border-coral text-ink text-xs sm:text-sm font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
           >
-            <span>View in new tab</span>
-            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            <span className="relative z-10">View in new tab</span>
+            <ExternalLink className="relative z-10 w-4 h-4" aria-hidden="true" />
           </a>
         </div>
 

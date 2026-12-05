@@ -12,6 +12,7 @@ import { SITE_CONTENT } from '../data/content';
 import { usePortfolioMotion } from '../context/MotionContext';
 import HeroParticleCanvas from './HeroParticleCanvas';
 import Display from './Display';
+import { useMagnetic } from '../utils/useInteractiveMotion';
 
 function StripStat({ value, suffix = '', label }) {
   const ref = useRef(null);
@@ -60,6 +61,7 @@ export default function Hero({ onJumpToSection }) {
   const heroRef = useRef(null);
   const scrollProgressRef = useRef(0);
   const [isMobile, setIsMobile] = useState(false);
+  const magneticExplore = useMagnetic(6);
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -139,10 +141,18 @@ export default function Hero({ onJumpToSection }) {
             : 'sticky top-16 min-h-[calc(100vh-4rem)] flex flex-col justify-between overflow-hidden'
         }`}
       >
+        {/* Ultra-subtle animated background grid strictly behind the portrait stage */}
+        {!isMotionDisabled && (
+          <div
+            aria-hidden="true"
+            className="hero-ambient-grid pointer-events-none absolute -inset-8 z-0 opacity-60"
+          />
+        )}
+
         {/* Main Centered Editorial Stage */}
-        <div className="flex-1 flex flex-col items-center justify-center max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-3 pb-5 text-center">
-          {/* 1. Portrait (back layer) + Dot Wave (middle layer) */}
-          <div className="relative z-0 w-full flex justify-center">
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-3 pb-5 text-center">
+          {/* 1. Portrait (back layer) + Dot Wave (middle layer) + Right-side Identity Stack */}
+          <div className="relative z-0 w-full flex flex-col items-center justify-center mb-6 lg:mb-0">
             <HeroParticleCanvas
               src={heroPortrait}
               alt={hero.portraitAlt}
@@ -159,6 +169,30 @@ export default function Hero({ onJumpToSection }) {
                 x: waveX,
               }}
             />
+
+            {/* 3 stacked right-aligned lines flanking the portrait on desktop, centered compactly below on smaller screens */}
+            {hero.roles && hero.roles.length > 0 && (
+              <motion.ul
+                aria-label="Core disciplines"
+                style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
+                className="relative z-20 mt-4 lg:mt-0 flex flex-wrap justify-center gap-x-6 gap-y-2.5 lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 lg:flex-col lg:items-end lg:text-right lg:gap-7 will-change-transform"
+              >
+                {hero.roles.map((role, idx) => (
+                  <motion.li
+                    key={role}
+                    {...enterUp(0.58 + idx * 0.14)}
+                    className="group flex flex-col items-center lg:items-end"
+                  >
+                    <span className="font-mono text-[10px] tracking-[0.2em] text-coral mb-0.5 transition-transform duration-200 lg:group-hover:-translate-x-1">
+                      0{idx + 1}
+                    </span>
+                    <span className="font-heading text-sm sm:text-base lg:text-xl xl:text-2xl font-semibold tracking-tight text-ink whitespace-nowrap">
+                      {role}
+                    </span>
+                  </motion.li>
+                ))}
+              </motion.ul>
+            )}
           </div>
 
           {/* 2. Eyebrow overlapping bottom of portrait */}
@@ -205,13 +239,16 @@ export default function Hero({ onJumpToSection }) {
               className="mt-6 flex flex-wrap items-center justify-center gap-5 sm:gap-7"
             >
               <button
+                ref={magneticExplore.ref}
+                onMouseMove={magneticExplore.onMouseMove}
+                onMouseLeave={magneticExplore.onMouseLeave}
                 type="button"
                 onClick={() =>
                   onJumpToSection(hero.primaryCta.targetAccordion, hero.primaryCta.targetSection)
                 }
-                className="px-6 py-2.5 rounded-full bg-[#0B0B0B] border border-[#333333] hover:border-coral text-ink text-xs sm:text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                className="btn-sheen px-6 py-2.5 rounded-full bg-[#0B0B0B] border border-[#333333] hover:border-coral hover:shadow-[0_0_24px_-6px_rgba(232,66,63,0.35)] text-ink text-xs sm:text-sm font-medium transition-[border-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
               >
-                {hero.primaryCta.label} ↓
+                <span className="relative z-10">{hero.primaryCta.label} ↓</span>
               </button>
 
               <button

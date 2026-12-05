@@ -27,6 +27,11 @@ export const SITE_CONTENT = {
     eyebrow: 'ENGINEER. PROBLEM SOLVER. BUILDER.',
     firstName: 'Somil',
     lastName: 'Raghuwanshi',
+    roles: [
+      'Competitive Programmer',
+      'Full Stack Developer',
+      'AI Enthusiast',
+    ],
     tagline: 'I build full-stack products and solve hard problems, one contest at a time.',
     primaryCta: { label: 'Explore my work', targetSection: 'work', targetAccordion: 'projects' },
     secondaryCta: { label: 'Start a conversation', targetSection: 'closing', targetAccordion: 'contact' },

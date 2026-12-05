@@ -2,17 +2,31 @@ import { motion } from 'framer-motion';
 import { usePortfolioMotion } from '../context/MotionContext';
 import Display from './Display';
 
-export default function SectionTitle({ eyebrow, headlineLead, headlineItalic, lines = [] }) {
+export default function SectionTitle({
+  eyebrow,
+  headlineLead,
+  headlineItalic,
+  lines = [],
+  variant = 'fade-up',
+}) {
   const { isMotionDisabled } = usePortfolioMotion();
+
+  const initialByVariant = {
+    'fade-up': { opacity: 0, y: 16 },
+    'fade-left': { opacity: 0, x: -20, y: 4 },
+    'fade-right': { opacity: 0, x: 20, y: 4 },
+    scale: { opacity: 0, scale: 0.96, y: 8 },
+  };
+  const initialState = initialByVariant[variant] || initialByVariant['fade-up'];
 
   const lineProps = (delay = 0) =>
     isMotionDisabled
       ? {}
       : {
-          initial: { opacity: 0, y: 14 },
-          whileInView: { opacity: 1, y: 0 },
+          initial: initialState,
+          whileInView: { opacity: 1, x: 0, y: 0, scale: 1 },
           viewport: { once: true, amount: 0.25 },
-          transition: { duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] },
+          transition: { duration: 0.58, delay, ease: [0.16, 1, 0.3, 1] },
         };
 
   return (

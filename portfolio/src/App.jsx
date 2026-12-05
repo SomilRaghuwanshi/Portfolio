@@ -17,6 +17,31 @@ import VoteWiseCaseStudy from './components/VoteWiseCaseStudy';
 import Footer from './components/Footer';
 import { SITE_CONTENT } from './data/content';
 import { MotionProvider } from './context/MotionContext';
+import CursorSpotlight from './components/CursorSpotlight';
+import PageLoader from './components/PageLoader';
+import { useMagnetic } from './utils/useInteractiveMotion';
+
+function ClosingCtaButton({ label, onClick }) {
+  const magnetic = useMagnetic(6);
+  return (
+    <button
+      ref={magnetic.ref}
+      onMouseMove={magnetic.onMouseMove}
+      onMouseLeave={magnetic.onMouseLeave}
+      type="button"
+      onClick={onClick}
+      className="btn-sheen group inline-flex items-center gap-2 px-6 py-3.5 bg-coral hover:bg-[#d63835] hover:-translate-y-0.5 text-white text-sm font-medium rounded-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+    >
+      <span className="relative z-10">{label}</span>
+      <span
+        aria-hidden="true"
+        className="relative z-10 inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      >
+        ↗
+      </span>
+    </button>
+  );
+}
 
 const CodingPanel = lazy(() => import('./components/CodingPanel'));
 
@@ -147,6 +172,8 @@ export default function App() {
 
   return (
     <MotionProvider>
+      <PageLoader />
+      <CursorSpotlight />
       <div className="min-h-screen bg-canvas text-ink flex flex-col overflow-x-hidden">
         <ScrollProgressBar />
         <Navbar activeNav={activeNav} onNavigate={handleNavigate} />
@@ -351,19 +378,10 @@ export default function App() {
                 />
 
                 <div className="mb-12">
-                  <button
-                    type="button"
+                  <ClosingCtaButton
+                    label={narrative.closing.ctaLabel}
                     onClick={() => handleJumpToSection('contact', 'contact')}
-                    className="group inline-flex items-center gap-2 px-6 py-3.5 bg-coral hover:bg-[#d63835] hover:-translate-y-0.5 text-white text-sm font-medium rounded-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
-                  >
-                    <span>{narrative.closing.ctaLabel}</span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    >
-                      ↗
-                    </span>
-                  </button>
+                  />
                 </div>
 
                 <AccordionRow

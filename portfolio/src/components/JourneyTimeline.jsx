@@ -21,6 +21,7 @@ export default function JourneyTimeline() {
           eyebrow={eyebrow}
           headlineLead={headlineLead}
           headlineItalic={headlineItalic}
+          variant="fade-left"
         />
 
         <div ref={containerRef} className="relative pl-8 sm:pl-12 max-w-3xl">
@@ -37,25 +38,27 @@ export default function JourneyTimeline() {
             className="absolute left-2 sm:left-3 top-2 bottom-2 w-[2px] -ml-[0.5px] bg-coral origin-top"
           />
 
-          <div className="space-y-10">
+          <div className="space-y-6">
             {entries.map((entry, idx) => (
               <motion.article
                 key={entry.phase}
-                initial={isMotionDisabled ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={isMotionDisabled ? false : { opacity: 0, x: -14 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.5, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
                 className="relative"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[29px] sm:-left-[41px] top-1.5 w-2.5 h-2.5 rounded-full bg-coral border-2 border-void"
+                  className="absolute -left-[29px] sm:-left-[41px] top-6 w-2.5 h-2.5 rounded-full bg-coral border-2 border-void"
                 />
-                <div className="font-mono text-xs text-muted mb-1">{entry.date}</div>
-                <h3 className="font-heading text-xl sm:text-2xl font-semibold text-ink mb-2">
-                  {entry.phase}
-                </h3>
-                <p className="text-xs sm:text-sm text-muted leading-relaxed">{entry.detail}</p>
+                <div className="glass-card border border-hairline/70 hover:border-coral/40 rounded-md p-5 sm:p-6">
+                  <div className="font-mono text-xs text-muted mb-1">{entry.date}</div>
+                  <h3 className="font-heading text-xl sm:text-2xl font-semibold text-ink mb-2">
+                    {entry.phase}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">{entry.detail}</p>
+                </div>
               </motion.article>
             ))}
           </div>

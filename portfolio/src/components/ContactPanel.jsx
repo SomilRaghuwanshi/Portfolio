@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Copy, Github, Linkedin, Mail, Phone, Send } from 'lucide-react';
 import { SITE_CONTENT } from '../data/content';
+import { useMagnetic } from '../utils/useInteractiveMotion';
 
 const ICON_MAP = {
   github: Github,
@@ -12,6 +13,7 @@ const ICON_MAP = {
 export default function ContactPanel() {
   const { channels, formspreeEndpoint } = SITE_CONTENT.sections.contact;
   const [copiedId, setCopiedId] = useState(null);
+  const magneticSubmit = useMagnetic(5);
 
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [formStatus, setFormStatus] = useState({ type: 'idle', text: '' });
@@ -92,7 +94,7 @@ export default function ContactPanel() {
           return (
             <div
               key={ch.id}
-              className="bg-surface border border-hairline rounded-sm p-4 flex items-center justify-between gap-3 hover:border-coral/60 transition-colors"
+              className="group glass-card border border-hairline rounded-md p-4 flex items-center justify-between gap-3 hover:-translate-y-0.5 hover:border-coral/60"
             >
               <a
                 href={ch.href}
@@ -100,7 +102,10 @@ export default function ContactPanel() {
                 rel={ch.id === 'github' || ch.id === 'linkedin' ? 'noopener noreferrer' : undefined}
                 className="flex items-center gap-3 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
               >
-                <Icon className="w-4 h-4 text-coral flex-shrink-0" aria-hidden="true" />
+                <Icon
+                  className="w-4 h-4 text-coral flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+                  aria-hidden="true"
+                />
                 <div className="min-w-0">
                   <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
                     {ch.label}
@@ -138,7 +143,7 @@ export default function ContactPanel() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="bg-surface border border-hairline rounded-sm p-6 max-w-2xl space-y-4"
+        className="glass-card border border-hairline rounded-md p-6 max-w-2xl space-y-4"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -195,12 +200,15 @@ export default function ContactPanel() {
         )}
 
         <button
+          ref={magneticSubmit.ref}
+          onMouseMove={magneticSubmit.onMouseMove}
+          onMouseLeave={magneticSubmit.onMouseLeave}
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-coral hover:bg-[#d63835] disabled:opacity-50 text-white text-xs sm:text-sm font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+          className="btn-sheen inline-flex items-center gap-2 px-6 py-3 bg-coral hover:bg-[#d63835] disabled:opacity-50 text-white text-xs sm:text-sm font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
         >
-          <Send className="w-3.5 h-3.5" />
-          <span>{submitting ? 'Sending...' : 'Send Message'}</span>
+          <Send className="relative z-10 w-3.5 h-3.5" />
+          <span className="relative z-10">{submitting ? 'Sending...' : 'Send Message'}</span>
         </button>
       </form>
     </div>
