@@ -112,8 +112,8 @@ export default function Hero({ onJumpToSection }) {
   const captionY = useTransform(smooth, [0, 1], [0, -210 * m]);
   const captionOpacity = useTransform(smooth, [0, 0.48, 0.8], [1, 0.75, 0]);
 
-  // 5. Stats strip: rises from below at 1.0x and overlaps bottom of hero
-  const statsY = useTransform(smooth, [0, 0.4, 1], [isMobile ? 20 : 40, 0, -70 * m]);
+  // 5. Stats strip: subtle rise from below and overlap bottom of hero
+  const statsY = useTransform(smooth, [0, 0.4, 1], [isMobile ? 8 : 12, 0, -70 * m]);
 
   const handleResolved = useCallback(() => {}, []);
 
@@ -169,13 +169,13 @@ export default function Hero({ onJumpToSection }) {
               src={signatureLogo}
               alt="S. Ragh signature"
               draggable={false}
-              className="h-[22px] sm:h-[34px] lg:h-[42px] w-auto max-w-none select-none -rotate-[38deg] origin-center transition-all duration-300 group-hover:scale-105 group-hover:brightness-110 drop-shadow-[0_0_20px_rgba(242,89,67,0.3)]"
+              className="h-[22px] sm:h-[34px] lg:h-[42px] w-auto max-w-none select-none -rotate-[20deg] origin-center transition-all duration-300 group-hover:scale-105 group-hover:brightness-110 drop-shadow-[0_0_20px_rgba(242,89,67,0.3)]"
             />
           </motion.a>
         </motion.div>
 
         {/* Main Centered Editorial Stage */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-1 pb-3 text-center">
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-1 pb-2 text-center">
           {/* 1. Portrait (back layer) + Dot Wave (middle layer) + Right-side Identity Stack */}
           <div className="relative z-0 w-full flex flex-col items-center justify-center mb-4 lg:mb-0">
             <HeroParticleCanvas
@@ -200,7 +200,7 @@ export default function Hero({ onJumpToSection }) {
               <motion.ul
                 aria-label="Core disciplines"
                 style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
-                className="relative z-20 mt-2 mb-1 lg:my-0 flex flex-wrap justify-center gap-2 lg:absolute lg:right-0 lg:top-[34%] lg:-translate-y-1/2 lg:flex-col lg:items-end lg:text-right lg:gap-3.5 lg:pr-5 will-change-transform"
+                className="relative z-20 mt-2 mb-1 lg:my-0 flex flex-wrap justify-center gap-2 lg:absolute lg:right-0 lg:top-[32%] lg:-translate-y-1/2 lg:flex-col lg:items-end lg:text-right lg:gap-3.5 lg:pr-5 will-change-transform"
               >
                 {/* Delicate vertical horizon spine linking the 3 disciplines on desktop */}
                 <span
@@ -230,7 +230,7 @@ export default function Hero({ onJumpToSection }) {
           {/* 2. Eyebrow overlapping bottom edge of enlarged portrait on desktop; cleanly spaced below pills on mobile */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
-            className="mt-1 lg:-mt-12 relative z-20 will-change-transform"
+            className="mt-1 lg:-mt-16 relative z-20 will-change-transform"
           >
             <motion.p
               {...enterUp(0.35)}
@@ -240,14 +240,14 @@ export default function Hero({ onJumpToSection }) {
             </motion.p>
           </motion.div>
 
-          {/* 3. Name (front layer, scaled +12% larger, wraps cleanly on narrow mobile) */}
+          {/* 3. Name (front layer, scaled -20% smaller, wraps cleanly on narrow mobile) */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: nameY, opacity: nameOpacity }}
-            className="relative z-20 mt-1.5 sm:mt-2 will-change-transform"
+            className="relative z-20 mt-1 sm:mt-1.5 will-change-transform"
           >
             <motion.h1
               {...enterUp(0.55)}
-              className="font-normal text-ink tracking-[0.005em] leading-[0.94] text-[clamp(3.3rem,9.5vw,9.2rem)] sm:whitespace-nowrap [font-synthesis:none]"
+              className="font-normal text-ink tracking-[0.005em] leading-[0.94] text-[clamp(2.65rem,7.6vw,7.35rem)] sm:whitespace-nowrap [font-synthesis:none]"
             >
               <Display className="block sm:inline">{hero.firstName}</Display>{' '}
               <em className="block sm:inline font-serif italic font-normal">{hero.lastName}</em>
@@ -257,7 +257,7 @@ export default function Hero({ onJumpToSection }) {
           {/* 4. Tagline + 5. Actions */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: bodyY, opacity: bodyOpacity }}
-            className="relative z-20 mt-3 sm:mt-4 flex flex-col items-center will-change-transform"
+            className="relative z-20 mt-2.5 sm:mt-3 flex flex-col items-center will-change-transform"
           >
             <motion.p
               {...enterUp(0.75)}
@@ -268,7 +268,7 @@ export default function Hero({ onJumpToSection }) {
 
             <motion.div
               {...enterUp(0.95)}
-              className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-5 sm:gap-7"
+              className="mt-3.5 sm:mt-4 flex flex-wrap items-center justify-center gap-5 sm:gap-7"
             >
               <button
                 ref={magneticExplore.ref}
@@ -307,7 +307,7 @@ export default function Hero({ onJumpToSection }) {
           {/* 6. Spaced Caption */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: captionY, opacity: captionOpacity }}
-            className="relative z-20 mt-4 sm:mt-5 will-change-transform"
+            className="relative z-20 mt-3 sm:mt-3.5 will-change-transform"
           >
             <motion.p
               {...enterUp(1.12)}
