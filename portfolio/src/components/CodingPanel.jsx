@@ -240,7 +240,7 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
       </p>
 
       {/* 1. RATING GRAPH */}
-      <div className="bg-surface border border-hairline rounded-sm p-5 sm:p-6">
+      <div className="glass-card rounded-[20px] p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
             <div className="flex items-center gap-2.5">
@@ -388,7 +388,7 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
 
       {/* 2. PROBLEMS SOLVED BREAKDOWN & 3. TOPIC STRENGTH */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-surface border border-hairline rounded-sm p-5 sm:p-6">
+        <div className="glass-card rounded-[20px] p-5 sm:p-6">
           <h4 className="font-mono text-xs uppercase tracking-[0.12em] text-muted mb-4">
             Problems Solved Breakdown
           </h4>
@@ -501,7 +501,7 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
           )}
         </div>
 
-        <div className="bg-surface border border-hairline rounded-sm p-5 sm:p-6">
+        <div className="glass-card rounded-[20px] p-5 sm:p-6">
           <TopicBars
             topics={data.topTopics}
             note={
@@ -514,7 +514,7 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
       </div>
 
       {/* 4. SUBMISSION HEATMAP */}
-      <div className="bg-surface border border-hairline rounded-sm p-5 sm:p-6">
+      <div className="glass-card rounded-[20px] p-5 sm:p-6">
         <SubmissionHeatmap
           cells={data.heatmap}
           titleNote={
@@ -528,7 +528,7 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
       </div>
 
       {/* 5. CONTEST HISTORY TABLE */}
-      <div className="bg-surface border border-hairline rounded-sm p-5 sm:p-6">
+      <div className="glass-card rounded-[20px] p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3 mb-4">
           <h4 className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
             Contest History ({data.ratingHistory.length})
@@ -578,7 +578,7 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
       {/* 6. HIGHLIGHTS ROW & BADGES */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {data.badges.map((badge) => (
-          <div key={badge.name} className="bg-surface border border-hairline rounded-sm p-4">
+          <div key={badge.name} className="glass-card rounded-[18px] p-4">
             <div className="font-heading text-sm font-semibold text-ink">{badge.name}</div>
             <div className="text-xs text-muted mt-1">{badge.detail}</div>
           </div>
@@ -586,7 +586,7 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
       </div>
 
       {platformKey === 'leetcode' && (
-        <div className="bg-surface border border-hairline rounded-sm px-4 py-3 flex flex-wrap gap-x-8 gap-y-2 text-xs font-mono text-muted">
+        <div className="glass-card rounded-[18px] px-4 py-3 flex flex-wrap gap-x-8 gap-y-2 text-xs font-mono text-muted">
           <span>Global Rank: <strong className="text-ink">63,099 / 894,850</strong></span>
           <span>Contests Attended: <strong className="text-ink">28</strong></span>
           <span>Profile Rank: <strong className="text-ink">79,887</strong></span>
@@ -617,10 +617,10 @@ function SummaryMetricCard({ card, reduced, onSelect }) {
       ref={tilt.ref}
       onMouseMove={tilt.onMouseMove}
       onMouseLeave={tilt.onMouseLeave}
-      className="glass-card border border-hairline rounded-md p-6 flex flex-col justify-between gap-5 hover:border-coral/50"
+      className="glass-card rounded-[20px] p-6 flex flex-col justify-between gap-5"
     >
       <div>
-        <div className="flex items-center justify-between gap-2 pb-4 border-b border-hairline mb-4">
+        <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/[0.06] mb-4">
           <div className="flex items-center gap-2">
             <PlatformLogo platform={card.platform} />
             <h3 className="font-heading text-lg font-semibold text-ink">{card.platform}</h3>
@@ -673,7 +673,7 @@ function SummaryMetricCard({ card, reduced, onSelect }) {
       <button
         type="button"
         onClick={() => onSelect(card.key)}
-        className="btn-sheen w-full py-2.5 border border-hairline hover:border-coral text-ink text-xs font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+        className="btn-sheen w-full py-2.5 bg-white/[0.02] border border-white/[0.07] hover:border-white/[0.16] hover:shadow-[0_0_24px_-6px_rgba(56,189,248,0.16)] text-ink text-xs font-medium rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
       >
         <span className="relative z-10">View details</span>
       </button>
@@ -756,7 +756,7 @@ export default function CodingPanel() {
     <div className="space-y-6">
       {/* A. Overview Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-surface border border-hairline rounded-sm p-4 sm:p-5">
+        <div className="glass-card rounded-[20px] p-4 sm:p-5">
           <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
             Total Solved
           </div>
@@ -769,7 +769,7 @@ export default function CodingPanel() {
           </div>
         </div>
 
-        <div className="glass-card border border-hairline rounded-md p-4 sm:p-5">
+        <div className="glass-card rounded-[20px] p-4 sm:p-5">
           <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
             Total Contests
           </div>
@@ -781,7 +781,7 @@ export default function CodingPanel() {
           </div>
         </div>
 
-        <div className="glass-card border border-hairline rounded-md p-4 sm:p-5">
+        <div className="glass-card rounded-[20px] p-4 sm:p-5">
           <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
             Highest Rating
           </div>
@@ -793,7 +793,7 @@ export default function CodingPanel() {
           </div>
         </div>
 
-        <div className="glass-card border border-hairline rounded-md p-4 sm:p-5">
+        <div className="glass-card rounded-[20px] p-4 sm:p-5">
           <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
             Active Days (1Y)
           </div>
@@ -818,10 +818,10 @@ export default function CodingPanel() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-2 text-xs font-mono rounded-sm border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+                className={`px-4 py-2 text-xs font-mono rounded-[14px] border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
                   active
-                    ? 'bg-coral text-white border-coral'
-                    : 'bg-surface border-hairline text-muted hover:text-ink hover:border-coral/50'
+                    ? 'bg-coral text-white border-coral/80 shadow-[0_0_22px_-6px_rgba(232,66,63,0.32)]'
+                    : 'bg-white/[0.025] border-white/[0.06] text-muted hover:text-ink hover:border-white/[0.14]'
                 }`}
               >
                 {tab.label}

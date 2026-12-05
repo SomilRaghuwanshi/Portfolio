@@ -45,7 +45,7 @@ export default function AccordionRow({
       id={id}
       ref={rowRef}
       aria-labelledby={buttonId}
-      className="border-b border-hairline scroll-mt-20"
+      className="section-horizon-bottom scroll-mt-20"
     >
       <button
         id={buttonId}
@@ -83,8 +83,8 @@ export default function AccordionRow({
           aria-hidden="true"
           className={`flex-shrink-0 w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${
             isOpen
-              ? 'border-coral bg-coral/10 text-coral rotate-45'
-              : 'border-hairline text-muted group-hover:border-coral group-hover:text-coral'
+              ? 'border-coral/70 bg-coral/10 text-coral rotate-45 shadow-[0_0_20px_-4px_rgba(232,66,63,0.22)]'
+              : 'border-white/[0.08] bg-white/[0.02] text-muted group-hover:border-white/[0.18] group-hover:text-ink group-hover:shadow-[0_0_20px_-4px_rgba(56,189,248,0.16)]'
           }`}
         >
           <Plus className="w-4 h-4" />

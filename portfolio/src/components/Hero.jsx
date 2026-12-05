@@ -130,7 +130,7 @@ export default function Hero({ onJumpToSection }) {
     <section
       id="home"
       ref={heroRef}
-      className={`relative bg-void border-b border-hairline ${
+      className={`relative bg-gradient-to-b from-black via-black to-[#050816] section-horizon-bottom ${
         isMotionDisabled ? '' : 'min-h-[145vh]'
       }`}
     >
@@ -170,23 +170,30 @@ export default function Hero({ onJumpToSection }) {
               }}
             />
 
-            {/* 3 stacked right-aligned lines flanking the portrait on desktop, centered compactly below on smaller screens */}
+            {/* 3 stacked right-aligned role items flanking the upper portrait on desktop, compactly centered on smaller screens */}
             {hero.roles && hero.roles.length > 0 && (
               <motion.ul
                 aria-label="Core disciplines"
                 style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
-                className="relative z-20 mt-4 lg:mt-0 flex flex-wrap justify-center gap-x-6 gap-y-2.5 lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 lg:flex-col lg:items-end lg:text-right lg:gap-7 will-change-transform"
+                className="relative z-20 mt-4 lg:mt-0 flex flex-wrap justify-center gap-x-4 gap-y-2 lg:absolute lg:right-0 lg:top-[38%] lg:-translate-y-1/2 lg:flex-col lg:items-end lg:text-right lg:gap-3.5 lg:pr-5 will-change-transform"
               >
+                {/* Delicate vertical horizon spine linking the 3 disciplines on desktop */}
+                <span
+                  aria-hidden="true"
+                  className="hidden lg:block absolute right-0 top-2 bottom-2 w-[1px] bg-gradient-to-b from-transparent via-[#F25943]/40 to-transparent"
+                />
+
                 {hero.roles.map((role, idx) => (
                   <motion.li
                     key={role}
                     {...enterUp(0.58 + idx * 0.14)}
-                    className="group flex flex-col items-center lg:items-end"
+                    className="group relative flex items-center gap-2.5 lg:flex-row-reverse rounded-full px-3 py-1.5 lg:px-4 lg:py-2 border border-white/[0.04] lg:border-transparent bg-white/[0.02] lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none hover:border-[#F25943]/25 hover:bg-[#F25943]/[0.06] lg:hover:-translate-x-1.5 transition-all duration-300"
                   >
-                    <span className="font-mono text-[10px] tracking-[0.2em] text-coral mb-0.5 transition-transform duration-200 lg:group-hover:-translate-x-1">
-                      0{idx + 1}
-                    </span>
-                    <span className="font-heading text-sm sm:text-base lg:text-xl xl:text-2xl font-semibold tracking-tight text-ink whitespace-nowrap">
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full bg-[#F25943] shadow-[0_0_12px_rgba(242,89,67,0.7)] flex-shrink-0 transition-transform duration-300 group-hover:scale-125"
+                    />
+                    <span className="font-heading text-xs sm:text-sm lg:text-lg xl:text-[1.3rem] font-medium tracking-[-0.01em] whitespace-nowrap bg-gradient-to-r from-[#FF7D54] via-[#F25943] to-[#E8423F] bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(242,89,67,0.18)]">
                       {role}
                     </span>
                   </motion.li>
@@ -246,7 +253,7 @@ export default function Hero({ onJumpToSection }) {
                 onClick={() =>
                   onJumpToSection(hero.primaryCta.targetAccordion, hero.primaryCta.targetSection)
                 }
-                className="btn-sheen px-6 py-2.5 rounded-full bg-[#0B0B0B] border border-[#333333] hover:border-coral hover:shadow-[0_0_24px_-6px_rgba(232,66,63,0.35)] text-ink text-xs sm:text-sm font-medium transition-[border-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                className="btn-sheen px-6 py-2.5 rounded-full bg-white/[0.03] border border-white/[0.08] hover:border-sky-400/35 hover:shadow-[0_0_26px_-6px_rgba(56,189,248,0.22)] text-ink text-xs sm:text-sm font-medium transition-[border-color,box-shadow,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
               >
                 <span className="relative z-10">{hero.primaryCta.label} ↓</span>
               </button>
@@ -289,11 +296,11 @@ export default function Hero({ onJumpToSection }) {
         {/* 7. Bottom Stats Strip */}
         <motion.div
           style={isMotionDisabled ? undefined : { y: statsY }}
-          className="relative z-30 w-full bg-canvas border-t border-hairline will-change-transform"
+          className="relative z-30 w-full bg-gradient-to-b from-transparent via-[#050816]/65 to-[#050816]/90 backdrop-blur-xl section-horizon-top will-change-transform"
         >
           <motion.div
             {...enterUp(1.28)}
-            className="max-w-[1280px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-hairline"
+            className="max-w-[1280px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.04]"
           >
             {hero.stats.map((stat) => (
               <StripStat

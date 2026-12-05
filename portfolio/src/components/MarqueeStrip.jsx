@@ -23,7 +23,7 @@ export default function MarqueeStrip() {
 
   return (
     <div
-      className="marquee-group border-b border-hairline bg-void py-7 overflow-hidden"
+      className="marquee-group section-horizon-bottom bg-transparent py-8 overflow-hidden"
       aria-label="Core principles: Build, Solve, Ship, Learn"
     >
       {isMotionDisabled ? (

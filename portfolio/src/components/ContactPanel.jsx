@@ -94,7 +94,7 @@ export default function ContactPanel() {
           return (
             <div
               key={ch.id}
-              className="group glass-card border border-hairline rounded-md p-4 flex items-center justify-between gap-3 hover:-translate-y-0.5 hover:border-coral/60"
+              className="group glass-card rounded-[20px] p-4 flex items-center justify-between gap-3 hover:-translate-y-0.5"
             >
               <a
                 href={ch.href}
@@ -143,7 +143,7 @@ export default function ContactPanel() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="glass-card border border-hairline rounded-md p-6 max-w-2xl space-y-4"
+        className="glass-card rounded-[22px] p-6 max-w-2xl space-y-4"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -156,7 +156,7 @@ export default function ContactPanel() {
               value={formData.name}
               onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
               placeholder="Your name"
-              className="w-full bg-canvas border border-hairline focus:border-coral rounded-sm px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none"
+              className="w-full bg-[#0B1220]/55 border border-white/[0.07] focus:border-sky-400/45 rounded-xl px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none transition-colors duration-300"
             />
           </div>
           <div>
@@ -169,7 +169,7 @@ export default function ContactPanel() {
               value={formData.email}
               onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
               placeholder="you@example.com"
-              className="w-full bg-canvas border border-hairline focus:border-coral rounded-sm px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none"
+              className="w-full bg-[#0B1220]/55 border border-white/[0.07] focus:border-sky-400/45 rounded-xl px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none transition-colors duration-300"
             />
           </div>
         </div>

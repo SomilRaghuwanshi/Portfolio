@@ -15,7 +15,7 @@ export default function JourneyTimeline() {
   });
 
   return (
-    <section id="journey" className="border-b border-hairline bg-void py-20 sm:py-28">
+    <section id="journey" className="section-horizon-bottom section-twilight py-20 sm:py-28">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <SectionTitle
           eyebrow={eyebrow}
@@ -52,7 +52,7 @@ export default function JourneyTimeline() {
                   aria-hidden="true"
                   className="absolute -left-[29px] sm:-left-[41px] top-6 w-2.5 h-2.5 rounded-full bg-coral border-2 border-void"
                 />
-                <div className="glass-card border border-hairline/70 hover:border-coral/40 rounded-md p-5 sm:p-6">
+                <div className="glass-card rounded-[20px] p-5 sm:p-6">
                   <div className="font-mono text-xs text-muted mb-1">{entry.date}</div>
                   <h3 className="font-heading text-xl sm:text-2xl font-semibold text-ink mb-2">
                     {entry.phase}

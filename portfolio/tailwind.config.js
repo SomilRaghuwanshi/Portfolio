@@ -4,15 +4,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: '#0A0A0A',
+        canvas: '#050816',
         void: '#000000',
-        surface: '#111111',
-        'surface-hover': '#161616',
+        surface: 'rgba(255, 255, 255, 0.025)',
+        'surface-hover': 'rgba(255, 255, 255, 0.045)',
         ink: '#F2F2F2',
         muted: '#8A8A8A',
-        hairline: '#222222',
+        hairline: 'rgba(255, 255, 255, 0.06)',
         coral: '#E8423F',
         copper: '#C96858',
+        navy: '#0B1220',
       },
       fontFamily: {
         display: ['"Cravelo"', '"Instrument Serif"', '"Cormorant Garamond"', 'Georgia', 'serif'],

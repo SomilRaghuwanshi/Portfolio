@@ -55,7 +55,7 @@ export default function CursorSpotlight() {
       className="fixed top-0 left-0 w-[640px] h-[640px] rounded-full pointer-events-none z-[1] hidden lg:block will-change-transform"
       style={{
         background:
-          'radial-gradient(circle, rgba(232, 66, 63, 0.055) 0%, rgba(255, 255, 255, 0.025) 36%, transparent 70%)',
+          'radial-gradient(circle, rgba(56, 189, 248, 0.05) 0%, rgba(139, 92, 246, 0.03) 38%, transparent 70%)',
       }}
     />
   );

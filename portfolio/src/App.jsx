@@ -174,7 +174,7 @@ export default function App() {
     <MotionProvider>
       <PageLoader />
       <CursorSpotlight />
-      <div className="min-h-screen bg-canvas text-ink flex flex-col overflow-x-hidden">
+      <div className="min-h-screen bg-transparent text-ink flex flex-col overflow-x-hidden">
         <ScrollProgressBar />
         <Navbar activeNav={activeNav} onNavigate={handleNavigate} />
 
@@ -192,7 +192,7 @@ export default function App() {
             />
 
             {/* 1. 01 / THE PERSON BEHIND THE WORK */}
-            <section id="about-intro" className="border-b border-hairline py-20 sm:py-28">
+            <section id="about-intro" className="section-horizon-bottom section-twilight py-20 sm:py-28">
               <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
                 <SectionTitle
                   eyebrow={narrative.aboutIntro.eyebrow}
@@ -237,7 +237,7 @@ export default function App() {
             <MarqueeStrip />
 
             {/* 3. 02 / SELECTED WORK */}
-            <section id="work" className="border-b border-hairline bg-void py-20 sm:py-28">
+            <section id="work" className="section-horizon-bottom bg-transparent py-20 sm:py-28">
               <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
                 <SectionTitle
                   eyebrow={narrative.workIntro.eyebrow}
@@ -247,11 +247,12 @@ export default function App() {
                 />
 
                 {/* Big Numbered Project Rows */}
-                <div className="border-t border-hairline mb-10">
+                <div className="horizon-divider" aria-hidden="true" />
+                <div className="mb-10">
                   {sections.projects.items.map((proj, idx) => (
                     <div
                       key={proj.id}
-                      className="group py-6 sm:py-8 border-b border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                      className="group py-6 sm:py-8 section-horizon-bottom flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                     >
                       <div className="flex items-baseline gap-4 sm:gap-8 min-w-0">
                         <span className="font-mono text-xs text-coral">
@@ -316,7 +317,7 @@ export default function App() {
             <MultipliedStats />
 
             {/* 6. 05 / CODING PROFILES */}
-            <section id="coding-section" className="border-b border-hairline py-20 sm:py-28">
+            <section id="coding-section" className="section-horizon-bottom section-twilight py-20 sm:py-28">
               <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
                 <SectionTitle
                   eyebrow={narrative.codingIntro.eyebrow}
@@ -347,7 +348,7 @@ export default function App() {
             <JourneyTimeline />
 
             {/* 8. 07 / RESUME */}
-            <section id="resume-section" className="border-b border-hairline py-20 sm:py-28">
+            <section id="resume-section" className="section-horizon-bottom section-twilight py-20 sm:py-28">
               <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
                 <SectionTitle
                   eyebrow={narrative.resumeIntro.eyebrow}
@@ -369,7 +370,7 @@ export default function App() {
             </section>
 
             {/* 9. 08 / LET'S MAKE IT MATTER */}
-            <section id="closing" className="py-20 sm:py-28 bg-void">
+            <section id="closing" className="py-20 sm:py-28 bg-transparent">
               <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
                 <SectionTitle
                   eyebrow={narrative.closing.eyebrow}

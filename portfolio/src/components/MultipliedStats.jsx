@@ -58,7 +58,7 @@ function BigStat({ prefix = '', value, decimals = 0, displaySuffix = '', caption
         ref={tilt.ref}
         onMouseMove={tilt.onMouseMove}
         onMouseLeave={tilt.onMouseLeave}
-        className="glass-card border border-hairline hover:border-coral/40 rounded-md p-6 sm:p-8 h-full flex flex-col justify-between"
+        className="glass-card rounded-[20px] p-6 sm:p-8 h-full flex flex-col justify-between"
       >
         <div className="font-serif text-4xl sm:text-5xl lg:text-[3.25rem] font-normal leading-none tracking-tight text-ink tabular-nums">
           {prefix && <span className="text-coral">{prefix}</span>}
@@ -75,7 +75,7 @@ export default function MultipliedStats() {
   const { eyebrow, headlineLead, headlineItalic, stats } = SITE_CONTENT.narrative.multiplied;
 
   return (
-    <section className="border-b border-hairline bg-void py-20 sm:py-28">
+    <section className="section-horizon-bottom section-twilight py-20 sm:py-28">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <SectionTitle
           eyebrow={eyebrow}

@@ -10,8 +10,8 @@ export default function ResumePanel() {
   return (
     <div className="space-y-6">
       {/* Resume PDF Preview Card */}
-      <div className="glass-card border border-hairline rounded-md overflow-hidden">
-        <div className="px-4 py-3 border-b border-hairline flex items-center justify-between gap-2 bg-canvas/60">
+      <div className="glass-card rounded-[20px] overflow-hidden">
+        <div className="px-4 py-3 border-b border-white/[0.06] flex items-center justify-between gap-2 bg-[#0B1220]/50">
           <div className="flex items-center gap-2 min-w-0">
             <FileText className="w-4 h-4 text-coral flex-shrink-0" aria-hidden="true" />
             <span className="font-mono text-xs text-ink truncate">{downloadFilename}</span>
@@ -69,7 +69,7 @@ export default function ResumePanel() {
             href={pdfPath}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-sheen inline-flex items-center gap-2 px-5 py-3 border border-hairline hover:border-coral text-ink text-xs sm:text-sm font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+            className="btn-sheen inline-flex items-center gap-2 px-5 py-3 bg-white/[0.025] border border-white/[0.08] hover:border-white/[0.18] hover:shadow-[0_0_24px_-6px_rgba(56,189,248,0.16)] text-ink text-xs sm:text-sm font-medium rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
           >
             <span className="relative z-10">View in new tab</span>
             <ExternalLink className="relative z-10 w-4 h-4" aria-hidden="true" />

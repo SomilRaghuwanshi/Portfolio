@@ -17,16 +17,22 @@
 
 @layer base {
   html {
-    background-color: #0A0A0A;
+    background-color: #050816;
     color: #F2F2F2;
     font-family: 'DM Sans', system-ui, sans-serif;
     overflow-x: hidden;
     scrollbar-width: thin;
-    scrollbar-color: #262626 #0A0A0A;
+    scrollbar-color: rgba(255, 255, 255, 0.12) #050816;
   }
 
   body {
-    background-color: #0A0A0A;
+    background-color: #050816;
+    background-image:
+      radial-gradient(ellipse 95% 32% at 22% 20%, rgba(56, 189, 248, 0.045), transparent 68%),
+      radial-gradient(ellipse 85% 35% at 80% 42%, rgba(232, 66, 63, 0.032), transparent 68%),
+      radial-gradient(ellipse 90% 35% at 28% 66%, rgba(139, 92, 246, 0.045), transparent 68%),
+      radial-gradient(ellipse 85% 32% at 75% 88%, rgba(59, 130, 246, 0.04), transparent 68%),
+      linear-gradient(180deg, #000000 0%, #02040d 16%, #050816 32%, #080f1f 66%, #050816 100%);
     color: #F2F2F2;
     overflow-x: hidden;
   }
@@ -36,16 +42,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #0A0A0A;
+    background: #050816;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #222222;
+    background: rgba(255, 255, 255, 0.1);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #333333;
+    background: rgba(255, 255, 255, 0.2);
   }
 }
 
@@ -94,7 +100,7 @@
 
 .marquee-outlined {
   color: transparent;
-  -webkit-text-stroke: 1px #2E2E2E;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -103,29 +109,97 @@
   }
 }
 
-/* Tactile glassmorphism surface with subtle inner highlight and depth shadow */
+/* Translucent glassmorphism card with soft diffused sunset/twilight halo */
 .glass-card {
   background: linear-gradient(
-    180deg,
-    rgba(22, 22, 24, 0.78) 0%,
-    rgba(13, 13, 15, 0.88) 100%
+    155deg,
+    rgba(255, 255, 255, 0.028) 0%,
+    rgba(11, 18, 32, 0.24) 58%,
+    rgba(255, 255, 255, 0.012) 100%
   );
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 22px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
-    0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    0 24px 56px -18px rgba(2, 6, 23, 0.78),
+    0 0 38px -4px rgba(56, 189, 248, 0.048),
+    0 0 46px -6px rgba(232, 66, 63, 0.032);
   transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.42s ease,
+    background 0.42s ease,
+    box-shadow 0.42s ease;
 }
 
 .glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.09);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-    0 18px 42px -12px rgba(0, 0, 0, 0.8),
-    0 0 28px -8px rgba(147, 197, 253, 0.14);
+    0 28px 64px -16px rgba(2, 6, 23, 0.88),
+    0 0 44px -2px rgba(59, 130, 246, 0.08),
+    0 0 48px -4px rgba(139, 92, 246, 0.065);
+}
+
+/* Feathered "sunset horizon" separators — 5-6% opacity, fading seamlessly to transparency */
+.section-horizon-bottom,
+.section-horizon-top {
+  position: relative;
+}
+
+.section-horizon-bottom::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 66, 63, 0.042) 24%,
+    rgba(255, 255, 255, 0.055) 50%,
+    rgba(56, 189, 248, 0.045) 76%,
+    transparent 100%
+  );
+  box-shadow: 0 0 40px 3px rgba(139, 92, 246, 0.045);
+}
+
+.section-horizon-top::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(251, 146, 60, 0.045) 22%,
+    rgba(56, 189, 248, 0.06) 50%,
+    rgba(139, 92, 246, 0.045) 78%,
+    transparent 100%
+  );
+  box-shadow: 0 0 42px 3px rgba(56, 189, 248, 0.045);
+}
+
+.horizon-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 4%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 96%
+  );
+}
+
+/* Transparent so consecutive sections share the single continuous page twilight flow */
+.section-twilight {
+  background: transparent;
 }
 
 /* Interactive button light-sweep sheen + soft focus/hover halo (GPU transform) */

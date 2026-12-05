@@ -13,11 +13,11 @@ function ProjectCard({ project }) {
       ref={tilt.ref}
       onMouseMove={tilt.onMouseMove}
       onMouseLeave={tilt.onMouseLeave}
-      className="group glass-card border border-hairline rounded-md overflow-hidden flex flex-col lg:grid lg:grid-cols-12 hover:border-coral/60"
+      className="group glass-card rounded-[22px] overflow-hidden flex flex-col lg:grid lg:grid-cols-12"
     >
       {/* Thumbnail with Clip-Path Reveal, Scroll Zoom & 400ms Hover Zoom */}
       <div
-        className={`bg-[#141414] border-b lg:border-b-0 lg:border-r border-hairline flex items-center justify-center overflow-hidden relative ${
+        className={`bg-[#0B1220]/35 flex items-center justify-center overflow-hidden relative ${
           project.featured
             ? 'lg:col-span-7 aspect-[16/9] lg:aspect-auto lg:min-h-[310px]'
             : 'lg:col-span-5 aspect-[16/9] lg:aspect-auto lg:min-h-[240px]'
@@ -68,7 +68,7 @@ function ProjectCard({ project }) {
             {project.tech.map((tag) => (
               <span
                 key={tag}
-                className="font-mono text-[11px] px-2.5 py-0.5 border border-hairline text-muted rounded-sm"
+                className="font-mono text-[11px] px-2.5 py-0.5 bg-white/[0.02] border border-white/[0.06] text-muted rounded-full"
               >
                 {tag}
               </span>

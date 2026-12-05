@@ -23,7 +23,7 @@ function ProcessStepCard({ step, idx, isMotionDisabled }) {
         ref={tilt.ref}
         onMouseMove={tilt.onMouseMove}
         onMouseLeave={tilt.onMouseLeave}
-        className="glass-card border border-hairline rounded-md p-6 h-full flex flex-col justify-between gap-4 hover:border-coral/50"
+        className="glass-card rounded-[20px] p-6 h-full flex flex-col justify-between gap-4"
       >
         <div>
           <span className="font-mono text-xs text-coral block mb-3">{step.num}</span>
@@ -47,7 +47,7 @@ export default function ProcessTabs() {
   const currentTab = tabs.find((t) => t.id === activeId) || tabs[0];
 
   return (
-    <section id="process" className="border-b border-hairline py-20 sm:py-28">
+    <section id="process" className="section-horizon-bottom section-twilight py-20 sm:py-28">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <SectionTitle
           eyebrow={eyebrow}
@@ -66,10 +66,10 @@ export default function ProcessTabs() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setActiveId(tab.id)}
-                className={`relative px-4 py-2 text-xs sm:text-sm font-mono rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+                className={`relative px-4 py-2 text-xs sm:text-sm font-mono rounded-[14px] border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
                   active
-                    ? 'text-white border-coral'
-                    : 'glass-card border-hairline text-muted hover:text-ink hover:border-coral/60'
+                    ? 'text-white border-coral/80 shadow-[0_0_24px_-6px_rgba(232,66,63,0.3)]'
+                    : 'bg-white/[0.025] border-white/[0.06] text-muted hover:text-ink hover:border-white/[0.12] hover:shadow-[0_0_24px_-6px_rgba(56,189,248,0.12)]'
                 }`}
               >
                 {active && (
@@ -77,7 +77,7 @@ export default function ProcessTabs() {
                     layoutId={isMotionDisabled ? undefined : 'process-tab-bg'}
                     transition={{ type: 'spring', stiffness: 360, damping: 30 }}
                     aria-hidden="true"
-                    className="absolute inset-0 bg-coral rounded-[5px]"
+                    className="absolute inset-0 bg-coral rounded-[13px]"
                   />
                 )}
                 <span className="relative z-10">{tab.label}</span>

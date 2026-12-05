@@ -47,10 +47,10 @@ export default function Navbar({ activeNav, onNavigate }) {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
+      className={`sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
         scrolled
-          ? 'bg-canvas/80 backdrop-blur-xl border-b border-hairline shadow-[0_8px_32px_-8px_rgba(0,0,0,0.75)]'
-          : 'bg-transparent border-b border-transparent'
+          ? 'bg-[#050816]/65 backdrop-blur-2xl shadow-[0_12px_40px_-10px_rgba(2,6,23,0.8)]'
+          : 'bg-transparent'
       }`}
     >
       <div
@@ -104,10 +104,10 @@ export default function Navbar({ activeNav, onNavigate }) {
             onClick={toggleMotion}
             aria-pressed={!motionEnabled}
             aria-label={motionEnabled ? 'Turn animations off' : 'Turn animations on'}
-            className={`hidden sm:inline-flex items-center px-2 py-1 border rounded-sm font-mono text-[10px] tracking-[0.08em] uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+            className={`hidden sm:inline-flex items-center px-2.5 py-1 border rounded-full font-mono text-[10px] tracking-[0.08em] uppercase transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
               motionEnabled
-                ? 'border-hairline text-muted hover:text-ink hover:border-coral/60'
-                : 'border-coral text-coral bg-coral/10'
+                ? 'border-white/[0.08] bg-white/[0.02] text-muted hover:text-ink hover:border-white/[0.16]'
+                : 'border-coral/70 text-coral bg-coral/10'
             }`}
           >
             {motionEnabled ? 'MOTION ON' : 'MOTION OFF'}
@@ -163,7 +163,7 @@ export default function Navbar({ activeNav, onNavigate }) {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden overflow-hidden bg-canvas/95 backdrop-blur-md border-b border-hairline"
+            className="lg:hidden overflow-hidden bg-[#050816]/90 backdrop-blur-xl section-horizon-bottom"
           >
             <div className="px-5 py-5 flex flex-col gap-3">
               {SITE_CONTENT.navLinks.map((item, idx) => {
@@ -180,7 +180,7 @@ export default function Navbar({ activeNav, onNavigate }) {
                         ? { duration: 0 }
                         : { duration: 0.25, delay: idx * 0.035, ease: [0.22, 1, 0.36, 1] }
                     }
-                    className={`py-2 text-sm uppercase tracking-[0.08em] border-b border-hairline/60 last:border-none transition-colors ${
+                    className={`py-2 text-sm uppercase tracking-[0.08em] border-b border-white/[0.05] last:border-none transition-colors ${
                       isActive ? 'text-coral font-medium' : 'text-ink hover:text-coral'
                     }`}
                   >
@@ -222,10 +222,10 @@ export default function Navbar({ activeNav, onNavigate }) {
                   type="button"
                   onClick={toggleMotion}
                   aria-pressed={!motionEnabled}
-                  className={`px-2.5 py-1 border rounded-sm font-mono text-[10px] tracking-[0.08em] uppercase transition-colors ${
+                  className={`px-2.5 py-1 border rounded-full font-mono text-[10px] tracking-[0.08em] uppercase transition-colors ${
                     motionEnabled
-                      ? 'border-hairline text-muted hover:text-ink'
-                      : 'border-coral text-coral bg-coral/10'
+                      ? 'border-white/[0.08] bg-white/[0.02] text-muted hover:text-ink'
+                      : 'border-coral/70 text-coral bg-coral/10'
                   }`}
                 >
                   {motionEnabled ? 'MOTION ON' : 'MOTION OFF'}

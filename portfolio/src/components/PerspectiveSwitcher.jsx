@@ -24,7 +24,7 @@ export default function PerspectiveSwitcher({ onSelectAction }) {
   };
 
   return (
-    <section className="border-b border-hairline py-20 sm:py-24">
+    <section className="section-horizon-bottom section-twilight py-20 sm:py-24">
       <motion.div
         initial={isMotionDisabled ? false : { opacity: 0, x: -18 }}
         whileInView={{ opacity: 1, x: 0 }}
@@ -51,10 +51,10 @@ export default function PerspectiveSwitcher({ onSelectAction }) {
                 aria-selected={active}
                 onClick={() => setSelectedId(item.id)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
-                className={`relative px-5 py-2.5 rounded-md border font-heading text-sm sm:text-base font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+                className={`relative px-5 py-2.5 rounded-[14px] border font-heading text-sm sm:text-base font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
                   active
-                    ? 'text-white border-coral'
-                    : 'glass-card border-hairline text-muted hover:text-ink hover:border-coral/60'
+                    ? 'text-white border-coral/80 shadow-[0_0_24px_-6px_rgba(232,66,63,0.3)]'
+                    : 'bg-white/[0.025] border-white/[0.06] text-muted hover:text-ink hover:border-white/[0.12] hover:shadow-[0_0_24px_-6px_rgba(56,189,248,0.12)]'
                 }`}
               >
                 {active && (
@@ -62,7 +62,7 @@ export default function PerspectiveSwitcher({ onSelectAction }) {
                     layoutId={isMotionDisabled ? undefined : 'perspective-active-bg'}
                     transition={{ type: 'spring', stiffness: 360, damping: 30 }}
                     aria-hidden="true"
-                    className="absolute inset-0 bg-coral rounded-[5px] -z-0"
+                    className="absolute inset-0 bg-coral rounded-[13px] -z-0"
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
