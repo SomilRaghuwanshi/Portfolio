@@ -227,10 +227,10 @@ export default function Hero({ onJumpToSection }) {
             )}
           </div>
 
-          {/* 2. Eyebrow & Name tucked cleanly up under the shoulders without touching the face */}
+          {/* 2. Eyebrow & Name positioned cleanly ~15% lower under the shoulders */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
-            className="mt-1 sm:-mt-8 lg:-mt-28 relative z-20 will-change-transform"
+            className="mt-1 sm:-mt-4 lg:-mt-12 relative z-20 will-change-transform"
           >
             <motion.p
               {...enterUp(0.35)}
