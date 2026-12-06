@@ -629,7 +629,7 @@ function SummaryMetricCard({ card, reduced, onSelect }) {
             href={card.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-[11px] px-2.5 py-1 border border-hairline hover:border-coral rounded-sm text-muted hover:text-ink transition-colors"
+            className="font-mono text-[11px] px-2.5 py-1 border border-white/[0.08] hover:border-coral rounded-md text-muted hover:text-ink transition-colors"
           >
             View Profile
           </a>
@@ -818,7 +818,7 @@ export default function CodingPanel() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-2 text-xs font-mono rounded-[14px] border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+                className={`px-4 py-1.5 text-xs font-mono rounded-full border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
                   active
                     ? 'bg-coral text-white border-coral/80 shadow-[0_0_22px_-6px_rgba(232,66,63,0.32)]'
                     : 'bg-white/[0.025] border-white/[0.06] text-muted hover:text-ink hover:border-white/[0.14]'
