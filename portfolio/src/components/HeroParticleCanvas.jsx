@@ -124,12 +124,12 @@ export default function HeroParticleCanvas({
           // Skip pure-black backdrop so silhouette blends organically
           if (lum < 0.065) continue;
 
-          // Elliptical edge attenuation matching radial vignette
-          const nx = (px / width - 0.5) / 0.48;
-          const ny = (py / height - 0.44) / 0.52;
+          // Elliptical edge attenuation matching radial vignette (keeps chest/shoulders rich)
+          const nx = (px / width - 0.5) / 0.49;
+          const ny = (py / height - 0.48) / 0.48;
           const dist = Math.sqrt(nx * nx + ny * ny);
-          if (dist > 1.05) continue;
-          const edgeFade = dist < 0.55 ? 1 : Math.max(0, 1 - (dist - 0.55) / 0.5);
+          if (dist > 1.02) continue;
+          const edgeFade = dist < 0.62 ? 1 : Math.max(0, 1 - (dist - 0.62) / 0.4);
 
           const isShoulderZone = py > height * 0.58;
           const waveRow = (py / height - 0.65) * 46;

@@ -62,19 +62,19 @@
   font-synthesis: none;
 }
 
-/* Soft CSS radial vignette mask for untouched B&W portrait — reaches 0 alpha well before edges */
+/* Soft CSS radial vignette mask keeping face, neck & sweater visible while reaching 0 alpha before edges */
 .portrait-fade-mask {
   -webkit-mask-image: radial-gradient(
-    ellipse 50% 48% at 50% 42%,
-    #000 30%,
-    rgba(0, 0, 0, 0.52) 56%,
-    transparent 86%
+    ellipse 51% 50% at 50% 48%,
+    #000 44%,
+    rgba(0, 0, 0, 0.72) 70%,
+    transparent 96%
   );
   mask-image: radial-gradient(
-    ellipse 50% 48% at 50% 42%,
-    #000 30%,
-    rgba(0, 0, 0, 0.52) 56%,
-    transparent 86%
+    ellipse 51% 50% at 50% 48%,
+    #000 44%,
+    rgba(0, 0, 0, 0.72) 70%,
+    transparent 96%
   );
 }
 

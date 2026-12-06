@@ -1,9 +1,10 @@
-import { ArrowUpRight, Code2 } from 'lucide-react';
+import { ArrowUpRight, Code2, Github } from 'lucide-react';
 import { SITE_CONTENT } from '../data/content';
 import RevealImage from './RevealImage';
 import { useCardTilt } from '../utils/useInteractiveMotion';
+import githubProfileImg from '../assets/projects/github-profile.png';
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, reverse = false }) {
   const hasLive = Boolean(project.liveUrl && project.liveUrl.trim());
   const hasCode = Boolean(project.codeUrl && project.codeUrl.trim());
   const tilt = useCardTilt(1.8);
@@ -15,13 +16,11 @@ function ProjectCard({ project }) {
       onMouseLeave={tilt.onMouseLeave}
       className="group glass-card rounded-[22px] overflow-hidden flex flex-col lg:grid lg:grid-cols-12"
     >
-      {/* Thumbnail with Clip-Path Reveal, Scroll Zoom & 400ms Hover Zoom */}
+      {/* Thumbnail (Left for VoteWise, Right for Parallax per zigzag layout) */}
       <div
-        className={`bg-[#0B1220]/35 flex items-center justify-center overflow-hidden relative ${
-          project.featured
-            ? 'lg:col-span-7 aspect-[16/9] lg:aspect-auto lg:min-h-[310px]'
-            : 'lg:col-span-5 aspect-[16/9] lg:aspect-auto lg:min-h-[240px]'
-        }`}
+        className={`bg-[#0B1220]/35 flex items-center justify-center overflow-hidden relative lg:col-span-7 aspect-[16/9] lg:aspect-auto ${
+          project.featured ? 'lg:min-h-[310px]' : 'lg:min-h-[260px]'
+        } ${reverse ? 'lg:order-2' : 'lg:order-1'}`}
       >
         {project.featured && (
           <span className="absolute top-4 left-4 z-10 font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 bg-coral text-white rounded-sm shadow-sm">
@@ -43,10 +42,11 @@ function ProjectCard({ project }) {
         )}
       </div>
 
+      {/* Text / Details Column (Right for VoteWise, Left for Parallax) */}
       <div
-        className={`flex flex-col justify-between ${
-          project.featured ? 'lg:col-span-5 p-6 sm:p-8' : 'lg:col-span-7 p-6 sm:p-7'
-        }`}
+        className={`flex flex-col justify-between lg:col-span-5 ${
+          project.featured ? 'p-6 sm:p-8' : 'p-6 sm:p-7'
+        } ${reverse ? 'lg:order-1' : 'lg:order-2'}`}
       >
         <div>
           <div className="flex items-start justify-between gap-2 mb-2.5">
@@ -108,13 +108,61 @@ function ProjectCard({ project }) {
   );
 }
 
+function GitHubProfileBanner() {
+  const tilt = useCardTilt(1.2);
+  const githubUrl = SITE_CONTENT.socials.github;
+
+  return (
+    <article
+      ref={tilt.ref}
+      onMouseMove={tilt.onMouseMove}
+      onMouseLeave={tilt.onMouseLeave}
+      className="group glass-card rounded-[22px] overflow-hidden"
+    >
+      <a
+        href={githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open Somil Raghuwanshi GitHub profile"
+        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+      >
+        <div className="px-5 sm:px-7 py-3.5 flex items-center justify-between gap-3 bg-[#0D1117]/80 border-b border-white/[0.05]">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Github className="w-4 h-4 text-coral flex-shrink-0" aria-hidden="true" />
+            <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink truncate">
+              GitHub Profile · @SomilRaghuwanshi
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-muted group-hover:text-coral transition-colors flex-shrink-0">
+            <span>View Profile</span>
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
+        </div>
+
+        <div className="bg-[#0D1117] px-4 sm:px-8 py-4 sm:py-6 flex items-center justify-center overflow-hidden">
+          <img
+            src={githubProfileImg}
+            alt="Somil Raghuwanshi GitHub profile and popular repositories"
+            loading="lazy"
+            className="w-full max-w-[1060px] h-auto rounded-lg object-contain transition-transform duration-[400ms] ease-out group-hover:scale-[1.015]"
+          />
+        </div>
+      </a>
+    </article>
+  );
+}
+
 export default function ProjectsPanel() {
   const { items } = SITE_CONTENT.sections.projects;
+  const voteWise = items[0];
+  const restProjects = items.slice(1);
 
   return (
     <div className="grid grid-cols-1 gap-6">
-      {items.map((project) => (
-        <ProjectCard key={project.id} project={project} />
+      {voteWise && <ProjectCard key={voteWise.id} project={voteWise} reverse={false} />}
+      <GitHubProfileBanner />
+      {restProjects.map((project, idx) => (
+        <ProjectCard key={project.id} project={project} reverse={idx % 2 === 0} />
       ))}
     </div>
   );
