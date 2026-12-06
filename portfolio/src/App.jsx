@@ -336,47 +336,51 @@ export default function App() {
                       aria-hidden="true"
                       className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
                     >
-                      {/* Enormous subtle dark-blue circular outline arcs across the upper-right dashboard */}
-                      <div className="absolute -bottom-36 -right-24 sm:-bottom-44 sm:-right-16 lg:-bottom-48 lg:-right-10 w-[640px] sm:w-[840px] lg:w-[1000px] aspect-square">
-                        <div
-                          className="absolute inset-0 rounded-full blur-3xl"
-                          style={{
-                            background:
-                              'radial-gradient(circle at 55% 48%, rgba(30, 58, 138, 0.05) 0%, rgba(23, 37, 84, 0.02) 45%, transparent 72%)',
-                          }}
-                        />
-                        <div className="absolute inset-0 rounded-full border border-[#3B82F6]/[0.055]" />
-                        <div className="absolute inset-[12%] rounded-full border border-[#3B82F6]/[0.04]" />
-                        <div className="absolute inset-[24%] rounded-full border border-white/[0.03]" />
-                      </div>
-
-                      {/* Khabib portrait anchored cleanly below KPIs: pointing hand in gap, face behind Codeforces */}
+                      {/* Faint #08090D -> #0B1020 ambient navy glow centered around (68%, 50%) */}
                       <div
-                        className="absolute bottom-[-2%] right-[-6%] sm:right-[-2%] w-[440px] sm:w-[540px] lg:w-[630px] h-[380px] sm:h-[450px] lg:h-[505px]"
+                        className="absolute inset-0"
                         style={{
-                          WebkitMaskImage:
-                            'radial-gradient(ellipse 52% 52% at 54% 44%, #000 34%, rgba(0, 0, 0, 0.65) 58%, transparent 82%)',
-                          maskImage:
-                            'radial-gradient(ellipse 52% 52% at 54% 44%, #000 34%, rgba(0, 0, 0, 0.65) 58%, transparent 82%)',
+                          background:
+                            'radial-gradient(ellipse 52% 62% at 68% 52%, rgba(11, 16, 32, 0.72) 0%, rgba(8, 9, 13, 0.35) 55%, transparent 82%)',
                         }}
-                      >
-                        <img
-                          src={khabibBg}
-                          alt=""
-                          loading="lazy"
-                          draggable={false}
-                          style={{
-                            filter: 'grayscale(88%) brightness(0.82) contrast(1.05) blur(1.5px)',
-                          }}
-                          className="w-full h-full object-cover object-[42%_8%] opacity-[0.15] mix-blend-lighten"
-                        />
+                      />
+
+                      {/* Enormous circular rings & subtle Khabib silhouette anchored at (68%, 62%) matching reference */}
+                      <div className="absolute left-[68%] top-[62%] -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[620px] lg:w-[700px] aspect-square">
+                        {/* Outer soft concentric circles (1px border, very low opacity, no bright glow) */}
+                        <div className="absolute -inset-[22%] rounded-full border border-[#1E3A8A]/[0.055]" />
+                        <div className="absolute -inset-[8%] rounded-full border border-[#1E3A8A]/[0.045]" />
+                        <div className="absolute inset-[8%] rounded-full border border-[#1E3A8A]/[0.035]" />
+
+                        {/* Circular radial-masked Khabib (face, pointing finger, upper shoulder; lower body fades out) */}
                         <div
-                          className="absolute inset-0"
+                          className="absolute inset-[2%] rounded-full overflow-hidden"
                           style={{
-                            background:
-                              'linear-gradient(180deg, rgba(1, 2, 5, 0) 0%, rgba(1, 2, 5, 0.3) 58%, rgba(1, 2, 5, 0.96) 94%)',
+                            WebkitMaskImage:
+                              'radial-gradient(circle at 50% 42%, #000 22%, rgba(0, 0, 0, 0.65) 48%, transparent 74%)',
+                            maskImage:
+                              'radial-gradient(circle at 50% 42%, #000 22%, rgba(0, 0, 0, 0.65) 48%, transparent 74%)',
                           }}
-                        />
+                        >
+                          <img
+                            src={khabibBg}
+                            alt=""
+                            loading="lazy"
+                            draggable={false}
+                            style={{
+                              filter: 'grayscale(100%) brightness(0.75) contrast(0.84) blur(2.5px)',
+                            }}
+                            className="w-full h-full object-cover object-[52%_12%] scale-[1.18] opacity-[0.085] mix-blend-lighten"
+                          />
+                          {/* Smooth bottom & edge fade so lower body disappears cleanly into #08090D */}
+                          <div
+                            className="absolute inset-0"
+                            style={{
+                              background:
+                                'linear-gradient(180deg, rgba(8, 9, 13, 0.08) 0%, rgba(8, 9, 13, 0.44) 56%, rgba(8, 9, 13, 0.96) 88%)',
+                            }}
+                          />
+                        </div>
                       </div>
                     </div>
                   }
