@@ -336,30 +336,29 @@ export default function App() {
                       aria-hidden="true"
                       className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
                     >
-                      {/* Faint #08090D -> #0B1020 ambient navy glow centered around (68%, 50%) */}
+                      {/* Subtle #08090D -> #0B1020 navy glow matching reference */}
                       <div
                         className="absolute inset-0"
                         style={{
                           background:
-                            'radial-gradient(ellipse 52% 62% at 68% 52%, rgba(11, 16, 32, 0.72) 0%, rgba(8, 9, 13, 0.35) 55%, transparent 82%)',
+                            'radial-gradient(ellipse 56% 68% at 72% 52%, rgba(15, 23, 46, 0.72) 0%, rgba(8, 9, 13, 0.35) 56%, transparent 84%)',
                         }}
                       />
 
-                      {/* Enormous circular rings & subtle Khabib silhouette anchored at (68%, 62%) matching reference */}
-                      <div className="absolute left-[68%] top-[62%] -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[620px] lg:w-[700px] aspect-square">
-                        {/* Outer soft concentric circles (1px border, very low opacity, no bright glow) */}
-                        <div className="absolute -inset-[22%] rounded-full border border-[#1E3A8A]/[0.055]" />
-                        <div className="absolute -inset-[8%] rounded-full border border-[#1E3A8A]/[0.045]" />
-                        <div className="absolute inset-[8%] rounded-full border border-[#1E3A8A]/[0.035]" />
+                      {/* Circular rings & Khabib silhouette anchored at (72%, 58%) matching reference */}
+                      <div className="absolute left-[72%] top-[58%] -translate-x-1/2 -translate-y-1/2 w-[540px] sm:w-[660px] lg:w-[760px] aspect-square">
+                        {/* Subtle dark-blue concentric outline rings matching reference */}
+                        <div className="absolute -inset-[18%] rounded-full border border-[#3B82F6]/[0.07]" />
+                        <div className="absolute -inset-[2%] rounded-full border border-[#2563EB]/[0.06]" />
 
-                        {/* Circular radial-masked Khabib (face, pointing finger, upper shoulder; lower body fades out) */}
+                        {/* Radial-masked Khabib (papakha, pointing finger, face, muted upper shirt) */}
                         <div
                           className="absolute inset-[2%] rounded-full overflow-hidden"
                           style={{
                             WebkitMaskImage:
-                              'radial-gradient(circle at 50% 42%, #000 22%, rgba(0, 0, 0, 0.65) 48%, transparent 74%)',
+                              'radial-gradient(circle at 50% 45%, #000 34%, rgba(0, 0, 0, 0.68) 58%, transparent 79%)',
                             maskImage:
-                              'radial-gradient(circle at 50% 42%, #000 22%, rgba(0, 0, 0, 0.65) 48%, transparent 74%)',
+                              'radial-gradient(circle at 50% 45%, #000 34%, rgba(0, 0, 0, 0.68) 58%, transparent 79%)',
                           }}
                         >
                           <img
@@ -368,16 +367,16 @@ export default function App() {
                             loading="lazy"
                             draggable={false}
                             style={{
-                              filter: 'grayscale(100%) brightness(0.75) contrast(0.84) blur(2.5px)',
+                              filter: 'grayscale(48%) brightness(0.75) contrast(0.95) blur(1px)',
                             }}
-                            className="w-full h-full object-cover object-[52%_12%] scale-[1.18] opacity-[0.085] mix-blend-lighten"
+                            className="w-full h-full object-cover object-[48%_14%] scale-[1.08] opacity-[0.28]"
                           />
-                          {/* Smooth bottom & edge fade so lower body disappears cleanly into #08090D */}
+                          {/* Smooth lower-body fade starting below shoulders */}
                           <div
                             className="absolute inset-0"
                             style={{
                               background:
-                                'linear-gradient(180deg, rgba(8, 9, 13, 0.08) 0%, rgba(8, 9, 13, 0.44) 56%, rgba(8, 9, 13, 0.96) 88%)',
+                                'linear-gradient(180deg, transparent 52%, rgba(8, 9, 13, 0.55) 74%, rgba(8, 9, 13, 0.98) 95%)',
                             }}
                           />
                         </div>
