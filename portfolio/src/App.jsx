@@ -17,7 +17,6 @@ import VoteWiseCaseStudy from './components/VoteWiseCaseStudy';
 import Footer from './components/Footer';
 import { SITE_CONTENT } from './data/content';
 import { MotionProvider } from './context/MotionContext';
-import CursorSpotlight from './components/CursorSpotlight';
 import PageLoader from './components/PageLoader';
 import { useMagnetic } from './utils/useInteractiveMotion';
 
@@ -173,7 +172,6 @@ export default function App() {
   return (
     <MotionProvider>
       <PageLoader />
-      <CursorSpotlight />
       <div className="min-h-screen bg-transparent text-ink flex flex-col overflow-x-hidden">
         <ScrollProgressBar />
         <Navbar activeNav={activeNav} onNavigate={handleNavigate} />
