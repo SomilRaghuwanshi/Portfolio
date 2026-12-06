@@ -334,29 +334,30 @@ export default function App() {
                   backgroundDecor={
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none select-none absolute -top-12 -right-12 sm:-top-14 sm:-right-6 lg:-top-16 lg:right-0 w-[520px] sm:w-[660px] lg:w-[760px] aspect-square z-0"
+                      className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
                     >
-                      {/* Very subtle dark-blue ambient depth strictly around the circular frame */}
-                      <div
-                        className="absolute inset-0 rounded-full blur-3xl"
-                        style={{
-                          background:
-                            'radial-gradient(circle at 56% 44%, rgba(30, 64, 175, 0.08) 0%, rgba(15, 23, 42, 0.03) 48%, transparent 72%)',
-                        }}
-                      />
+                      {/* Enormous subtle dark-blue circular outline arcs across the upper-right dashboard */}
+                      <div className="absolute -bottom-36 -right-24 sm:-bottom-44 sm:-right-16 lg:-bottom-48 lg:-right-10 w-[640px] sm:w-[840px] lg:w-[1000px] aspect-square">
+                        <div
+                          className="absolute inset-0 rounded-full blur-3xl"
+                          style={{
+                            background:
+                              'radial-gradient(circle at 55% 48%, rgba(30, 58, 138, 0.05) 0%, rgba(23, 37, 84, 0.02) 45%, transparent 72%)',
+                          }}
+                        />
+                        <div className="absolute inset-0 rounded-full border border-[#3B82F6]/[0.055]" />
+                        <div className="absolute inset-[12%] rounded-full border border-[#3B82F6]/[0.04]" />
+                        <div className="absolute inset-[24%] rounded-full border border-white/[0.03]" />
+                      </div>
 
-                      {/* Faint concentric dark-blue circular rings matching the reference */}
-                      <div className="absolute inset-0 rounded-full border border-[#3B82F6]/[0.10]" />
-                      <div className="absolute inset-[10%] rounded-full border border-[#38BDF8]/[0.055]" />
-
-                      {/* Circular radial-masked Khabib portrait positioned cleanly behind header, KPIs & right cards */}
+                      {/* Khabib portrait anchored cleanly below KPIs: pointing hand in gap, face behind Codeforces */}
                       <div
-                        className="absolute inset-[2%] rounded-full overflow-hidden"
+                        className="absolute bottom-[-2%] right-[-6%] sm:right-[-2%] w-[440px] sm:w-[540px] lg:w-[630px] h-[380px] sm:h-[450px] lg:h-[505px]"
                         style={{
                           WebkitMaskImage:
-                            'radial-gradient(circle at 56% 42%, #000 32%, rgba(0, 0, 0, 0.72) 56%, transparent 78%)',
+                            'radial-gradient(ellipse 52% 52% at 54% 44%, #000 34%, rgba(0, 0, 0, 0.65) 58%, transparent 82%)',
                           maskImage:
-                            'radial-gradient(circle at 56% 42%, #000 32%, rgba(0, 0, 0, 0.72) 56%, transparent 78%)',
+                            'radial-gradient(ellipse 52% 52% at 54% 44%, #000 34%, rgba(0, 0, 0, 0.65) 58%, transparent 82%)',
                         }}
                       >
                         <img
@@ -365,16 +366,15 @@ export default function App() {
                           loading="lazy"
                           draggable={false}
                           style={{
-                            filter: 'saturate(0.45) contrast(1.16) brightness(0.76) blur(0.6px)',
-                            transformOrigin: '52% 28%',
+                            filter: 'grayscale(88%) brightness(0.82) contrast(1.05) blur(1.5px)',
                           }}
-                          className="w-full h-full object-cover object-[50%_10%] scale-[1.08] opacity-[0.23] mix-blend-lighten"
+                          className="w-full h-full object-cover object-[42%_8%] opacity-[0.15] mix-blend-lighten"
                         />
                         <div
                           className="absolute inset-0"
                           style={{
                             background:
-                              'linear-gradient(180deg, rgba(1, 2, 5, 0.04) 0%, rgba(1, 2, 5, 0.25) 56%, rgba(1, 2, 5, 0.94) 88%)',
+                              'linear-gradient(180deg, rgba(1, 2, 5, 0) 0%, rgba(1, 2, 5, 0.3) 58%, rgba(1, 2, 5, 0.96) 94%)',
                           }}
                         />
                       </div>
