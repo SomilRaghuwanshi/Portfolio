@@ -235,7 +235,94 @@ export default function App() {
             {/* SLOW MARQUEE STRIP */}
             <MarqueeStrip />
 
-            {/* 3. 02 / SELECTED WORK */}
+            {/* 3. 03 / HOW I THINK & WORK */}
+            <ProcessTabs />
+
+            {/* 4. 04 / THE WORK, MULTIPLIED */}
+            <MultipliedStats />
+
+            {/* 5. 05 / CODING PROFILES */}
+            <section id="coding-section" className="section-horizon-bottom section-twilight py-20 sm:py-28">
+              <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+                <SectionTitle
+                  eyebrow={narrative.codingIntro.eyebrow}
+                  headlineLead={narrative.codingIntro.headlineLead}
+                  headlineItalic={narrative.codingIntro.headlineItalic}
+                />
+
+                <AccordionRow
+                  id="coding"
+                  number={sections.coding.number}
+                  title={sections.coding.title}
+                  subtitle={sections.coding.subtitle}
+                  isOpen={Boolean(openAccordions.coding)}
+                  onToggle={handleToggleAccordion}
+                  backgroundDecor={
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
+                    >
+                      {/* Deep navy ambient light, strongest on the right where the portrait sits */}
+                      <div
+                        className="absolute inset-0"
+                        style={{
+                          background:
+                            'radial-gradient(ellipse 60% 70% at 74% 48%, rgba(16, 24, 52, 0.62) 0%, rgba(9, 12, 24, 0.30) 52%, transparent 82%)',
+                        }}
+                      />
+
+                      {/* Huge, barely-there concentric rings */}
+                      <div className="absolute left-[74%] top-[48%] -translate-x-1/2 -translate-y-1/2 w-[760px] sm:w-[900px] lg:w-[1040px] aspect-square">
+                        <div className="absolute inset-0 rounded-full border border-[#3B5BDB]/[0.07]" />
+                        <div className="absolute inset-[13%] rounded-full border border-[#3B5BDB]/[0.055]" />
+                        <div className="absolute inset-[26%] rounded-full border border-[#3B5BDB]/[0.04]" />
+                      </div>
+
+                      {/* Portrait: hat tucked under ACTIVE DAYS, finger pointing up between the tabs and cards */}
+                      <div className="absolute right-[-4%] top-[115px] sm:top-[138px] w-[400px] sm:w-[560px] lg:w-[650px] max-w-[92%]">
+                        <div
+                          style={{
+                            WebkitMaskImage:
+                              'radial-gradient(ellipse 62% 66% at 50% 46%, #000 38%, rgba(0, 0, 0, 0.55) 62%, transparent 86%)',
+                            maskImage:
+                              'radial-gradient(ellipse 62% 66% at 50% 46%, #000 38%, rgba(0, 0, 0, 0.55) 62%, transparent 86%)',
+                          }}
+                        >
+                          <img
+                            src={khabibBg}
+                            alt=""
+                            loading="lazy"
+                            draggable={false}
+                            style={{
+                              filter: 'grayscale(40%) brightness(0.66) contrast(0.95)',
+                            }}
+                            className="w-full h-auto block opacity-[0.45]"
+                          />
+                        </div>
+                        {/* fade the body/shirt into the page */}
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              'linear-gradient(180deg, transparent 74%, rgba(5, 8, 22, 0.8) 94%, rgba(5, 8, 22, 1) 100%)',
+                          }}
+                        />
+                      </div>
+                    </div>
+                  }
+                >
+                  <Suspense
+                    fallback={
+                      <div className="h-64 bg-surface border border-hairline rounded-sm animate-pulse" />
+                    }
+                  >
+                    <CodingPanel />
+                  </Suspense>
+                </AccordionRow>
+              </div>
+            </section>
+
+            {/* 6. 02 / SELECTED WORK */}
             <section id="work" className="section-horizon-bottom bg-transparent py-20 sm:py-28">
               <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
                 <SectionTitle
@@ -305,93 +392,6 @@ export default function App() {
                   onToggle={handleToggleAccordion}
                 >
                   <ProjectsPanel />
-                </AccordionRow>
-              </div>
-            </section>
-
-            {/* 4. 03 / HOW I THINK & WORK */}
-            <ProcessTabs />
-
-            {/* 5. 04 / THE WORK, MULTIPLIED */}
-            <MultipliedStats />
-
-            {/* 6. 05 / CODING PROFILES */}
-            <section id="coding-section" className="section-horizon-bottom section-twilight py-20 sm:py-28">
-              <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-                <SectionTitle
-                  eyebrow={narrative.codingIntro.eyebrow}
-                  headlineLead={narrative.codingIntro.headlineLead}
-                  headlineItalic={narrative.codingIntro.headlineItalic}
-                />
-
-                <AccordionRow
-                  id="coding"
-                  number={sections.coding.number}
-                  title={sections.coding.title}
-                  subtitle={sections.coding.subtitle}
-                  isOpen={Boolean(openAccordions.coding)}
-                  onToggle={handleToggleAccordion}
-                  backgroundDecor={
-  <div
-    aria-hidden="true"
-    className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
-  >
-    {/* Deep navy ambient light, strongest on the right where the portrait sits */}
-    <div
-      className="absolute inset-0"
-      style={{
-        background:
-          'radial-gradient(ellipse 60% 70% at 74% 48%, rgba(16, 24, 52, 0.62) 0%, rgba(9, 12, 24, 0.30) 52%, transparent 82%)',
-      }}
-    />
-
-    {/* Huge, barely-there concentric rings */}
-    <div className="absolute left-[74%] top-[48%] -translate-x-1/2 -translate-y-1/2 w-[760px] sm:w-[900px] lg:w-[1040px] aspect-square">
-      <div className="absolute inset-0 rounded-full border border-[#3B5BDB]/[0.07]" />
-      <div className="absolute inset-[13%] rounded-full border border-[#3B5BDB]/[0.055]" />
-      <div className="absolute inset-[26%] rounded-full border border-[#3B5BDB]/[0.04]" />
-    </div>
-
-    {/* Portrait: hat tucked under ACTIVE DAYS, finger pointing up between the tabs and cards */}
-    <div className="absolute right-[-4%] top-[115px] sm:top-[138px] w-[400px] sm:w-[560px] lg:w-[650px] max-w-[92%]">
-      <div
-        style={{
-          WebkitMaskImage:
-            'radial-gradient(ellipse 62% 66% at 50% 46%, #000 38%, rgba(0, 0, 0, 0.55) 62%, transparent 86%)',
-          maskImage:
-            'radial-gradient(ellipse 62% 66% at 50% 46%, #000 38%, rgba(0, 0, 0, 0.55) 62%, transparent 86%)',
-        }}
-      >
-        <img
-          src={khabibBg}
-          alt=""
-          loading="lazy"
-          draggable={false}
-          style={{
-            filter: 'grayscale(40%) brightness(0.66) contrast(0.95)',
-          }}
-          className="w-full h-auto block opacity-[0.45]"
-        />
-      </div>
-      {/* fade the body/shirt into the page */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(180deg, transparent 74%, rgba(5, 8, 22, 0.8) 94%, rgba(5, 8, 22, 1) 100%)',
-        }}
-      />
-    </div>
-  </div>
-}
-                >
-                  <Suspense
-                    fallback={
-                      <div className="h-64 bg-surface border border-hairline rounded-sm animate-pulse" />
-                    }
-                  >
-                    <CodingPanel />
-                  </Suspense>
                 </AccordionRow>
               </div>
             </section>

@@ -262,7 +262,6 @@
     transition: none;
   }
 }
-/* Coding section: let the portrait show through the glass cards */
 /* Coding section: keep the portrait sharp behind the glass cards */
 #coding .glass-card {
   backdrop-filter: none;
