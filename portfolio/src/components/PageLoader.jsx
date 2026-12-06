@@ -3,22 +3,13 @@ import { AnimatePresence, motion } from 'framer-motion';
 import AsteriskLogo from './AsteriskLogo';
 import { usePortfolioMotion } from '../context/MotionContext';
 
-const SESSION_KEY = 'somil_loader_seen_v1';
-
 /**
- * Minimal editorial page reveal curtain on first session load.
+ * Minimal editorial page reveal curtain on every page load / refresh.
  * Skipped immediately when MOTION OFF or prefers-reduced-motion is active.
  */
 export default function PageLoader() {
   const { isMotionDisabled } = usePortfolioMotion();
-  const [visible, setVisible] = useState(() => {
-    if (isMotionDisabled) return false;
-    try {
-      return sessionStorage.getItem(SESSION_KEY) !== '1';
-    } catch {
-      return false;
-    }
-  });
+  const [visible, setVisible] = useState(() => !isMotionDisabled);
 
   useEffect(() => {
     if (!visible || isMotionDisabled) {
@@ -27,11 +18,6 @@ export default function PageLoader() {
     }
 
     const timer = setTimeout(() => {
-      try {
-        sessionStorage.setItem(SESSION_KEY, '1');
-      } catch {
-        // Ignore storage errors
-      }
       setVisible(false);
     }, 520);
 
@@ -53,7 +39,7 @@ export default function PageLoader() {
             animate={{ scale: 1, rotate: 0, opacity: 1 }}
             transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
           >
-            <AsteriskLogo className="w-75 h-75" />
+            <AsteriskLogo className="w-[100px] h-[100px]" />
           </motion.div>
           <div className="w-28 h-[1px] bg-hairline overflow-hidden">
             <motion.div
