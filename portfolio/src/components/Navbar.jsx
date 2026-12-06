@@ -8,7 +8,8 @@ import { usePortfolioMotion } from '../context/MotionContext';
 export default function Navbar({ activeNav, onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { motionEnabled, isMotionDisabled, toggleMotion } = usePortfolioMotion();
+  const { isMotionDisabled } = usePortfolioMotion();
+  const resumeDriveUrl = (SITE_CONTENT.socials.resumeDriveUrl || '').trim();
 
   // rAF-throttled scroll listener to avoid unnecessary re-renders while driving blur + shrink
   useEffect(() => {
@@ -54,7 +55,7 @@ export default function Navbar({ activeNav, onNavigate }) {
       }`}
     >
       <div
-        className={`max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-3 items-center transition-[height] duration-300 ease-out ${
+        className={`max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-[1fr_auto_1fr] items-center gap-3 transition-[height] duration-300 ease-out ${
           scrolled ? 'h-14' : 'h-16'
         }`}
       >
@@ -97,22 +98,8 @@ export default function Navbar({ activeNav, onNavigate }) {
           </a>
         </div>
 
-        {/* Right: Motion Toggle + Small Social Icons + Mobile Hamburger */}
+        {/* Right: Small Social Icons + Resume + Mobile Hamburger */}
         <div className="flex items-center justify-end gap-3 sm:gap-4">
-          <button
-            type="button"
-            onClick={toggleMotion}
-            aria-pressed={!motionEnabled}
-            aria-label={motionEnabled ? 'Turn animations off' : 'Turn animations on'}
-            className={`hidden sm:inline-flex items-center px-2.5 py-1 border rounded-full font-mono text-[10px] tracking-[0.08em] uppercase transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
-              motionEnabled
-                ? 'border-white/[0.08] bg-white/[0.02] text-muted hover:text-ink hover:border-white/[0.16]'
-                : 'border-coral/70 text-coral bg-coral/10'
-            }`}
-          >
-            {motionEnabled ? 'MOTION ON' : 'MOTION OFF'}
-          </button>
-
           <div className="hidden sm:flex items-center gap-3.5">
             <a
               href={SITE_CONTENT.socials.github}
@@ -138,6 +125,28 @@ export default function Navbar({ activeNav, onNavigate }) {
               className="text-muted hover:text-coral hover:-translate-y-0.5 transition-[color,transform] duration-200 p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
             >
               <Mail className="w-4 h-4" />
+            </a>
+
+            <a
+              href={resumeDriveUrl || '#resume'}
+              target={resumeDriveUrl ? '_blank' : undefined}
+              rel={resumeDriveUrl ? 'noopener noreferrer' : undefined}
+              onClick={
+                resumeDriveUrl
+                  ? undefined
+                  : (e) => handleLinkClick(e, { id: 'resume', accordionKey: 'resume' })
+              }
+              title={
+                resumeDriveUrl
+                  ? 'Open Resume on Google Drive'
+                  : 'Drive link placeholder — update SITE_CONTENT.socials.resumeDriveUrl'
+              }
+              className="btn-sheen inline-flex items-center gap-1 px-3 py-1 border border-white/[0.08] bg-white/[0.025] hover:border-coral/50 hover:text-coral rounded-full font-mono text-[10px] tracking-[0.08em] uppercase text-ink transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+            >
+              <span>Resume</span>
+              <span aria-hidden="true" className="text-coral text-[10px] leading-none">
+                ↗
+              </span>
             </a>
           </div>
 
@@ -189,7 +198,7 @@ export default function Navbar({ activeNav, onNavigate }) {
                 );
               })}
 
-              <div className="flex items-center justify-between gap-4 pt-2">
+              <div className="flex items-center justify-start gap-5 pt-2">
                 <div className="flex items-center gap-5">
                   <a
                     href={SITE_CONTENT.socials.github}
@@ -216,20 +225,23 @@ export default function Navbar({ activeNav, onNavigate }) {
                   >
                     <Mail className="w-4 h-4" />
                   </a>
+                  <a
+                    href={resumeDriveUrl || '#resume'}
+                    target={resumeDriveUrl ? '_blank' : undefined}
+                    rel={resumeDriveUrl ? 'noopener noreferrer' : undefined}
+                    onClick={
+                      resumeDriveUrl
+                        ? () => setMobileOpen(false)
+                        : (e) => handleLinkClick(e, { id: 'resume', accordionKey: 'resume' })
+                    }
+                    className="inline-flex items-center gap-1 px-2.5 py-1 border border-white/[0.08] bg-white/[0.025] hover:border-coral/50 hover:text-coral rounded-full font-mono text-[10px] tracking-[0.08em] uppercase text-ink transition-colors"
+                  >
+                    <span>Resume</span>
+                    <span aria-hidden="true" className="text-coral text-[10px] leading-none">
+                      ↗
+                    </span>
+                  </a>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={toggleMotion}
-                  aria-pressed={!motionEnabled}
-                  className={`px-2.5 py-1 border rounded-full font-mono text-[10px] tracking-[0.08em] uppercase transition-colors ${
-                    motionEnabled
-                      ? 'border-white/[0.08] bg-white/[0.02] text-muted hover:text-ink'
-                      : 'border-coral/70 text-coral bg-coral/10'
-                  }`}
-                >
-                  {motionEnabled ? 'MOTION ON' : 'MOTION OFF'}
-                </button>
               </div>
             </div>
           </motion.div>

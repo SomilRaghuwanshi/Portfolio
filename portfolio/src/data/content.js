@@ -214,6 +214,7 @@ export const SITE_CONTENT = {
     linkedin: 'https://linkedin.com/in/somilraghuwanshi',
     email: 'somilraghuwanshi11@gmail.com',
     phone: '+91-9981363455',
+    resumeDriveUrl: '', // Paste your Google Drive resume URL here
   },
 
   sections: {
