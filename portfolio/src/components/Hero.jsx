@@ -200,7 +200,7 @@ export default function Hero({ onJumpToSection }) {
               <motion.ul
                 aria-label="Core disciplines"
                 style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
-                className="relative z-20 mt-2 mb-1 lg:my-0 flex flex-wrap justify-center gap-2 lg:absolute lg:right-0 lg:top-[32%] lg:-translate-y-1/2 lg:flex-col lg:items-end lg:text-right lg:gap-3.5 lg:pr-5 will-change-transform"
+                className="relative z-20 mt-2 mb-1 lg:my-0 flex flex-wrap justify-center gap-2 lg:absolute lg:right-0 lg:top-[30%] lg:-translate-y-1/2 lg:flex-col lg:items-end lg:text-right lg:gap-3.5 lg:pr-5 will-change-transform"
               >
                 {/* Delicate vertical horizon spine linking the 3 disciplines on desktop */}
                 <span
@@ -227,10 +227,10 @@ export default function Hero({ onJumpToSection }) {
             )}
           </div>
 
-          {/* 2. Eyebrow & Name cleanly positioned below portrait fade (zero overlap seam) */}
+          {/* 2. Eyebrow & Name tucked cleanly up under the shoulders without touching the face */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
-            className="mt-1 lg:-mt-8 relative z-20 will-change-transform"
+            className="mt-1 sm:-mt-8 lg:-mt-28 relative z-20 will-change-transform"
           >
             <motion.p
               {...enterUp(0.35)}

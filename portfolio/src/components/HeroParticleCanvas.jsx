@@ -360,7 +360,7 @@ export default function HeroParticleCanvas({
           transformOrigin: '50% 35%',
           transition: isMotionDisabled ? 'none' : 'opacity 180ms linear',
         }}
-        className="w-full h-full object-cover object-top portrait-fade-mask will-change-transform"
+        className="absolute inset-0 w-full h-full object-cover object-top portrait-fade-mask will-change-transform"
       />
 
       {/* Optional subtle halftone overlay (default false) */}
