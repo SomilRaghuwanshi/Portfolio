@@ -332,58 +332,58 @@ export default function App() {
                   isOpen={Boolean(openAccordions.coding)}
                   onToggle={handleToggleAccordion}
                   backgroundDecor={
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
-                    >
-                      {/* Predominantly black #08090D with very subtle navy-blue ambient light around (68%, 50%) */}
-                      <div
-                        className="absolute inset-0"
-                        style={{
-                          background:
-                            'radial-gradient(ellipse 50% 60% at 68% 50%, rgba(11, 16, 32, 0.56) 0%, rgba(8, 9, 13, 0.24) 55%, transparent 82%)',
-                        }}
-                      />
+  <div
+    aria-hidden="true"
+    className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
+  >
+    {/* Deep navy ambient light, strongest on the right where the portrait sits */}
+    <div
+      className="absolute inset-0"
+      style={{
+        background:
+          'radial-gradient(ellipse 60% 70% at 74% 48%, rgba(16, 24, 52, 0.62) 0%, rgba(9, 12, 24, 0.30) 52%, transparent 82%)',
+      }}
+    />
 
-                      {/* Enormous outer soft concentric circles centered around (68%, 50%) */}
-                      <div className="absolute left-[68%] top-[50%] -translate-x-1/2 -translate-y-1/2 w-[700px] sm:w-[860px] lg:w-[980px] aspect-square">
-                        <div className="absolute inset-0 rounded-full border border-[#1E3A8A]/[0.055]" />
-                        <div className="absolute inset-[13%] rounded-full border border-[#1D4ED8]/[0.045]" />
-                        <div className="absolute inset-[25%] rounded-full border border-[#1E3A8A]/[0.03]" />
-                      </div>
+    {/* Huge, barely-there concentric rings */}
+    <div className="absolute left-[74%] top-[48%] -translate-x-1/2 -translate-y-1/2 w-[760px] sm:w-[900px] lg:w-[1040px] aspect-square">
+      <div className="absolute inset-0 rounded-full border border-[#3B5BDB]/[0.07]" />
+      <div className="absolute inset-[13%] rounded-full border border-[#3B5BDB]/[0.055]" />
+      <div className="absolute inset-[26%] rounded-full border border-[#3B5BDB]/[0.04]" />
+    </div>
 
-                      {/* Subtle Khabib portrait behind cards: papakha under ACTIVE DAYS, pointing finger at tab gap, lower body fades out */}
-                      <div className="absolute left-[69%] top-[64%] -translate-x-1/2 -translate-y-1/2 w-[460px] sm:w-[580px] lg:w-[640px] aspect-square">
-                        <div
-                          className="w-full h-full rounded-full overflow-hidden"
-                          style={{
-                            WebkitMaskImage:
-                              'radial-gradient(circle at 50% 45%, #000 32%, rgba(0, 0, 0, 0.62) 56%, transparent 78%)',
-                            maskImage:
-                              'radial-gradient(circle at 50% 45%, #000 32%, rgba(0, 0, 0, 0.62) 56%, transparent 78%)',
-                          }}
-                        >
-                          <img
-                            src={khabibBg}
-                            alt=""
-                            loading="lazy"
-                            draggable={false}
-                            style={{
-                              filter: 'grayscale(72%) brightness(0.62) contrast(0.86) blur(1.8px)',
-                            }}
-                            className="w-full h-full object-cover object-[48%_8%] scale-[1.06] opacity-[0.17]"
-                          />
-                          <div
-                            className="absolute inset-0"
-                            style={{
-                              background:
-                                'linear-gradient(180deg, transparent 48%, rgba(8, 9, 13, 0.58) 72%, rgba(8, 9, 13, 0.98) 94%)',
-                            }}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  }
+    {/* Portrait: hat tucked under ACTIVE DAYS, finger pointing up between the tabs and cards */}
+    <div className="absolute right-[-4%] top-[115px] sm:top-[138px] w-[400px] sm:w-[560px] lg:w-[650px] max-w-[92%]">
+      <div
+        style={{
+          WebkitMaskImage:
+            'radial-gradient(ellipse 62% 66% at 50% 46%, #000 38%, rgba(0, 0, 0, 0.55) 62%, transparent 86%)',
+          maskImage:
+            'radial-gradient(ellipse 62% 66% at 50% 46%, #000 38%, rgba(0, 0, 0, 0.55) 62%, transparent 86%)',
+        }}
+      >
+        <img
+          src={khabibBg}
+          alt=""
+          loading="lazy"
+          draggable={false}
+          style={{
+            filter: 'grayscale(40%) brightness(0.66) contrast(0.95)',
+          }}
+          className="w-full h-auto block opacity-[0.45]"
+        />
+      </div>
+      {/* fade the body/shirt into the page */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(180deg, transparent 74%, rgba(5, 8, 22, 0.8) 94%, rgba(5, 8, 22, 1) 100%)',
+        }}
+      />
+    </div>
+  </div>
+}
                 >
                   <Suspense
                     fallback={
