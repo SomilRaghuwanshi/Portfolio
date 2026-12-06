@@ -141,10 +141,13 @@ export default function Navbar({ activeNav, onNavigate }) {
                   ? 'Open Resume on Google Drive'
                   : 'Drive link placeholder — update SITE_CONTENT.socials.resumeDriveUrl'
               }
-              className="btn-sheen inline-flex items-center gap-1 px-3 py-1 border border-white/[0.08] bg-white/[0.025] hover:border-coral/50 hover:text-coral rounded-full font-mono text-[10px] tracking-[0.08em] uppercase text-ink transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+              className="btn-sheen group inline-flex items-center gap-1.5 px-4 py-1.5 sm:px-5 sm:py-2 border border-coral/60 bg-coral/15 hover:bg-coral hover:border-coral hover:text-white rounded-full font-mono text-xs sm:text-[13px] font-semibold tracking-[0.1em] uppercase text-ink shadow-[0_0_24px_-4px_rgba(232,66,63,0.45)] hover:shadow-[0_0_30px_-2px_rgba(232,66,63,0.7)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
             >
-              <span>Resume</span>
-              <span aria-hidden="true" className="text-coral text-[10px] leading-none">
+              <span className="relative z-10">Resume</span>
+              <span
+                aria-hidden="true"
+                className="relative z-10 text-coral group-hover:text-white text-xs leading-none transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              >
                 ↗
               </span>
             </a>
@@ -234,10 +237,10 @@ export default function Navbar({ activeNav, onNavigate }) {
                         ? () => setMobileOpen(false)
                         : (e) => handleLinkClick(e, { id: 'resume', accordionKey: 'resume' })
                     }
-                    className="inline-flex items-center gap-1 px-2.5 py-1 border border-white/[0.08] bg-white/[0.025] hover:border-coral/50 hover:text-coral rounded-full font-mono text-[10px] tracking-[0.08em] uppercase text-ink transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 border border-coral/60 bg-coral/15 hover:bg-coral hover:text-white rounded-full font-mono text-xs font-semibold tracking-[0.1em] uppercase text-ink transition-colors"
                   >
                     <span>Resume</span>
-                    <span aria-hidden="true" className="text-coral text-[10px] leading-none">
+                    <span aria-hidden="true" className="text-coral text-xs leading-none">
                       ↗
                     </span>
                   </a>

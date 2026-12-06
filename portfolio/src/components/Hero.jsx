@@ -227,10 +227,10 @@ export default function Hero({ onJumpToSection }) {
             )}
           </div>
 
-          {/* 2. Eyebrow overlapping bottom edge of enlarged portrait on desktop; cleanly spaced below pills on mobile */}
+          {/* 2. Eyebrow & Name cleanly positioned below portrait fade (zero overlap seam) */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
-            className="mt-1 lg:-mt-16 relative z-20 will-change-transform"
+            className="mt-1 lg:-mt-8 relative z-20 will-change-transform"
           >
             <motion.p
               {...enterUp(0.35)}
