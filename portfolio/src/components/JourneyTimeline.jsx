@@ -53,7 +53,9 @@ export default function JourneyTimeline() {
                   className="absolute -left-[29px] sm:-left-[41px] top-6 w-2.5 h-2.5 rounded-full bg-coral border-2 border-void"
                 />
                 <div className="glass-card rounded-[20px] p-5 sm:p-6">
-                  <div className="font-mono text-xs text-muted mb-1">{entry.date}</div>
+                  {entry.date && (
+                    <div className="font-mono text-xs text-muted mb-1">{entry.date}</div>
+                  )}
                   <h3 className="font-heading text-xl sm:text-2xl font-semibold text-ink mb-2">
                     {entry.phase}
                   </h3>
