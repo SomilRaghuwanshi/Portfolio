@@ -8,7 +8,7 @@ export default function Footer({ onNavigate }) {
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-12 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8">
           <div className="flex items-center gap-3">
-            <AsteriskLogo className="w-5 h-5" />
+            <AsteriskLogo className="w-[50px] h-[50px]" />
             <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-ink">
               {SITE_CONTENT.brand.tagline}
             </span>

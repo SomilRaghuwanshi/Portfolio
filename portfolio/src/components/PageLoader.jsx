@@ -53,7 +53,7 @@ export default function PageLoader() {
             animate={{ scale: 1, rotate: 0, opacity: 1 }}
             transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
           >
-            <AsteriskLogo className="w-8 h-8" />
+            <AsteriskLogo className="w-55 h-55" />
           </motion.div>
           <div className="w-28 h-[1px] bg-hairline overflow-hidden">
             <motion.div

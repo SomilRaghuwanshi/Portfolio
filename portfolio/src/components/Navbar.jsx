@@ -94,7 +94,7 @@ export default function Navbar({ activeNav, onNavigate }) {
             onClick={(e) => handleLinkClick(e, { id: 'home', accordionKey: null })}
             className="inline-flex items-center justify-center p-1.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral transition-transform duration-200 hover:scale-110"
           >
-            <AsteriskLogo className="w-5 h-5" />
+           <AsteriskLogo className="w-[55px] h-[55px]" />
           </a>
         </div>
 
