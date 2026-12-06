@@ -175,7 +175,7 @@ export default function Hero({ onJumpToSection }) {
         </motion.div>
 
         {/* Main Centered Editorial Stage */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-1 pb-2 text-center">
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-0 pb-2 text-center">
           {/* 1. Portrait (back layer) + Dot Wave (middle layer) + Right-side Identity Stack */}
           <div className="relative z-0 w-full flex flex-col items-center justify-center mb-4 lg:mb-0">
             <HeroParticleCanvas
@@ -227,10 +227,10 @@ export default function Hero({ onJumpToSection }) {
             )}
           </div>
 
-          {/* 2. Eyebrow & Name overlapping the lower chest/sweater fade cleanly */}
+          {/* 2. Eyebrow & Name positioned down to match the indicated pink horizon line */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
-            className="mt-1 sm:-mt-4 lg:-mt-16 relative z-20 will-change-transform"
+            className="mt-1 sm:-mt-2 lg:-mt-3 relative z-20 will-change-transform"
           >
             <motion.p
               {...enterUp(0.35)}
