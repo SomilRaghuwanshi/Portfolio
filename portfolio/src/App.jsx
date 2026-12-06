@@ -16,6 +16,7 @@ import ContactPanel from './components/ContactPanel';
 import VoteWiseCaseStudy from './components/VoteWiseCaseStudy';
 import Footer from './components/Footer';
 import { SITE_CONTENT } from './data/content';
+import khabibBg from './assets/khabib-bg.webp';
 import { MotionProvider } from './context/MotionContext';
 import PageLoader from './components/PageLoader';
 import { useMagnetic } from './utils/useInteractiveMotion';
@@ -330,6 +331,56 @@ export default function App() {
                   subtitle={sections.coding.subtitle}
                   isOpen={Boolean(openAccordions.coding)}
                   onToggle={handleToggleAccordion}
+                  backgroundDecor={
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none select-none absolute -bottom-24 -right-16 sm:-bottom-28 sm:-right-10 lg:-bottom-28 lg:-right-6 w-[560px] sm:w-[740px] lg:w-[880px] aspect-square z-0"
+                    >
+                      {/* Minimal dark-blue ambient tint strictly behind the circular background */}
+                      <div
+                        className="absolute inset-0 rounded-full blur-3xl"
+                        style={{
+                          background:
+                            'radial-gradient(circle at 50% 42%, rgba(30, 58, 138, 0.038) 0%, rgba(23, 37, 84, 0.014) 46%, transparent 72%)',
+                        }}
+                      />
+
+                      {/* 3 enormous 1px very dark blue rings (3%-4.5% opacity, no bright glow) */}
+                      <div className="absolute inset-0 rounded-full border border-[#1E3A8A]/[0.048]" />
+                      <div className="absolute inset-[10%] rounded-full border border-[#1D4ED8]/[0.038]" />
+                      <div className="absolute inset-[20%] rounded-full border border-[#1E3A8A]/[0.03]" />
+
+                      {/* Huge circular radial-masked Khabib (head, shoulder, pointing hand visible; lower body fades out) */}
+                      <div
+                        className="absolute inset-[3%] rounded-full overflow-hidden"
+                        style={{
+                          WebkitMaskImage:
+                            'radial-gradient(circle at 48% 36%, #000 22%, rgba(0, 0, 0, 0.62) 48%, transparent 74%)',
+                          maskImage:
+                            'radial-gradient(circle at 48% 36%, #000 22%, rgba(0, 0, 0, 0.62) 48%, transparent 74%)',
+                        }}
+                      >
+                        <img
+                          src={khabibBg}
+                          alt=""
+                          loading="lazy"
+                          draggable={false}
+                          style={{
+                            filter: 'grayscale(100%) brightness(0.72) contrast(0.8) blur(2.5px)',
+                            transformOrigin: '46% 24%',
+                          }}
+                          className="w-full h-full object-cover object-[42%_10%] scale-[1.32] opacity-[0.06] mix-blend-lighten"
+                        />
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              'linear-gradient(180deg, rgba(1, 2, 5, 0.05) 0%, rgba(1, 2, 5, 0.35) 52%, rgba(1, 2, 5, 0.96) 86%)',
+                          }}
+                        />
+                      </div>
+                    </div>
+                  }
                 >
                   <Suspense
                     fallback={

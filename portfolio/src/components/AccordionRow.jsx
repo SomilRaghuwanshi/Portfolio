@@ -9,6 +9,7 @@ export default function AccordionRow({
   subtitle,
   isOpen,
   onToggle,
+  backgroundDecor = null,
   children,
 }) {
   const rowRef = useRef(null);
@@ -45,15 +46,17 @@ export default function AccordionRow({
       id={id}
       ref={rowRef}
       aria-labelledby={buttonId}
-      className="section-horizon-bottom scroll-mt-20"
+      className="relative section-horizon-bottom scroll-mt-20 overflow-hidden"
     >
+      {isOpen && backgroundDecor}
+
       <button
         id={buttonId}
         type="button"
         aria-expanded={isOpen}
         aria-controls={panelId}
         onClick={handleClick}
-        className="w-full py-7 sm:py-9 flex items-center justify-between gap-4 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+        className="relative z-10 w-full py-7 sm:py-9 flex items-center justify-between gap-4 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
       >
         <div className="flex items-baseline gap-4 sm:gap-8 min-w-0">
           <span
@@ -101,7 +104,7 @@ export default function AccordionRow({
             animate={{ height: 'auto', opacity: 1 }}
             exit={prefersReduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
             transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
+            className="relative z-10 overflow-hidden"
           >
             <div className="pb-10 pt-2">{children}</div>
           </motion.div>

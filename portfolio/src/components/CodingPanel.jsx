@@ -20,7 +20,6 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-mot
 import { ArrowUpRight, RefreshCw } from 'lucide-react';
 import { CODECHEF_DATA, CODEFORCES_STATIC, LEETCODE_DATA } from '../data/cpData';
 import { fetchCodeforcesProfile } from '../utils/codeforcesApi';
-import khabibBg from '../assets/khabib-bg.webp';
 
 function PlatformLogo({ platform }) {
   if (platform === 'LeetCode') {
@@ -754,55 +753,8 @@ export default function CodingPanel() {
   ];
 
   return (
-    <div className="relative">
-      {/* Subtle decorative circular background layer behind all Coding Profiles cards */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute bottom-[3%] right-[-2%] sm:right-[2%] h-[70%] min-h-[380px] max-h-[470px] aspect-square z-0"
-      >
-        {/* Very soft blue ambient halo strictly around the circular background mark */}
-        <div
-          className="absolute -inset-6 rounded-full blur-2xl"
-          style={{
-            background:
-              'radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.065) 0%, rgba(59, 130, 246, 0.025) 46%, transparent 72%)',
-          }}
-        />
-
-        {/* Faint concentric outline rings (3.5% - 4.5% opacity) */}
-        <div className="absolute inset-0 rounded-full border border-sky-400/[0.045]" />
-        <div className="absolute inset-[9%] rounded-full border border-white/[0.035]" />
-
-        {/* Circular radial-masked upper-body portrait blended softly into dark canvas */}
-        <div
-          className="absolute inset-[3%] rounded-full overflow-hidden"
-          style={{
-            WebkitMaskImage:
-              'radial-gradient(circle at 52% 40%, #000 26%, rgba(0, 0, 0, 0.58) 52%, transparent 74%)',
-            maskImage:
-              'radial-gradient(circle at 52% 40%, #000 26%, rgba(0, 0, 0, 0.58) 52%, transparent 74%)',
-          }}
-        >
-          <img
-            src={khabibBg}
-            alt=""
-            loading="lazy"
-            draggable={false}
-            style={{ filter: 'grayscale(86%) blur(2.5px) contrast(1.1) brightness(0.85)' }}
-            className="w-full h-full object-cover object-top scale-[1.06] opacity-[0.075] mix-blend-lighten"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(circle at 52% 40%, rgba(2, 3, 8, 0.18) 0%, rgba(2, 3, 8, 0.65) 66%, rgba(2, 3, 8, 0.96) 100%)',
-            }}
-          />
-        </div>
-      </div>
-
-      <div className="relative z-10 space-y-6">
-        {/* A. Overview Strip */}
+    <div className="space-y-6">
+      {/* A. Overview Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="glass-card rounded-[20px] p-4 sm:p-5">
           <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
@@ -919,7 +871,6 @@ export default function CodingPanel() {
           )}
         </motion.div>
       </AnimatePresence>
-      </div>
     </div>
   );
 }
