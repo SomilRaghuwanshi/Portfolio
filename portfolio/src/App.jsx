@@ -235,87 +235,13 @@ export default function App() {
             {/* SLOW MARQUEE STRIP */}
             <MarqueeStrip />
 
-            {/* 3. 02 / SELECTED WORK */}
-            <section id="work" className="section-horizon-bottom bg-transparent py-20 sm:py-28">
-              <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-                <SectionTitle
-                  eyebrow={narrative.workIntro.eyebrow}
-                  headlineLead={narrative.workIntro.headlineLead}
-                  headlineItalic={narrative.workIntro.headlineItalic}
-                  lines={[narrative.workIntro.subline]}
-                />
-
-                {/* Big Numbered Project Rows */}
-                <div className="horizon-divider" aria-hidden="true" />
-                <div className="mb-10">
-                  {sections.projects.items.map((proj, idx) => (
-                    <div
-                      key={proj.id}
-                      className="group py-6 sm:py-8 section-horizon-bottom flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                    >
-                      <div className="flex items-baseline gap-4 sm:gap-8 min-w-0">
-                        <span className="font-mono text-xs text-coral">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <div className="min-w-0">
-                          <h3 className="font-heading text-xl sm:text-3xl font-bold text-ink group-hover:text-white transition-colors">
-                            {proj.title}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-muted mt-1">
-                            {proj.tech.join(' · ')}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-4 flex-shrink-0">
-                        {proj.id === 'votewise-ai' && (
-                          <button
-                            type="button"
-                            onClick={openCaseStudy}
-                            className="font-mono text-xs px-3 py-1.5 border border-hairline hover:border-coral text-muted hover:text-ink rounded-sm transition-colors"
-                          >
-                            Case Study ↗
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => handleJumpToSection('projects', 'projects')}
-                          aria-label={`Inspect ${proj.title}`}
-                          className="inline-flex items-center gap-1.5 font-mono text-xs text-muted group-hover:text-coral transition-colors"
-                        >
-                          <span>Inspect</span>
-                          <span
-                            aria-hidden="true"
-                            className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-coral"
-                          >
-                            ↗
-                          </span>
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <AccordionRow
-                  id="projects"
-                  number={sections.projects.number}
-                  title="More ways I build"
-                  subtitle={sections.projects.subtitle}
-                  isOpen={Boolean(openAccordions.projects)}
-                  onToggle={handleToggleAccordion}
-                >
-                  <ProjectsPanel />
-                </AccordionRow>
-              </div>
-            </section>
-
-            {/* 4. 03 / HOW I THINK & WORK */}
+            {/* 3. 03 / HOW I THINK & WORK */}
             <ProcessTabs />
 
-            {/* 5. 04 / THE WORK, MULTIPLIED */}
+            {/* 4. 04 / THE WORK, MULTIPLIED */}
             <MultipliedStats />
 
-            {/* 6. 05 / CODING PROFILES */}
+            {/* 5. 05 / CODING PROFILES */}
             <section id="coding-section" className="section-horizon-bottom section-twilight py-20 sm:py-28">
               <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
                 <SectionTitle
@@ -392,6 +318,80 @@ export default function App() {
                   >
                     <CodingPanel />
                   </Suspense>
+                </AccordionRow>
+              </div>
+            </section>
+
+            {/* 6. 02 / SELECTED WORK */}
+            <section id="work" className="section-horizon-bottom bg-transparent py-20 sm:py-28">
+              <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+                <SectionTitle
+                  eyebrow={narrative.workIntro.eyebrow}
+                  headlineLead={narrative.workIntro.headlineLead}
+                  headlineItalic={narrative.workIntro.headlineItalic}
+                  lines={[narrative.workIntro.subline]}
+                />
+
+                {/* Big Numbered Project Rows */}
+                <div className="horizon-divider" aria-hidden="true" />
+                <div className="mb-10">
+                  {sections.projects.items.map((proj, idx) => (
+                    <div
+                      key={proj.id}
+                      className="group py-6 sm:py-8 section-horizon-bottom flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    >
+                      <div className="flex items-baseline gap-4 sm:gap-8 min-w-0">
+                        <span className="font-mono text-xs text-coral">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="font-heading text-xl sm:text-3xl font-bold text-ink group-hover:text-white transition-colors">
+                            {proj.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-muted mt-1">
+                            {proj.tech.join(' · ')}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-4 flex-shrink-0">
+                        {proj.id === 'votewise-ai' && (
+                          <button
+                            type="button"
+                            onClick={openCaseStudy}
+                            className="font-mono text-xs px-3 py-1.5 border border-hairline hover:border-coral text-muted hover:text-ink rounded-sm transition-colors"
+                          >
+                            Case Study ↗
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleJumpToSection('projects', 'projects')}
+                          aria-label={`Inspect ${proj.title}`}
+                          className="inline-flex items-center gap-1.5 font-mono text-xs text-muted group-hover:text-coral transition-colors"
+                        >
+                          <span>Inspect</span>
+                          <span
+                            aria-hidden="true"
+                            className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-coral"
+                          >
+                            ↗
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <AccordionRow
+                  id="projects"
+                  number={sections.projects.number}
+                  title="More ways I build"
+                  subtitle={sections.projects.subtitle}
+                  isOpen={Boolean(openAccordions.projects)}
+                  onToggle={handleToggleAccordion}
+                >
+                  <ProjectsPanel />
                 </AccordionRow>
               </div>
             </section>
