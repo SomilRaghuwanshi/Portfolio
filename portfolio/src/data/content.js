@@ -212,7 +212,7 @@ export const SITE_CONTENT = {
   socials: {
     github: 'https://github.com/SomilRaghuwanshi',
     linkedin: 'https://linkedin.com/in/somilraghuwanshi',
-    email: 'somilraghuwanshi11@gmail.com',
+    email: 'somilraghuwanshi29@gmail.com',
     phone: '+91-9981363455',
     resumeDriveUrl: '', // Paste your Google Drive resume URL here
   },
@@ -309,8 +309,8 @@ export const SITE_CONTENT = {
         {
           id: 'email',
           label: 'Email',
-          value: 'somilraghuwanshi11@gmail.com',
-          href: 'mailto:somilraghuwanshi11@gmail.com',
+          value: 'somilraghuwanshi29@gmail.com',
+          href: 'mailto:somilraghuwanshi29@gmail.com',
           copyable: true,
         },
         {

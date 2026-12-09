@@ -12,6 +12,7 @@ const ICON_MAP = {
 
 export default function ContactPanel() {
   const { channels, formspreeEndpoint } = SITE_CONTENT.sections.contact;
+  const fallbackEmail = SITE_CONTENT.socials.email;
   const [copiedId, setCopiedId] = useState(null);
   const magneticSubmit = useMagnetic(5);
 
@@ -57,7 +58,7 @@ export default function ContactPanel() {
       if (formspreeEndpoint.includes('your-form-id')) {
         setFormStatus({
           type: 'success',
-          text: 'Message validated. Add your Formspree ID in src/data/content.js or email somilraghuwanshi11@gmail.com directly.',
+          text: `Message validated. Add your Formspree ID in src/data/content.js or email ${fallbackEmail} directly.`,
         });
         setFormData({ name: '', email: '', message: '' });
       } else {
@@ -76,7 +77,7 @@ export default function ContactPanel() {
     } catch {
       setFormStatus({
         type: 'error',
-        text: 'Could not send right now. Please email somilraghuwanshi11@gmail.com directly.',
+        text: `Could not send right now. Please email ${fallbackEmail} directly.`,
       });
     } finally {
       setSubmitting(false);
