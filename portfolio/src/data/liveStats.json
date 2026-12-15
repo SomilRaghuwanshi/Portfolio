@@ -1,21 +1,21 @@
 {
-  "syncedAt": "2026-12-15T11:28:52.209Z",
+  "syncedAt": "2026-12-15T12:24:01.690Z",
   "syncStatus": {
     "leetcode": {
       "ok": true,
-      "syncedAt": "2026-12-15T11:28:52.209Z"
+      "syncedAt": "2026-12-15T12:24:01.690Z"
     },
     "codechef": {
       "ok": true,
-      "syncedAt": "2026-12-15T11:28:52.209Z"
+      "syncedAt": "2026-12-15T12:24:01.690Z"
     },
     "codeforces": {
       "ok": true,
-      "syncedAt": "2026-12-15T11:28:52.209Z"
+      "syncedAt": "2026-12-15T12:24:01.690Z"
     },
     "github": {
       "ok": true,
-      "syncedAt": "2026-12-15T11:28:52.209Z"
+      "syncedAt": "2026-12-15T12:24:01.690Z"
     }
   },
   "leetcode": {
@@ -40,8 +40,8 @@
     "totals": {
       "easy": 980,
       "medium": 2162,
-      "hard": 1000,
-      "all": 4142
+      "hard": 1001,
+      "all": 4143
     },
     "attempting": 23,
     "badgesCount": 4,
@@ -4286,7 +4286,7 @@
       },
       {
         "name": "math",
-        "count": 70
+        "count": 71
       },
       {
         "name": "greedy",
@@ -6217,7 +6217,7 @@
         "forks": 0,
         "language": "JavaScript",
         "topics": [],
-        "pushedAt": "2026-12-09",
+        "pushedAt": "2026-12-15",
         "updatedAt": "2026-12-08"
       },
       {
@@ -6232,6 +6232,7 @@
         "pushedAt": "2026-06-30",
         "updatedAt": "2026-06-30"
       }
-    ]
+    ],
+    "avatarUrl": "https://avatars.githubusercontent.com/u/238705955?v=4"
   }
 }

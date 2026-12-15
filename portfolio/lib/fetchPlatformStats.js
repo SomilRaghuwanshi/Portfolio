@@ -549,6 +549,7 @@ export function parseGitHubResponse(user, repos, username = PLATFORM_HANDLES.git
     platform: 'GitHub',
     username: user.login || username,
     url: user.html_url || `https://github.com/${username}`,
+    avatarUrl: user.avatar_url || `https://github.com/${username}.png`,
     source: 'live',
     lastUpdated: now.toISOString().slice(0, 10),
     publicRepos: Number(user.public_repos ?? ownRepos.length),

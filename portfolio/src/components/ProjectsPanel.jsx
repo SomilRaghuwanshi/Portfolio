@@ -1,9 +1,20 @@
-import { ArrowUpRight, Code2, Github, Star } from 'lucide-react';
+import { ArrowUpRight, Code2, GitFork, Github, Star } from 'lucide-react';
 import { SITE_CONTENT } from '../data/content';
 import { usePortfolioStats } from '../context/StatsContext';
 import RevealImage from './RevealImage';
 import { useCardTilt } from '../utils/useInteractiveMotion';
-import githubProfileImg from '../assets/projects/github-profile.png';
+
+const GITHUB_LANG_COLORS = {
+  TypeScript: '#3178c6',
+  JavaScript: '#f1e05a',
+  HTML: '#e34c26',
+  CSS: '#563d7c',
+  'C++': '#f34b7d',
+  C: '#555555',
+  Python: '#3572A5',
+  Java: '#b07219',
+  Shell: '#89e051',
+};
 
 function extractRepoName(codeUrl = '') {
   const match = codeUrl.match(/github\.com\/[^/]+\/([^/#?]+)/i);
@@ -127,7 +138,12 @@ function ProjectCard({ project, repoMeta, reverse = false }) {
 
 function GitHubProfileBanner({ github }) {
   const tilt = useCardTilt(1.2);
-  const githubUrl = SITE_CONTENT.socials.github;
+  const githubUrl = github?.url || SITE_CONTENT.socials.github;
+  const username = github?.username || 'SomilRaghuwanshi';
+  const avatarUrl = github?.avatarUrl || `https://github.com/${username}.png`;
+  const repos = [...(github?.repos || [])]
+    .sort((a, b) => (b.stars || 0) - (a.stars || 0) || String(b.pushedAt || '').localeCompare(String(a.pushedAt || '')))
+    .slice(0, 6);
 
   return (
     <article
@@ -136,42 +152,124 @@ function GitHubProfileBanner({ github }) {
       onMouseLeave={tilt.onMouseLeave}
       className="group glass-card rounded-[22px] overflow-hidden"
     >
-      <a
-        href={githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Open Somil Raghuwanshi GitHub profile"
-        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
-      >
-        <div className="px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3 bg-[#0D1117]/80 border-b border-white/[0.05]">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <Github className="w-4 h-4 text-coral flex-shrink-0" aria-hidden="true" />
-            <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink truncate">
-              GitHub Profile · @{github?.username || 'SomilRaghuwanshi'}
-            </span>
-          </div>
-          <div className="flex items-center gap-4 flex-shrink-0">
-            {github && (
-              <span className="hidden sm:inline-block font-mono text-[11px] text-muted">
-                {github.publicRepos} repos · {github.totalStars} stars · {github.followers} followers
-              </span>
-            )}
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-muted group-hover:text-coral transition-colors">
-              <span>View Profile</span>
-              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
-          </div>
+      <div className="px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3 bg-[#0D1117]/80 border-b border-white/[0.05]">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <Github className="w-4 h-4 text-coral flex-shrink-0" aria-hidden="true" />
+          <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink truncate">
+            GitHub Profile · @{username}
+          </span>
         </div>
+        <div className="flex items-center gap-4 flex-shrink-0">
+          {github && (
+            <span className="hidden sm:inline-block font-mono text-[11px] text-muted">
+              {github.publicRepos} repos · {github.totalStars} stars · {github.followers} followers
+            </span>
+          )}
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Somil Raghuwanshi GitHub profile"
+            className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-muted hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+          >
+            <span>View Profile</span>
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        </div>
+      </div>
 
-        <div className="bg-[#0D1117] px-4 sm:px-8 py-4 sm:py-6 flex items-center justify-center overflow-hidden">
-          <img
-            src={githubProfileImg}
-            alt="Somil Raghuwanshi GitHub profile and popular repositories"
-            loading="lazy"
-            className="w-full max-w-[1060px] h-auto rounded-lg object-contain transition-transform duration-[400ms] ease-out group-hover:scale-[1.015]"
-          />
+      {/* Live GitHub Profile Section matching exact 1024x275 showcase layout */}
+      <div className="bg-[#0D1117] px-4 sm:px-8 py-5 sm:py-6">
+        <div className="max-w-[1060px] mx-auto flex flex-col md:flex-row items-center md:items-start gap-6 lg:gap-8">
+          {/* Left Circular Avatar */}
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${username} GitHub avatar`}
+            className="relative flex-shrink-0 w-[160px] h-[160px] sm:w-[196px] sm:h-[196px] lg:w-[232px] lg:h-[232px] rounded-full border border-[#30363d] bg-black overflow-hidden hover:border-[#4493f8]/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+          >
+            <img
+              src={avatarUrl}
+              alt={`${username} GitHub avatar`}
+              loading="lazy"
+              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          </a>
+
+          {/* Right Popular Repositories Grid */}
+          <div className="flex-1 w-full min-w-0">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <h3 className="text-[15px] font-normal text-[#f0f6fc]">Popular repositories</h3>
+              <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8b949e]">
+                {github?.source === 'live' ? 'Live GitHub' : 'Auto-synced'}
+              </span>
+            </div>
+
+            {repos.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {repos.map((repo) => {
+                  const langColor = GITHUB_LANG_COLORS[repo.language] || '#8b949e';
+                  return (
+                    <a
+                      key={repo.name}
+                      href={repo.htmlUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-[6px] border border-[#30363d] bg-[#0D1117] hover:border-[#58a6ff]/70 p-3.5 sm:p-4 flex flex-col justify-between min-h-[104px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-semibold text-[#4493f8] hover:underline truncate">
+                            {repo.name}
+                          </span>
+                          <span className="flex-shrink-0 text-[11px] font-medium text-[#9198a1] border border-[#30363d] rounded-full px-2 py-0.5 leading-tight">
+                            Public
+                          </span>
+                        </div>
+                        {repo.description && (
+                          <p className="text-xs text-[#9198a1] leading-relaxed line-clamp-2 mt-2">
+                            {repo.description}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="flex items-center flex-wrap gap-x-4 gap-y-1 text-xs text-[#9198a1] mt-3">
+                        {repo.language && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <span
+                              aria-hidden="true"
+                              className="w-3 h-3 rounded-full inline-block"
+                              style={{ backgroundColor: langColor }}
+                            />
+                            <span>{repo.language}</span>
+                          </span>
+                        )}
+                        {repo.stars > 0 && (
+                          <span className="inline-flex items-center gap-1">
+                            <Star className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>{repo.stars}</span>
+                          </span>
+                        )}
+                        {repo.forks > 0 && (
+                          <span className="inline-flex items-center gap-1">
+                            <GitFork className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>{repo.forks}</span>
+                          </span>
+                        )}
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="rounded-[6px] border border-[#30363d] p-4 text-xs text-[#9198a1]">
+                GitHub repositories sync automatically via GitHub Actions and /api/cp-proxy.
+              </div>
+            )}
+          </div>
         </div>
-      </a>
+      </div>
     </article>
   );
 }

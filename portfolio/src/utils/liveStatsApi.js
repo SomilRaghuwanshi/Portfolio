@@ -47,6 +47,7 @@ async function fetchGitHubBrowserProfile(username = GITHUB_STATIC.username) {
 
     return {
       ...GITHUB_STATIC,
+      avatarUrl: user.avatar_url || GITHUB_STATIC.avatarUrl || `https://github.com/${username}.png`,
       source: 'live',
       lastUpdated: new Date().toISOString().slice(0, 10),
       publicRepos: Number(user.public_repos ?? ownRepos.length),
