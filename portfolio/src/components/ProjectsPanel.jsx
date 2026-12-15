@@ -137,7 +137,6 @@ function ProjectCard({ project, repoMeta, reverse = false }) {
 }
 
 function GitHubProfileBanner({ github }) {
-  const tilt = useCardTilt(1.2);
   const githubUrl = github?.url || SITE_CONTENT.socials.github;
   const username = github?.username || 'SomilRaghuwanshi';
   const avatarUrl = github?.avatarUrl || `https://github.com/${username}.png`;
@@ -147,10 +146,8 @@ function GitHubProfileBanner({ github }) {
 
   return (
     <article
-      ref={tilt.ref}
-      onMouseMove={tilt.onMouseMove}
-      onMouseLeave={tilt.onMouseLeave}
-      className="group glass-card rounded-[22px] overflow-hidden"
+      style={{ backdropFilter: 'none', WebkitBackdropFilter: 'none' }}
+      className="glass-card rounded-[22px] overflow-hidden"
     >
       <div className="px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3 bg-[#0D1117]/80 border-b border-white/[0.05]">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -173,7 +170,7 @@ function GitHubProfileBanner({ github }) {
             className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-muted hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
           >
             <span>View Profile</span>
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5" />
           </a>
         </div>
       </div>
@@ -193,7 +190,7 @@ function GitHubProfileBanner({ github }) {
               src={avatarUrl}
               alt={`${username} GitHub avatar`}
               loading="lazy"
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              className="w-full h-full object-cover"
             />
           </a>
 
