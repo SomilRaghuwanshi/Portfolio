@@ -1,10 +1,16 @@
-import { ArrowUpRight, Code2, Github } from 'lucide-react';
+import { ArrowUpRight, Code2, Github, Star } from 'lucide-react';
 import { SITE_CONTENT } from '../data/content';
+import { usePortfolioStats } from '../context/StatsContext';
 import RevealImage from './RevealImage';
 import { useCardTilt } from '../utils/useInteractiveMotion';
 import githubProfileImg from '../assets/projects/github-profile.png';
 
-function ProjectCard({ project, reverse = false }) {
+function extractRepoName(codeUrl = '') {
+  const match = codeUrl.match(/github\.com\/[^/]+\/([^/#?]+)/i);
+  return match ? match[1].toLowerCase() : '';
+}
+
+function ProjectCard({ project, repoMeta, reverse = false }) {
   const hasLive = Boolean(project.liveUrl && project.liveUrl.trim());
   const hasCode = Boolean(project.codeUrl && project.codeUrl.trim());
   const tilt = useCardTilt(1.8);
@@ -73,6 +79,17 @@ function ProjectCard({ project, reverse = false }) {
                 {tag}
               </span>
             ))}
+            {repoMeta && repoMeta.stars > 0 && (
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] px-2.5 py-0.5 bg-coral/10 border border-coral/25 text-coral rounded-full">
+                <Star className="w-3 h-3" aria-hidden="true" />
+                {repoMeta.stars}
+              </span>
+            )}
+            {repoMeta?.pushedAt && (
+              <span className="font-mono text-[11px] px-2.5 py-0.5 bg-white/[0.02] border border-white/[0.06] text-muted rounded-full">
+                Updated {repoMeta.pushedAt}
+              </span>
+            )}
           </div>
         </div>
 
@@ -108,7 +125,7 @@ function ProjectCard({ project, reverse = false }) {
   );
 }
 
-function GitHubProfileBanner() {
+function GitHubProfileBanner({ github }) {
   const tilt = useCardTilt(1.2);
   const githubUrl = SITE_CONTENT.socials.github;
 
@@ -126,17 +143,24 @@ function GitHubProfileBanner() {
         aria-label="Open Somil Raghuwanshi GitHub profile"
         className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
       >
-        <div className="px-5 sm:px-7 py-3.5 flex items-center justify-between gap-3 bg-[#0D1117]/80 border-b border-white/[0.05]">
+        <div className="px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3 bg-[#0D1117]/80 border-b border-white/[0.05]">
           <div className="flex items-center gap-2.5 min-w-0">
             <Github className="w-4 h-4 text-coral flex-shrink-0" aria-hidden="true" />
             <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink truncate">
-              GitHub Profile · @SomilRaghuwanshi
+              GitHub Profile · @{github?.username || 'SomilRaghuwanshi'}
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-muted group-hover:text-coral transition-colors flex-shrink-0">
-            <span>View Profile</span>
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
+          <div className="flex items-center gap-4 flex-shrink-0">
+            {github && (
+              <span className="hidden sm:inline-block font-mono text-[11px] text-muted">
+                {github.publicRepos} repos · {github.totalStars} stars · {github.followers} followers
+              </span>
+            )}
+            <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-muted group-hover:text-coral transition-colors">
+              <span>View Profile</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </div>
         </div>
 
         <div className="bg-[#0D1117] px-4 sm:px-8 py-4 sm:py-6 flex items-center justify-center overflow-hidden">
@@ -154,15 +178,31 @@ function GitHubProfileBanner() {
 
 export default function ProjectsPanel() {
   const { items } = SITE_CONTENT.sections.projects;
+  const { github } = usePortfolioStats();
+  const repoMap = new Map(
+    (github?.repos || []).map((repo) => [repo.name.toLowerCase(), repo])
+  );
   const voteWise = items[0];
   const restProjects = items.slice(1);
 
   return (
     <div className="grid grid-cols-1 gap-6">
-      {voteWise && <ProjectCard key={voteWise.id} project={voteWise} reverse={false} />}
-      <GitHubProfileBanner />
+      {voteWise && (
+        <ProjectCard
+          key={voteWise.id}
+          project={voteWise}
+          repoMeta={repoMap.get(extractRepoName(voteWise.codeUrl))}
+          reverse={false}
+        />
+      )}
+      <GitHubProfileBanner github={github} />
       {restProjects.map((project, idx) => (
-        <ProjectCard key={project.id} project={project} reverse={idx % 2 === 0} />
+        <ProjectCard
+          key={project.id}
+          project={project}
+          repoMeta={repoMap.get(extractRepoName(project.codeUrl))}
+          reverse={idx % 2 === 0}
+        />
       ))}
     </div>
   );

@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { SITE_CONTENT } from '../data/content';
 import SectionTitle from './SectionTitle';
 import { usePortfolioMotion } from '../context/MotionContext';
+import { usePortfolioStats } from '../context/StatsContext';
 import { useCardTilt } from '../utils/useInteractiveMotion';
 
 function BigStat({ prefix = '', value, decimals = 0, displaySuffix = '', caption, idx = 0 }) {
@@ -72,7 +73,21 @@ function BigStat({ prefix = '', value, decimals = 0, displaySuffix = '', caption
 }
 
 export default function MultipliedStats() {
-  const { eyebrow, headlineLead, headlineItalic, stats } = SITE_CONTENT.narrative.multiplied;
+  const { eyebrow, headlineLead, headlineItalic } = SITE_CONTENT.narrative.multiplied;
+  const { leetcode } = usePortfolioStats();
+
+  const stats = [
+    { value: leetcode.contestRating, displaySuffix: '', caption: 'LeetCode contest rating' },
+    {
+      prefix: 'Top ',
+      value: leetcode.topPercent,
+      decimals: 2,
+      displaySuffix: '%',
+      caption: 'Global LeetCode contest percentile',
+    },
+    { value: leetcode.solved.total, displaySuffix: '', caption: 'LeetCode problems solved' },
+    { value: leetcode.maxStreak, displaySuffix: '-day', caption: 'Max active LeetCode streak' },
+  ];
 
   return (
     <section className="section-horizon-bottom section-twilight py-20 sm:py-28">

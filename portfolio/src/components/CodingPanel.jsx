@@ -18,8 +18,8 @@ import {
 } from 'recharts';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, RefreshCw } from 'lucide-react';
-import { CODECHEF_DATA, CODEFORCES_STATIC, LEETCODE_DATA } from '../data/cpData';
-import { fetchCodeforcesProfile } from '../utils/codeforcesApi';
+import { CODECHEF_DATA, CODEFORCES_STATIC } from '../data/cpData';
+import { usePortfolioStats } from '../context/StatsContext';
 
 function PlatformLogo({ platform }) {
   if (platform === 'LeetCode') {
@@ -191,16 +191,16 @@ function filterByRange(history, range) {
   return filtered.length >= 2 ? filtered : history;
 }
 
-function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
+function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoading }) {
   const [range, setRange] = useState('All');
   const [showAllContests, setShowAllContests] = useState(false);
   const reduced = useReducedMotion();
 
   const data = useMemo(() => {
-    if (platformKey === 'leetcode') return LEETCODE_DATA;
-    if (platformKey === 'codechef') return CODECHEF_DATA;
+    if (platformKey === 'leetcode') return leetcode;
+    if (platformKey === 'codechef') return codechef;
     return cfData;
-  }, [platformKey, cfData]);
+  }, [platformKey, leetcode, codechef, cfData]);
 
   const chartData = useMemo(
     () => filterByRange(data.ratingHistory || [], range),
@@ -252,20 +252,16 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
                   Top {data.topPercent}%
                 </span>
               )}
-              {platformKey === 'codeforces' && (
-                <span className="font-mono text-[10px] px-2 py-0.5 border border-hairline text-muted rounded-sm">
-                  {data.source === 'live'
-                    ? 'Live API'
-                    : data.source === 'cached'
-                      ? 'Cached 24h'
-                      : 'Static Fallback'}
-                </span>
-              )}
+              <span className="font-mono text-[10px] px-2 py-0.5 border border-hairline text-muted rounded-sm">
+                {data.source === 'live'
+                  ? 'Live API'
+                  : data.source === 'cached'
+                    ? 'Cached'
+                    : 'Auto-synced'}
+              </span>
             </div>
             <p className="font-mono text-[11px] text-muted mt-1">
-              {platformKey === 'codeforces' && data.source === 'live'
-                ? 'Live Codeforces contest history'
-                : 'APPROXIMATE, replace me · Peak marked in coral'}
+              {data.platform} contest history · Peak marked in coral
             </p>
           </div>
 
@@ -320,7 +316,7 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
 
               {/* Subtle CodeChef Star Bands (only those intersecting visible Y-domain) */}
               {platformKey === 'codechef' &&
-                CODECHEF_DATA.starBands
+                (codechef.starBands || CODECHEF_DATA.starBands)
                   .filter((band) => band.y2 > yMin && band.y1 < yMax)
                   .map((band, i) => (
                     <ReferenceArea
@@ -400,9 +396,9 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
                   <PieChart>
                     <Pie
                       data={[
-                        { name: 'Easy', value: LEETCODE_DATA.solved.easy },
-                        { name: 'Medium', value: LEETCODE_DATA.solved.medium },
-                        { name: 'Hard', value: LEETCODE_DATA.solved.hard },
+                        { name: 'Easy', value: leetcode.solved.easy },
+                        { name: 'Medium', value: leetcode.solved.medium },
+                        { name: 'Hard', value: leetcode.solved.hard },
                       ]}
                       dataKey="value"
                       innerRadius={46}
@@ -428,23 +424,33 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
               <div className="space-y-3 text-xs">
                 <div className="flex justify-between">
                   <span className="text-muted">Easy</span>
-                  <span className="font-mono text-ink">249 / 978</span>
+                  <span className="font-mono text-ink">
+                    {leetcode.solved.easy.toLocaleString('en-US')} / {leetcode.totals.easy.toLocaleString('en-US')}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted">Medium</span>
-                  <span className="font-mono text-ink">468 / 2,155</span>
+                  <span className="font-mono text-ink">
+                    {leetcode.solved.medium.toLocaleString('en-US')} / {leetcode.totals.medium.toLocaleString('en-US')}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-coral">Hard</span>
-                  <span className="font-mono text-ink">51 / 996</span>
+                  <span className="font-mono text-ink">
+                    {leetcode.solved.hard.toLocaleString('en-US')} / {leetcode.totals.hard.toLocaleString('en-US')}
+                  </span>
                 </div>
                 <div className="pt-2 border-t border-hairline flex justify-between">
                   <span className="text-ink font-medium">Total Solved</span>
-                  <span className="font-mono text-ink font-semibold">768 / 4,129</span>
+                  <span className="font-mono text-ink font-semibold">
+                    {leetcode.solved.total.toLocaleString('en-US')} / {leetcode.totals.all.toLocaleString('en-US')}
+                  </span>
                 </div>
-                <div className="font-mono text-[11px] text-muted">
-                  {LEETCODE_DATA.attempting} attempting
-                </div>
+                {Number(leetcode.attempting) > 0 && (
+                  <div className="font-mono text-[11px] text-muted">
+                    {leetcode.attempting} attempting
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -453,20 +459,24 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
             <div className="space-y-4">
               <div className="bg-canvas border border-hairline rounded-sm p-5">
                 <div className="font-heading text-4xl font-bold text-ink">
-                  {CODECHEF_DATA.totalSolved}
+                  {(codechef.totalSolved ?? 0).toLocaleString('en-US')}
                 </div>
                 <div className="text-xs text-muted mt-1">
-                  Total problems solved on CodeChef ({CODECHEF_DATA.division} · {CODECHEF_DATA.league})
+                  Total problems solved on CodeChef ({codechef.division} · {codechef.league})
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="bg-canvas border border-hairline rounded-sm p-3">
                   <div className="text-muted">Global Rank</div>
-                  <div className="font-mono text-ink mt-1">#{CODECHEF_DATA.globalRank.toLocaleString('en-US')}</div>
+                  <div className="font-mono text-ink mt-1">
+                    #{(codechef.globalRank ?? 0).toLocaleString('en-US')}
+                  </div>
                 </div>
                 <div className="bg-canvas border border-hairline rounded-sm p-3">
                   <div className="text-muted">Country Rank</div>
-                  <div className="font-mono text-ink mt-1">#{CODECHEF_DATA.countryRank.toLocaleString('en-US')}</div>
+                  <div className="font-mono text-ink mt-1">
+                    #{(codechef.countryRank ?? 0).toLocaleString('en-US')}
+                  </div>
                 </div>
               </div>
             </div>
@@ -503,12 +513,8 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
 
         <div className="glass-card rounded-[20px] p-5 sm:p-6">
           <TopicBars
-            topics={data.topTopics}
-            note={
-              platformKey === 'codeforces' && data.source === 'live'
-                ? 'Live Codeforces Tags'
-                : 'SAMPLE DATA, replace me'
-            }
+            topics={data.topTopics || []}
+            note={data.source === 'live' ? `Live ${data.platform} Tags` : 'Synced Tags'}
           />
         </div>
       </div>
@@ -516,13 +522,11 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
       {/* 4. SUBMISSION HEATMAP */}
       <div className="glass-card rounded-[20px] p-5 sm:p-6">
         <SubmissionHeatmap
-          cells={data.heatmap}
+          cells={data.heatmap || []}
           titleNote={
             platformKey === 'leetcode'
-              ? '1,706 submissions in past year · 313 active days · Max streak 98 (SAMPLE)'
-              : platformKey === 'codeforces' && data.source === 'live'
-                ? 'Live Codeforces submission cadence (past 12 months)'
-                : 'Past 12 months submission activity (SAMPLE DATA, replace me)'
+              ? `${leetcode.submissionsPastYear.toLocaleString('en-US')} submissions in past year · ${leetcode.activeDays} active days · Max streak ${leetcode.maxStreak}`
+              : `${data.platform} submission cadence (past 12 months)`
           }
         />
       </div>
@@ -587,9 +591,18 @@ function DetailedPlatformView({ platformKey, cfData, cfLoading }) {
 
       {platformKey === 'leetcode' && (
         <div className="glass-card rounded-[18px] px-4 py-3 flex flex-wrap gap-x-8 gap-y-2 text-xs font-mono text-muted">
-          <span>Global Rank: <strong className="text-ink">63,099 / 894,850</strong></span>
-          <span>Contests Attended: <strong className="text-ink">28</strong></span>
-          <span>Profile Rank: <strong className="text-ink">79,887</strong></span>
+          <span>
+            Global Rank:{' '}
+            <strong className="text-ink">
+              {leetcode.globalRank.toLocaleString('en-US')} / {leetcode.globalTotal.toLocaleString('en-US')}
+            </strong>
+          </span>
+          <span>
+            Contests Attended: <strong className="text-ink">{leetcode.contestsAttended}</strong>
+          </span>
+          <span>
+            Profile Rank: <strong className="text-ink">{leetcode.profileRank.toLocaleString('en-US')}</strong>
+          </span>
         </div>
       )}
 
@@ -683,28 +696,23 @@ function SummaryMetricCard({ card, reduced, onSelect }) {
 
 export default function CodingPanel() {
   const [activeTab, setActiveTab] = useState('all');
-  const [cfData, setCfData] = useState(CODEFORCES_STATIC);
-  const [cfLoading, setCfLoading] = useState(true);
+  const {
+    leetcode,
+    codechef,
+    codeforces: cfData,
+    loading: cfLoading,
+    refreshing,
+    refreshAll,
+  } = usePortfolioStats();
   const reduced = useReducedMotion();
 
-  const loadCf = async () => {
-    setCfLoading(true);
-    const res = await fetchCodeforcesProfile();
-    setCfData(res);
-    setCfLoading(false);
-  };
-
-  useEffect(() => {
-    loadCf();
-  }, []);
-
   const totalSolved =
-    LEETCODE_DATA.solved.total +
-    CODECHEF_DATA.totalSolved +
+    (leetcode.solved?.total || 0) +
+    (codechef.totalSolved || 0) +
     (typeof cfData.solvedCount === 'number' ? cfData.solvedCount : 0);
 
   const totalContests =
-    LEETCODE_DATA.contestsAttended + CODECHEF_DATA.contests + (cfData.contests || 0);
+    (leetcode.contestsAttended || 0) + (codechef.contests || 0) + (cfData.contests || 0);
 
   const tabs = [
     { id: 'all', label: 'All' },
@@ -717,25 +725,25 @@ export default function CodingPanel() {
     {
       key: 'leetcode',
       platform: 'LeetCode',
-      username: LEETCODE_DATA.username,
-      url: LEETCODE_DATA.url,
-      rating: LEETCODE_DATA.contestRating,
-      maxRating: LEETCODE_DATA.maxRating,
-      rank: `Top ${LEETCODE_DATA.topPercent}%`,
-      contests: LEETCODE_DATA.contestsAttended,
-      history: LEETCODE_DATA.ratingHistory,
+      username: leetcode.username,
+      url: leetcode.url,
+      rating: leetcode.contestRating,
+      maxRating: leetcode.maxRating,
+      rank: `Top ${leetcode.topPercent}%`,
+      contests: leetcode.contestsAttended,
+      history: leetcode.ratingHistory,
       accent: '#E8423F',
     },
     {
       key: 'codechef',
       platform: 'CodeChef',
-      username: CODECHEF_DATA.username,
-      url: CODECHEF_DATA.url,
-      rating: CODECHEF_DATA.rating,
-      maxRating: CODECHEF_DATA.maxRating,
-      rank: `${CODECHEF_DATA.stars}★ (${CODECHEF_DATA.division})`,
-      contests: CODECHEF_DATA.contests,
-      history: CODECHEF_DATA.ratingHistory,
+      username: codechef.username,
+      url: codechef.url,
+      rating: codechef.rating,
+      maxRating: codechef.maxRating,
+      rank: `${codechef.stars}★ (${codechef.division})`,
+      contests: codechef.contests,
+      history: codechef.ratingHistory,
       accent: '#D4D4D4',
     },
     {
@@ -765,7 +773,8 @@ export default function CodingPanel() {
             <span className="text-coral">+</span>
           </div>
           <div className="text-[11px] text-muted mt-1">
-            LC 768 + CC 328{cfData.solvedCount ? ` + CF ${cfData.solvedCount}` : ''}
+            LC {leetcode.solved.total} + CC {codechef.totalSolved}
+            {cfData.solvedCount ? ` + CF ${cfData.solvedCount}` : ''}
           </div>
         </div>
 
@@ -777,7 +786,7 @@ export default function CodingPanel() {
             <CountUpNumber value={totalContests} />
           </div>
           <div className="text-[11px] text-muted mt-1">
-            28 LC + 14 CC + {cfData.contests} CF
+            {leetcode.contestsAttended} LC + {codechef.contests} CC + {cfData.contests} CF
           </div>
         </div>
 
@@ -786,10 +795,10 @@ export default function CodingPanel() {
             Highest Rating
           </div>
           <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1.5">
-            <CountUpNumber value={LEETCODE_DATA.contestRating} />
+            <CountUpNumber value={leetcode.contestRating} />
           </div>
           <div className="text-[11px] text-coral mt-1">
-            LeetCode · Top {LEETCODE_DATA.topPercent}%
+            LeetCode · Top {leetcode.topPercent}%
           </div>
         </div>
 
@@ -798,10 +807,10 @@ export default function CodingPanel() {
             Active Days (1Y)
           </div>
           <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1.5">
-            <CountUpNumber value={LEETCODE_DATA.activeDays} />
+            <CountUpNumber value={leetcode.activeDays} />
           </div>
           <div className="text-[11px] text-muted mt-1">
-            LeetCode · {LEETCODE_DATA.maxStreak}d max streak
+            LeetCode · {leetcode.maxStreak}d max streak
           </div>
         </div>
       </div>
@@ -830,16 +839,15 @@ export default function CodingPanel() {
           })}
         </div>
 
-        {activeTab === 'codeforces' && (
-          <button
-            type="button"
-            onClick={loadCf}
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-coral transition-colors"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${cfLoading ? 'animate-spin' : ''}`} />
-            <span>Refresh CF</span>
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={refreshAll}
+          disabled={refreshing}
+          className="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-coral transition-colors disabled:opacity-60"
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+          <span>{refreshing ? 'Syncing...' : 'Refresh stats'}</span>
+        </button>
       </div>
 
       {/* C / D. Tab Panels */}
@@ -865,8 +873,10 @@ export default function CodingPanel() {
           ) : (
             <DetailedPlatformView
               platformKey={activeTab}
+              leetcode={leetcode}
+              codechef={codechef}
               cfData={cfData}
-              cfLoading={cfLoading}
+              cfLoading={cfLoading && activeTab === 'codeforces'}
             />
           )}
         </motion.div>

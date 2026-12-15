@@ -1,47 +1,127 @@
 /**
- * Helper script to fetch latest Codeforces profile & contest history for SomilR.
- * Run with: node scripts/updateStats.js
+ * Fetches latest LeetCode, Codeforces, CodeChef, and GitHub profile telemetry
+ * and updates src/data/liveStats.json in place (preserving previous values if a
+ * single platform temporarily fails).
+ *
+ * Run with: node scripts/updateStats.js (from portfolio/)
  */
 
-const HANDLE = 'SomilR';
-const API = 'https://codeforces.com/api';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  PLATFORM_HANDLES,
+  fetchCodeChefStats,
+  fetchCodeforcesStats,
+  fetchGitHubStats,
+  fetchLeetCodeStats,
+  mergePlatformSnapshot,
+} from '../lib/fetchPlatformStats.js';
 
-async function main() {
-  console.log(`Fetching Codeforces data for ${HANDLE}...`);
-  const [infoRes, ratingRes, statusRes] = await Promise.all([
-    fetch(`${API}/user.info?handles=${HANDLE}`),
-    fetch(`${API}/user.rating?handle=${HANDLE}`),
-    fetch(`${API}/user.status?handle=${HANDLE}&from=1&count=1000`),
-  ]);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const SNAPSHOT_PATH = path.resolve(__dirname, '../src/data/liveStats.json');
 
-  const [info, rating, status] = await Promise.all([
-    infoRes.json(),
-    ratingRes.json(),
-    statusRes.json(),
-  ]);
-
-  if (info.status !== 'OK') {
-    throw new Error('Failed to fetch Codeforces user.info');
-  }
-
-  const user = info.result[0];
-  const solved = new Set(
-    (status.result || [])
-      .filter((s) => s.verdict === 'OK' && s.problem)
-      .map((s) => `${s.problem.contestId}-${s.problem.index}`)
-  );
-
-  console.log({
-    handle: user.handle,
-    rank: user.rank,
-    rating: user.rating,
-    maxRating: user.maxRating,
-    contests: (rating.result || []).length,
-    uniqueSolved: solved.size,
-  });
+function stableStripMeta(platformObj) {
+  if (!platformObj || typeof platformObj !== 'object') return platformObj;
+  const { lastUpdated, source, ...rest } = platformObj;
+  return rest;
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+async function readExistingSnapshot() {
+  try {
+    const raw = await fs.readFile(SNAPSHOT_PATH, 'utf8');
+    return JSON.parse(raw);
+  } catch {
+    return {
+      syncedAt: null,
+      syncStatus: {},
+      leetcode: {},
+      codechef: {},
+      codeforces: {},
+      github: {},
+    };
+  }
+}
+
+export async function runSync({ dryRun = false } = {}) {
+  const existing = await readExistingSnapshot();
+  const nowIso = new Date().toISOString();
+
+  const tasks = [
+    ['leetcode', () => fetchLeetCodeStats(PLATFORM_HANDLES.leetcode)],
+    ['codeforces', () => fetchCodeforcesStats(PLATFORM_HANDLES.codeforces)],
+    ['codechef', () => fetchCodeChefStats(PLATFORM_HANDLES.codechef)],
+    ['github', () => fetchGitHubStats(PLATFORM_HANDLES.github)],
+  ];
+
+  const settled = await Promise.allSettled(tasks.map(([, fn]) => fn()));
+
+  const next = {
+    syncedAt: existing.syncedAt,
+    syncStatus: { ...(existing.syncStatus || {}) },
+    leetcode: existing.leetcode || {},
+    codechef: existing.codechef || {},
+    codeforces: existing.codeforces || {},
+    github: existing.github || {},
+  };
+
+  let anySucceeded = false;
+  let dataChanged = false;
+
+  settled.forEach((result, idx) => {
+    const [key] = tasks[idx];
+    if (result.status === 'fulfilled' && result.value) {
+      anySucceeded = true;
+      const merged = mergePlatformSnapshot(existing[key], {
+        ...result.value,
+        source: 'snapshot',
+      });
+
+      const prevComparable = JSON.stringify(stableStripMeta(existing[key]));
+      const nextComparable = JSON.stringify(stableStripMeta(merged));
+      if (prevComparable !== nextComparable) {
+        dataChanged = true;
+        next[key] = merged;
+      } else {
+        next[key] = { ...existing[key], source: 'snapshot' };
+      }
+
+      next.syncStatus[key] = { ok: true, syncedAt: nowIso };
+      console.log(`[ok] ${key} synced`);
+    } else {
+      const reason =
+        result.status === 'rejected' ? result.reason?.message || String(result.reason) : 'Empty result';
+      next.syncStatus[key] = {
+        ok: false,
+        error: reason,
+        lastSuccessAt: existing.syncStatus?.[key]?.syncedAt || null,
+      };
+      console.warn(`[warn] ${key} failed (keeping previous snapshot): ${reason}`);
+    }
+  });
+
+  if (dataChanged) {
+    next.syncedAt = nowIso;
+    if (!dryRun) {
+      await fs.writeFile(SNAPSHOT_PATH, `${JSON.stringify(next, null, 2)}\n`, 'utf8');
+      console.log(`Updated ${SNAPSHOT_PATH}`);
+    }
+  } else {
+    console.log('No platform metric changes detected; liveStats.json left unchanged.');
+  }
+
+  if (!anySucceeded) {
+    throw new Error('All platform fetches failed.');
+  }
+
+  return { dataChanged, next };
+}
+
+const isCli = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isCli) {
+  const dryRun = process.argv.includes('--dry-run');
+  runSync({ dryRun }).catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

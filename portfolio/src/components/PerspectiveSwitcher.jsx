@@ -2,14 +2,37 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { SITE_CONTENT } from '../data/content';
 import { usePortfolioMotion } from '../context/MotionContext';
+import { usePortfolioStats } from '../context/StatsContext';
 import Display from './Display';
 import { useMagnetic } from '../utils/useInteractiveMotion';
 
 export default function PerspectiveSwitcher({ onSelectAction }) {
-  const { eyebrow, items } = SITE_CONTENT.narrative.perspective;
-  const [selectedId, setSelectedId] = useState(items[0].id);
+  const { eyebrow, items: baseItems } = SITE_CONTENT.narrative.perspective;
+  const { leetcode, codechef, codeforces } = usePortfolioStats();
+  const [selectedId, setSelectedId] = useState(baseItems[0].id);
   const { isMotionDisabled } = usePortfolioMotion();
   const magneticCta = useMagnetic(5);
+
+  const totalSolved =
+    (leetcode.solved?.total || 0) +
+    (codechef.totalSolved || 0) +
+    (typeof codeforces.solvedCount === 'number' ? codeforces.solvedCount : 0);
+
+  const items = baseItems.map((item) => {
+    if (item.id === 'solve') {
+      return {
+        ...item,
+        line: `${totalSolved.toLocaleString('en-US')}+ solved problems across LeetCode (${leetcode.contestRating.toLocaleString('en-US')}) and CodeChef (${codechef.totalSolved}), plus Codeforces (${codeforces.rating.toLocaleString('en-US')}).`,
+      };
+    }
+    if (item.id === 'learn') {
+      return {
+        ...item,
+        line: `${leetcode.activeDays} active days this year and a ${leetcode.maxStreak}-day max streak while studying B.Tech CSE at IET DAVV.`,
+      };
+    }
+    return item;
+  });
 
   const current = items.find((item) => item.id === selectedId) || items[0];
 

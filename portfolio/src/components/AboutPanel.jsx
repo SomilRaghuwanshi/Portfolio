@@ -1,9 +1,18 @@
 import heroPortrait from '../assets/hero-portrait.jpg';
 import { SITE_CONTENT } from '../data/content';
+import { usePortfolioStats } from '../context/StatsContext';
 import RevealImage from './RevealImage';
 
 export default function AboutPanel() {
-  const { paragraphs, facts, achievements } = SITE_CONTENT.sections.about;
+  const { paragraphs, facts } = SITE_CONTENT.sections.about;
+  const { leetcode, codechef } = usePortfolioStats();
+
+  const achievements = [
+    `LeetCode ${leetcode.contestRating.toLocaleString('en-US')} rating (Top ${leetcode.topPercent}%)`,
+    `${leetcode.solved.total.toLocaleString('en-US')} LeetCode problems solved`,
+    `${leetcode.maxStreak}-day max streak`,
+    `CodeChef ${codechef.stars}★ (${codechef.rating.toLocaleString('en-US')})`,
+  ];
 
   return (
     <div className="space-y-8">

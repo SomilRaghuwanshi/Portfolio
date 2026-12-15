@@ -1,24 +1,72 @@
+import {
+  PLATFORM_HANDLES,
+  fetchCodeChefStats,
+  fetchCodeforcesStats,
+  fetchGitHubStats,
+  fetchLeetCodeStats,
+} from '../lib/fetchPlatformStats.js';
+
 /**
- * Optional Vercel Serverless Function (/api/cp-proxy)
- * Note: LeetCode GraphQL and CodeChef pages have no stable public unauthenticated API
- * and may block or rate-limit requests. Always fall back to static src/data/cpData.js.
+ * Vercel Serverless Function (/api/cp-proxy)
+ * Fetches live stats server-side (bypassing browser CORS) with Edge CDN caching.
+ * Supports ?platform=all (default) | leetcode | codeforces | codechef | github
  */
 export default async function handler(req, res) {
-  const { platform = 'leetcode', username = 'Somil_Raghu7719' } = req.query || {};
+  const { platform = 'all', username } = req.query || {};
+
+  const fetchers = {
+    leetcode: () => fetchLeetCodeStats(username || PLATFORM_HANDLES.leetcode),
+    codeforces: () => fetchCodeforcesStats(username || PLATFORM_HANDLES.codeforces),
+    codechef: () => fetchCodeChefStats(username || PLATFORM_HANDLES.codechef),
+    github: () => fetchGitHubStats(username || PLATFORM_HANDLES.github),
+  };
 
   try {
-    if (platform === 'codeforces') {
-      const response = await fetch(
-        `https://codeforces.com/api/user.info?handles=${encodeURIComponent(username)}`
-      );
-      const data = await response.json();
-      return res.status(200).json({ ok: true, source: 'live', data });
+    if (platform === 'all') {
+      const keys = Object.keys(fetchers);
+      const settled = await Promise.allSettled(keys.map((k) => fetchers[k]()));
+      const platforms = {};
+      const errors = {};
+
+      settled.forEach((result, idx) => {
+        const key = keys[idx];
+        if (result.status === 'fulfilled' && result.value) {
+          platforms[key] = result.value;
+        } else {
+          errors[key] = result.reason?.message || 'Fetch failed';
+        }
+      });
+
+      const okCount = Object.keys(platforms).length;
+      if (okCount > 0) {
+        res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+      }
+
+      return res.status(200).json({
+        ok: okCount > 0,
+        source: 'live',
+        syncedAt: new Date().toISOString(),
+        platforms,
+        errors,
+      });
     }
 
+    const fetcher = fetchers[platform];
+    if (!fetcher) {
+      return res.status(400).json({
+        ok: false,
+        error: `Unsupported platform "${platform}"`,
+      });
+    }
+
+    const data = await fetcher();
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
     return res.status(200).json({
-      ok: false,
-      source: 'static-fallback',
-      note: 'LeetCode/CodeChef live scraping is unsupported cleanly; use static cpData.js.',
+      ok: true,
+      source: 'live',
+      syncedAt: new Date().toISOString(),
+      platform,
+      data,
     });
   } catch (error) {
     return res.status(200).json({

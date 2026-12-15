@@ -12,7 +12,15 @@ function formatUnixDate(sec) {
 }
 
 function buildHeatmapFromSubmissions(submissions) {
-  const base = CODEFORCES_STATIC.heatmap.map((cell) => ({ ...cell, count: 0, level: 0 }));
+  const totalDays = 52 * 7;
+  const now = new Date();
+  const endUtc = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const base = [];
+  for (let i = 0; i < totalDays; i++) {
+    const d = new Date(endUtc);
+    d.setUTCDate(endUtc.getUTCDate() - (totalDays - 1 - i));
+    base.push({ date: d.toISOString().slice(0, 10), count: 0, level: 0 });
+  }
   const map = new Map(base.map((cell) => [cell.date, cell]));
 
   submissions.forEach((sub) => {

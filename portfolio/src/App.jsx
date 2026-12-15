@@ -18,6 +18,7 @@ import Footer from './components/Footer';
 import { SITE_CONTENT } from './data/content';
 import khabibBg from './assets/khabib-bg.webp';
 import { MotionProvider } from './context/MotionContext';
+import { StatsProvider, usePortfolioStats } from './context/StatsContext';
 import PageLoader from './components/PageLoader';
 import { useMagnetic } from './utils/useInteractiveMotion';
 
@@ -45,7 +46,8 @@ function ClosingCtaButton({ label, onClick }) {
 
 const CodingPanel = lazy(() => import('./components/CodingPanel'));
 
-export default function App() {
+function AppContent() {
+  const { leetcode, codechef, codeforces } = usePortfolioStats();
   const [openAccordions, setOpenAccordions] = useState({
     about: true,
     projects: true,
@@ -254,7 +256,7 @@ export default function App() {
                   id="coding"
                   number={sections.coding.number}
                   title={sections.coding.title}
-                  subtitle={sections.coding.subtitle}
+                  subtitle={`LeetCode (${leetcode.contestRating.toLocaleString('en-US')}), CodeChef (${codechef.stars}★) & Codeforces (${codeforces.rating.toLocaleString('en-US')})`}
                   isOpen={Boolean(openAccordions.coding)}
                   onToggle={handleToggleAccordion}
                   backgroundDecor={
@@ -455,5 +457,13 @@ export default function App() {
         <Footer onNavigate={handleNavigate} />
       </div>
     </MotionProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <StatsProvider>
+      <AppContent />
+    </StatsProvider>
   );
 }

@@ -11,6 +11,7 @@ import heroPortrait from '../assets/hero-portrait.jpg';
 import signatureLogo from '../assets/sragh-signature.svg';
 import { SITE_CONTENT } from '../data/content';
 import { usePortfolioMotion } from '../context/MotionContext';
+import { usePortfolioStats } from '../context/StatsContext';
 import HeroParticleCanvas from './HeroParticleCanvas';
 import Display from './Display';
 import { useMagnetic } from '../utils/useInteractiveMotion';
@@ -58,7 +59,31 @@ function StripStat({ value, suffix = '', label }) {
 
 export default function Hero({ onJumpToSection }) {
   const { hero } = SITE_CONTENT;
+  const { leetcode, codechef, codeforces, github } = usePortfolioStats();
   const { isMotionDisabled } = usePortfolioMotion();
+
+  const totalSolved =
+    (leetcode.solved?.total || 0) +
+    (codechef.totalSolved || 0) +
+    (typeof codeforces.solvedCount === 'number' ? codeforces.solvedCount : 0);
+
+  const liveHeroStats = [
+    {
+      value: leetcode.contestRating,
+      suffix: '',
+      label: `LeetCode contest rating (Top ${leetcode.topPercent}%)`,
+    },
+    {
+      value: totalSolved || hero.stats[1]?.value || 1000,
+      suffix: '+',
+      label: 'Problems solved across LeetCode, CodeChef and Codeforces',
+    },
+    {
+      value: Math.max(SITE_CONTENT.sections.projects.items.length, github.publicRepos || 0),
+      suffix: '+',
+      label: github.publicRepos ? 'Public repositories & projects built' : 'Projects built',
+    },
+  ];
   const heroRef = useRef(null);
   const scrollProgressRef = useRef(0);
   const [isMobile, setIsMobile] = useState(false);
@@ -327,7 +352,7 @@ export default function Hero({ onJumpToSection }) {
             {...enterUp(1.28)}
             className="max-w-[1280px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.04]"
           >
-            {hero.stats.map((stat) => (
+            {liveHeroStats.map((stat) => (
               <StripStat
                 key={stat.label}
                 value={stat.value}

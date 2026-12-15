@@ -1,0 +1,40 @@
+name: Auto-Update Portfolio Stats
+
+on:
+  schedule:
+    # Runs every 12 hours (00:00 and 12:00 UTC)
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch latest LeetCode, Codeforces, CodeChef, and GitHub stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node portfolio/scripts/updateStats.js
+
+      - name: Commit and push updated stats if changed
+        run: |
+          if git diff --quiet portfolio/src/data/liveStats.json; then
+            echo "No stats changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portfolio/src/data/liveStats.json
+          git commit -m "chore: auto-update portfolio stats"
+          git pull --rebase origin main
+          git push origin main
