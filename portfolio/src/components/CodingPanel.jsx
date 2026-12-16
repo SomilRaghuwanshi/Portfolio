@@ -21,6 +21,12 @@ import { ArrowUpRight, RefreshCw } from 'lucide-react';
 import { CODECHEF_DATA, CODEFORCES_STATIC } from '../data/cpData';
 import { usePortfolioStats } from '../context/StatsContext';
 
+const PLATFORM_ACCENTS = {
+  leetcode: '#E8423F',
+  codechef: '#38BDF8',
+  codeforces: '#22C55E',
+};
+
 function PlatformLogo({ platform }) {
   if (platform === 'LeetCode') {
     return (
@@ -202,6 +208,8 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
     return cfData;
   }, [platformKey, leetcode, codechef, cfData]);
 
+  const accent = PLATFORM_ACCENTS[platformKey] || '#E8423F';
+
   const chartData = useMemo(
     () => filterByRange(data.ratingHistory || [], range),
     [data.ratingHistory, range]
@@ -261,7 +269,7 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
               </span>
             </div>
             <p className="font-mono text-[11px] text-muted mt-1">
-              {data.platform} contest history · Peak marked in coral
+              {data.platform} contest history · Peak marked on curve
             </p>
           </div>
 
@@ -288,8 +296,8 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
             <AreaChart data={chartData} margin={{ top: 14, right: 16, left: -12, bottom: 0 }}>
               <defs>
                 <linearGradient id={`grad-${platformKey}`} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#F2F2F2" stopOpacity={0.14} />
-                  <stop offset="100%" stopColor="#F2F2F2" stopOpacity={0} />
+                  <stop offset="0%" stopColor={accent} stopOpacity={0.22} />
+                  <stop offset="100%" stopColor={accent} stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid stroke="#1a1a1a" strokeDasharray="3 3" vertical={false} />
@@ -359,20 +367,20 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
                 dot={{ r: 2.5, fill: '#F2F2F2', stroke: '#0A0A0A', strokeWidth: 1 }}
                 fill={`url(#grad-${platformKey})`}
                 isAnimationActive={!reduced}
-                activeDot={{ r: 5, fill: '#E8423F', stroke: '#0A0A0A', strokeWidth: 2 }}
+                activeDot={{ r: 5, fill: accent, stroke: '#0A0A0A', strokeWidth: 2 }}
               />
               {maxPoint && (
                 <ReferenceDot
                   x={maxPoint.date}
                   y={maxPoint.rating}
                   r={5}
-                  fill="#E8423F"
+                  fill={accent}
                   stroke="#0A0A0A"
                   strokeWidth={2}
                   label={{
                     value: `Max ${maxPoint.rating}`,
                     position: 'top',
-                    fill: '#E8423F',
+                    fill: accent,
                     fontSize: 11,
                   }}
                 />
@@ -732,7 +740,7 @@ export default function CodingPanel() {
       rank: `Top ${leetcode.topPercent}%`,
       contests: leetcode.contestsAttended,
       history: leetcode.ratingHistory,
-      accent: '#E8423F',
+      accent: PLATFORM_ACCENTS.leetcode,
     },
     {
       key: 'codechef',
@@ -744,7 +752,7 @@ export default function CodingPanel() {
       rank: `${codechef.stars}★ (${codechef.division})`,
       contests: codechef.contests,
       history: codechef.ratingHistory,
-      accent: '#D4D4D4',
+      accent: PLATFORM_ACCENTS.codechef,
     },
     {
       key: 'codeforces',
@@ -756,7 +764,7 @@ export default function CodingPanel() {
       rank: cfData.rank,
       contests: cfData.contests,
       history: cfData.ratingHistory,
-      accent: '#9CA3AF',
+      accent: PLATFORM_ACCENTS.codeforces,
     },
   ];
 
