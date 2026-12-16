@@ -1,21 +1,21 @@
 {
-  "syncedAt": "2026-12-16T05:17:07.912Z",
+  "syncedAt": "2026-12-16T20:28:40.358Z",
   "syncStatus": {
     "leetcode": {
       "ok": true,
-      "syncedAt": "2026-12-16T05:17:07.912Z"
+      "syncedAt": "2026-12-16T20:28:40.358Z"
     },
     "codechef": {
       "ok": true,
-      "syncedAt": "2026-12-16T05:17:07.912Z"
+      "syncedAt": "2026-12-16T20:28:40.358Z"
     },
     "codeforces": {
       "ok": true,
-      "syncedAt": "2026-12-16T05:17:07.912Z"
+      "syncedAt": "2026-12-16T20:28:40.358Z"
     },
     "github": {
       "ok": true,
-      "syncedAt": "2026-12-16T05:17:07.912Z"
+      "syncedAt": "2026-12-16T20:28:40.358Z"
     }
   },
   "leetcode": {
@@ -30,7 +30,7 @@
     "globalRank": 55578,
     "globalTotal": 895773,
     "contestsAttended": 30,
-    "profileRank": 77294,
+    "profileRank": 77343,
     "solved": {
       "easy": 251,
       "medium": 476,
@@ -64,7 +64,7 @@
       }
     ],
     "submissionsPastYear": 1719,
-    "activeDays": 310,
+    "activeDays": 309,
     "maxStreak": 98,
     "ratingHistory": [
       {
@@ -2148,20 +2148,20 @@
     "username": "somilraghu1",
     "url": "https://www.codechef.com/users/somilraghu1",
     "lastUpdated": "2026-12-16",
-    "rating": 1462,
+    "rating": 1500,
     "division": "Div 3",
-    "maxRating": 1462,
+    "maxRating": 1500,
     "stars": 2,
     "league": "Bronze",
-    "globalRank": 30837,
-    "countryRank": 29309,
-    "contests": 14,
-    "totalSolved": 328,
+    "globalRank": 25181,
+    "countryRank": 23839,
+    "contests": 15,
+    "totalSolved": 332,
     "latestContest": {
-      "name": "Starters 267(Rated)",
-      "rank": 574,
-      "change": "+30",
-      "date": "2026-12-02"
+      "name": "Starters 269(Rated)",
+      "rank": 437,
+      "change": "+38",
+      "date": "2026-12-16"
     },
     "ratingHistory": [
       {
@@ -2261,6 +2261,13 @@
         "rank": 574,
         "delta": "+30",
         "rating": 1462
+      },
+      {
+        "contest": "Starters 269(Rated)",
+        "date": "2026-12-16",
+        "rank": 437,
+        "delta": "+38",
+        "rating": 1500
       }
     ],
     "starBands": [
@@ -4160,8 +4167,8 @@
       },
       {
         "date": "2026-12-16",
-        "count": 0,
-        "level": 0
+        "count": 5,
+        "level": 2
       }
     ],
     "source": "snapshot"
@@ -4178,15 +4185,15 @@
     "contribution": 0,
     "registered": "about 13 months ago",
     "contests": 9,
-    "solvedCount": 178,
+    "solvedCount": 181,
     "difficultyBuckets": [
       {
         "bucket": "800",
-        "count": 140
+        "count": 142
       },
       {
         "bucket": "900",
-        "count": 20
+        "count": 21
       },
       {
         "bucket": "1000",
@@ -4300,26 +4307,26 @@
       },
       {
         "name": "math",
-        "count": 73
+        "count": 74
       },
       {
         "name": "greedy",
-        "count": 41
+        "count": 42
       },
       {
         "name": "brute force",
-        "count": 36
+        "count": 37
       },
       {
         "name": "strings",
         "count": 27
       },
       {
-        "name": "constructive algorithms",
-        "count": 20
+        "name": "sortings",
+        "count": 21
       },
       {
-        "name": "sortings",
+        "name": "constructive algorithms",
         "count": 20
       },
       {
@@ -6145,8 +6152,8 @@
       },
       {
         "date": "2026-12-16",
-        "count": 0,
-        "level": 0
+        "count": 6,
+        "level": 3
       }
     ],
     "badges": [
@@ -6160,7 +6167,7 @@
       },
       {
         "name": "Unique Solved",
-        "detail": "178 accepted problems"
+        "detail": "181 accepted problems"
       },
       {
         "name": "Contribution",
@@ -6207,7 +6214,7 @@
         "forks": 0,
         "language": "C++",
         "topics": [],
-        "pushedAt": "2026-12-15",
+        "pushedAt": "2026-12-16",
         "updatedAt": "2026-12-14"
       },
       {
@@ -6231,7 +6238,7 @@
         "forks": 0,
         "language": "JavaScript",
         "topics": [],
-        "pushedAt": "2026-12-15",
+        "pushedAt": "2026-12-16",
         "updatedAt": "2026-12-08"
       },
       {
