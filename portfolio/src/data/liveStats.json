@@ -1,21 +1,21 @@
 {
-  "syncedAt": "2026-12-17T03:38:15.941Z",
+  "syncedAt": "2026-12-17T17:22:53.684Z",
   "syncStatus": {
     "leetcode": {
       "ok": true,
-      "syncedAt": "2026-12-17T03:38:15.941Z"
+      "syncedAt": "2026-12-17T17:22:53.684Z"
     },
     "codechef": {
       "ok": true,
-      "syncedAt": "2026-12-17T03:38:15.941Z"
+      "syncedAt": "2026-12-17T17:22:53.684Z"
     },
     "codeforces": {
       "ok": true,
-      "syncedAt": "2026-12-17T03:38:15.941Z"
+      "syncedAt": "2026-12-17T17:22:53.684Z"
     },
     "github": {
       "ok": true,
-      "syncedAt": "2026-12-17T03:38:15.941Z"
+      "syncedAt": "2026-12-17T17:22:53.684Z"
     }
   },
   "leetcode": {
@@ -30,12 +30,12 @@
     "globalRank": 55578,
     "globalTotal": 895773,
     "contestsAttended": 30,
-    "profileRank": 77343,
+    "profileRank": 77389,
     "solved": {
       "easy": 251,
-      "medium": 476,
+      "medium": 478,
       "hard": 52,
-      "total": 779
+      "total": 781
     },
     "totals": {
       "easy": 980,
@@ -63,7 +63,7 @@
         "detail": "Earned 2025-12-29"
       }
     ],
-    "submissionsPastYear": 1718,
+    "submissionsPastYear": 1721,
     "activeDays": 309,
     "maxStreak": 98,
     "ratingHistory": [
@@ -288,15 +288,15 @@
     "topTopics": [
       {
         "name": "Array",
-        "count": 438
+        "count": 439
       },
       {
         "name": "String",
-        "count": 170
+        "count": 171
       },
       {
         "name": "Hash Table",
-        "count": 143
+        "count": 144
       },
       {
         "name": "Math",
@@ -2137,8 +2137,8 @@
       },
       {
         "date": "2026-12-17",
-        "count": 0,
-        "level": 0
+        "count": 3,
+        "level": 2
       }
     ],
     "source": "snapshot"
@@ -4185,15 +4185,15 @@
     "contribution": 0,
     "registered": "about 13 months ago",
     "contests": 9,
-    "solvedCount": 182,
+    "solvedCount": 184,
     "difficultyBuckets": [
       {
         "bucket": "800",
-        "count": 142
+        "count": 143
       },
       {
         "bucket": "900",
-        "count": 21
+        "count": 22
       },
       {
         "bucket": "1000",
@@ -4303,7 +4303,7 @@
     "topTopics": [
       {
         "name": "implementation",
-        "count": 98
+        "count": 99
       },
       {
         "name": "math",
@@ -4311,7 +4311,7 @@
       },
       {
         "name": "greedy",
-        "count": 42
+        "count": 44
       },
       {
         "name": "brute force",
@@ -6152,8 +6152,8 @@
       },
       {
         "date": "2026-12-17",
-        "count": 2,
-        "level": 1
+        "count": 7,
+        "level": 3
       }
     ],
     "badges": [
@@ -6167,7 +6167,7 @@
       },
       {
         "name": "Unique Solved",
-        "detail": "182 accepted problems"
+        "detail": "184 accepted problems"
       },
       {
         "name": "Contribution",
@@ -6181,11 +6181,11 @@
     "username": "SomilRaghuwanshi",
     "url": "https://github.com/SomilRaghuwanshi",
     "source": "snapshot",
-    "lastUpdated": "2026-12-16",
+    "lastUpdated": "2026-12-17",
     "publicRepos": 4,
     "followers": 0,
     "following": 2,
-    "totalStars": 2,
+    "totalStars": 3,
     "topLanguages": [
       {
         "name": "C++",
@@ -6210,12 +6210,12 @@
         "description": "My journey through Data Structures & Algorithms in C++. Solutions to LeetCode, Striver A2Z, and other coding platforms with well-structured implementations.",
         "htmlUrl": "https://github.com/SomilRaghuwanshi/data-Structures-Algo",
         "homepage": "",
-        "stars": 0,
+        "stars": 1,
         "forks": 0,
         "language": "C++",
         "topics": [],
-        "pushedAt": "2026-12-16",
-        "updatedAt": "2026-12-14"
+        "pushedAt": "2026-12-17",
+        "updatedAt": "2026-12-17"
       },
       {
         "name": "VoteWiseAI",
@@ -6238,7 +6238,7 @@
         "forks": 0,
         "language": "JavaScript",
         "topics": [],
-        "pushedAt": "2026-12-16",
+        "pushedAt": "2026-12-17",
         "updatedAt": "2026-12-08"
       },
       {
