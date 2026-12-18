@@ -4,9 +4,10 @@ import { SITE_CONTENT } from '../data/content';
 import SectionTitle from './SectionTitle';
 import { usePortfolioMotion } from '../context/MotionContext';
 import { usePortfolioStats } from '../context/StatsContext';
+import LeetCodeTierBadge from './LeetCodeTierBadge';
 import { useCardTilt } from '../utils/useInteractiveMotion';
 
-function BigStat({ prefix = '', value, decimals = 0, displaySuffix = '', caption, idx = 0 }) {
+function BigStat({ prefix = '', value, decimals = 0, displaySuffix = '', caption, badge = null, idx = 0 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.35 });
   const { isMotionDisabled } = usePortfolioMotion();
@@ -61,10 +62,13 @@ function BigStat({ prefix = '', value, decimals = 0, displaySuffix = '', caption
         onMouseLeave={tilt.onMouseLeave}
         className="glass-card rounded-[20px] p-6 sm:p-8 h-full flex flex-col justify-between"
       >
-        <div className="font-serif text-4xl sm:text-5xl lg:text-[3.25rem] font-normal leading-none tracking-tight text-ink tabular-nums">
-          {prefix && <span className="text-coral">{prefix}</span>}
-          {formatted}
-          {displaySuffix && <span className="text-coral">{displaySuffix}</span>}
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="font-serif text-4xl sm:text-5xl lg:text-[3.25rem] font-normal leading-none tracking-tight text-ink tabular-nums">
+            {prefix && <span className="text-coral">{prefix}</span>}
+            {formatted}
+            {displaySuffix && <span className="text-coral">{displaySuffix}</span>}
+          </div>
+          {badge}
         </div>
         <p className="text-xs sm:text-sm text-muted mt-3">{caption}</p>
       </div>
@@ -77,7 +81,18 @@ export default function MultipliedStats() {
   const { leetcode } = usePortfolioStats();
 
   const stats = [
-    { value: leetcode.contestRating, displaySuffix: '', caption: 'LeetCode contest rating' },
+    {
+      value: leetcode.contestRating,
+      displaySuffix: '',
+      caption: 'LeetCode contest rating',
+      badge: (
+        <LeetCodeTierBadge
+          rating={leetcode.contestRating}
+          topPercent={leetcode.topPercent}
+          size="xs"
+        />
+      ),
+    },
     {
       prefix: 'Top ',
       value: leetcode.topPercent,
@@ -108,6 +123,7 @@ export default function MultipliedStats() {
               decimals={item.decimals || 0}
               displaySuffix={item.displaySuffix || ''}
               caption={item.caption}
+              badge={item.badge || null}
               idx={idx}
             />
           ))}

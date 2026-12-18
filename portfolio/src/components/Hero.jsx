@@ -14,9 +14,10 @@ import { usePortfolioMotion } from '../context/MotionContext';
 import { usePortfolioStats } from '../context/StatsContext';
 import HeroParticleCanvas from './HeroParticleCanvas';
 import Display from './Display';
+import LeetCodeTierBadge from './LeetCodeTierBadge';
 import { useMagnetic } from '../utils/useInteractiveMotion';
 
-function StripStat({ value, suffix = '', label }) {
+function StripStat({ value, suffix = '', label, badge = null }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.25 });
   const { isMotionDisabled } = usePortfolioMotion();
@@ -46,9 +47,12 @@ function StripStat({ value, suffix = '', label }) {
 
   return (
     <div ref={ref} className="px-5 sm:px-8 py-5 sm:py-6 flex flex-col justify-between">
-      <div className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] leading-none text-ink tabular-nums">
-        {count.toLocaleString('en-US')}
-        {suffix && <span className="text-coral">{suffix}</span>}
+      <div className="flex items-center gap-2.5 flex-wrap">
+        <div className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] leading-none text-ink tabular-nums">
+          {count.toLocaleString('en-US')}
+          {suffix && <span className="text-coral">{suffix}</span>}
+        </div>
+        {badge}
       </div>
       <p className="text-[11px] sm:text-xs text-muted mt-2 leading-snug max-w-[26ch]">
         {label}
@@ -72,6 +76,13 @@ export default function Hero({ onJumpToSection }) {
       value: leetcode.contestRating,
       suffix: '',
       label: `LeetCode contest rating (Top ${leetcode.topPercent}%)`,
+      badge: (
+        <LeetCodeTierBadge
+          rating={leetcode.contestRating}
+          topPercent={leetcode.topPercent}
+          size="xs"
+        />
+      ),
     },
     {
       value: totalSolved || hero.stats[1]?.value || 1000,
@@ -358,6 +369,7 @@ export default function Hero({ onJumpToSection }) {
                 value={stat.value}
                 suffix={stat.suffix}
                 label={stat.label}
+                badge={stat.badge}
               />
             ))}
 

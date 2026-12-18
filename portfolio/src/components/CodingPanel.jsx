@@ -20,6 +20,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-mot
 import { ArrowUpRight, RefreshCw } from 'lucide-react';
 import { CODECHEF_DATA, CODEFORCES_STATIC } from '../data/cpData';
 import { usePortfolioStats } from '../context/StatsContext';
+import LeetCodeTierBadge from './LeetCodeTierBadge';
 
 const PLATFORM_ACCENTS = {
   leetcode: '#E8423F',
@@ -256,9 +257,16 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
                 {data.platform} Rating Progression
               </h3>
               {platformKey === 'leetcode' && (
-                <span className="font-mono text-[11px] px-2 py-0.5 bg-coral/15 text-coral rounded-sm">
-                  Top {data.topPercent}%
-                </span>
+                <>
+                  <LeetCodeTierBadge
+                    rating={data.contestRating}
+                    topPercent={data.topPercent}
+                    size="sm"
+                  />
+                  <span className="font-mono text-[11px] px-2 py-0.5 bg-coral/15 text-coral rounded-sm">
+                    Top {data.topPercent}%
+                  </span>
+                </>
               )}
               <span className="font-mono text-[10px] px-2 py-0.5 border border-hairline text-muted rounded-sm">
                 {data.source === 'live'
@@ -657,8 +665,17 @@ function SummaryMetricCard({ card, reduced, onSelect }) {
         </div>
 
         <div className="font-mono text-xs text-muted mb-2">@{card.username}</div>
-        <div className="font-heading text-3xl font-bold text-ink">
-          {card.rating.toLocaleString('en-US')}
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="font-heading text-3xl font-bold text-ink">
+            {card.rating.toLocaleString('en-US')}
+          </div>
+          {card.key === 'leetcode' && (
+            <LeetCodeTierBadge
+              rating={card.rating}
+              topPercent={card.topPercent}
+              size="xs"
+            />
+          )}
         </div>
         <div className="flex items-center justify-between text-xs text-muted mt-2">
           <span>Max: {card.maxRating.toLocaleString('en-US')}</span>
@@ -737,6 +754,7 @@ export default function CodingPanel() {
       url: leetcode.url,
       rating: leetcode.contestRating,
       maxRating: leetcode.maxRating,
+      topPercent: leetcode.topPercent,
       rank: `Top ${leetcode.topPercent}%`,
       contests: leetcode.contestsAttended,
       history: leetcode.ratingHistory,
@@ -802,8 +820,15 @@ export default function CodingPanel() {
           <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
             Highest Rating
           </div>
-          <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1.5">
-            <CountUpNumber value={leetcode.contestRating} />
+          <div className="flex items-center gap-2 flex-wrap mt-1.5">
+            <div className="font-heading text-2xl sm:text-3xl font-bold text-ink">
+              <CountUpNumber value={leetcode.contestRating} />
+            </div>
+            <LeetCodeTierBadge
+              rating={leetcode.contestRating}
+              topPercent={leetcode.topPercent}
+              size="xs"
+            />
           </div>
           <div className="text-[11px] text-coral mt-1">
             LeetCode · Top {leetcode.topPercent}%
