@@ -230,7 +230,7 @@ export const SITE_CONTENT = {
           description:
             'AI-powered election candidate comparison platform that turns public election affidavit data into clear, AI-generated insights.',
           tech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'AI'],
-          liveUrl: 'https://vote-wise-ai-ten.vercel.app/',
+          liveUrl: 'https://votewise-somil.vercel.app/',
           codeUrl: 'https://github.com/SomilRaghuwanshi/VoteWiseAI',
           thumbnailLabel: 'VOTEWISE AI · FEATURED PLATFORM',
           thumbnail: votewisePreview,

@@ -2,8 +2,13 @@ import { ArrowLeft, ArrowUpRight, Code2 } from 'lucide-react';
 import votewisePreview from '../assets/projects/votewise-preview.jpg';
 import RevealImage from './RevealImage';
 import Display from './Display';
+import { SITE_CONTENT } from '../data/content';
 
 export default function VoteWiseCaseStudy({ onBack }) {
+  const voteWiseProject = SITE_CONTENT.sections.projects.items.find((p) => p.id === 'votewise-ai');
+  const liveUrl = voteWiseProject?.liveUrl || 'https://votewise-somil.vercel.app/';
+  const codeUrl = voteWiseProject?.codeUrl || 'https://github.com/SomilRaghuwanshi/VoteWiseAI';
+
   return (
     <article className="max-w-[1120px] mx-auto px-5 sm:px-8 py-14 sm:py-20 space-y-14">
       <div>
@@ -28,7 +33,7 @@ export default function VoteWiseCaseStudy({ onBack }) {
 
         <div className="flex flex-wrap gap-3 mb-10">
           <a
-            href="https://vote-wise-ai-ten.vercel.app/"
+            href={liveUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-coral hover:bg-[#d63835] text-white text-xs sm:text-sm font-medium rounded-sm transition-colors"
@@ -37,7 +42,7 @@ export default function VoteWiseCaseStudy({ onBack }) {
             <ArrowUpRight className="w-4 h-4" />
           </a>
           <a
-            href="https://github.com/SomilRaghuwanshi/VoteWiseAI"
+            href={codeUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-5 py-2.5 border border-hairline hover:border-coral text-ink text-xs sm:text-sm font-medium rounded-sm transition-colors"

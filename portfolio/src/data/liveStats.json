@@ -6228,7 +6228,7 @@
         "name": "VoteWiseAI",
         "description": "AI-powered election candidate comparison platform built with React, Node.js, PostgreSQL, and AI-generated insights from public election affidavit data.",
         "htmlUrl": "https://github.com/SomilRaghuwanshi/VoteWiseAI",
-        "homepage": "https://vote-wise-ai-ten.vercel.app",
+        "homepage": "https://votewise-somil.vercel.app",
         "stars": 1,
         "forks": 0,
         "language": "TypeScript",
