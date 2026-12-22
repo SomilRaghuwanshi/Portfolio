@@ -1,21 +1,21 @@
 {
-  "syncedAt": "2026-12-22T04:30:06.390Z",
+  "syncedAt": "2026-12-22T18:23:49.108Z",
   "syncStatus": {
     "leetcode": {
       "ok": true,
-      "syncedAt": "2026-12-22T04:30:06.390Z"
+      "syncedAt": "2026-12-22T18:23:49.108Z"
     },
     "codechef": {
       "ok": true,
-      "syncedAt": "2026-12-22T04:30:06.390Z"
+      "syncedAt": "2026-12-22T18:23:49.108Z"
     },
     "codeforces": {
       "ok": true,
-      "syncedAt": "2026-12-22T04:30:06.390Z"
+      "syncedAt": "2026-12-22T18:23:49.108Z"
     },
     "github": {
       "ok": true,
-      "syncedAt": "2026-12-22T04:30:06.390Z"
+      "syncedAt": "2026-12-22T18:23:49.108Z"
     }
   },
   "leetcode": {
@@ -30,18 +30,18 @@
     "globalRank": 53647,
     "globalTotal": 896435,
     "contestsAttended": 31,
-    "profileRank": 70374,
+    "profileRank": 70217,
     "solved": {
-      "easy": 269,
+      "easy": 270,
       "medium": 486,
       "hard": 53,
-      "total": 808
+      "total": 809
     },
     "totals": {
       "easy": 982,
       "medium": 2166,
-      "hard": 1003,
-      "all": 4151
+      "hard": 1004,
+      "all": 4152
     },
     "attempting": 23,
     "badgesCount": 6,
@@ -63,7 +63,7 @@
         "detail": "Earned 2026-04-20"
       }
     ],
-    "submissionsPastYear": 1759,
+    "submissionsPastYear": 1760,
     "activeDays": 309,
     "maxStreak": 98,
     "ratingHistory": [
@@ -299,11 +299,11 @@
       },
       {
         "name": "String",
-        "count": 173
+        "count": 174
       },
       {
         "name": "Hash Table",
-        "count": 149
+        "count": 150
       },
       {
         "name": "Math",
@@ -311,7 +311,7 @@
       },
       {
         "name": "Sorting",
-        "count": 127
+        "count": 128
       },
       {
         "name": "Two Pointers",
@@ -319,7 +319,7 @@
       },
       {
         "name": "Greedy",
-        "count": 81
+        "count": 82
       },
       {
         "name": "Dynamic Programming",
@@ -2144,8 +2144,8 @@
       },
       {
         "date": "2026-12-22",
-        "count": 0,
-        "level": 0
+        "count": 1,
+        "level": 1
       }
     ],
     "source": "snapshot"
@@ -4192,11 +4192,11 @@
     "contribution": 0,
     "registered": "about 13 months ago",
     "contests": 9,
-    "solvedCount": 197,
+    "solvedCount": 202,
     "difficultyBuckets": [
       {
         "bucket": "800",
-        "count": 147
+        "count": 149
       },
       {
         "bucket": "900",
@@ -4204,7 +4204,7 @@
       },
       {
         "bucket": "1000",
-        "count": 8
+        "count": 10
       },
       {
         "bucket": "1100",
@@ -4310,15 +4310,15 @@
     "topTopics": [
       {
         "name": "implementation",
-        "count": 104
+        "count": 107
       },
       {
         "name": "math",
-        "count": 75
+        "count": 76
       },
       {
         "name": "greedy",
-        "count": 49
+        "count": 51
       },
       {
         "name": "brute force",
@@ -4330,7 +4330,7 @@
       },
       {
         "name": "sortings",
-        "count": 24
+        "count": 25
       },
       {
         "name": "constructive algorithms",
@@ -6159,8 +6159,8 @@
       },
       {
         "date": "2026-12-22",
-        "count": 0,
-        "level": 0
+        "count": 9,
+        "level": 4
       }
     ],
     "badges": [
@@ -6174,7 +6174,7 @@
       },
       {
         "name": "Unique Solved",
-        "detail": "197 accepted problems"
+        "detail": "202 accepted problems"
       },
       {
         "name": "Contribution",
@@ -6188,7 +6188,7 @@
     "username": "SomilRaghuwanshi",
     "url": "https://github.com/SomilRaghuwanshi",
     "source": "snapshot",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-22",
     "publicRepos": 4,
     "followers": 0,
     "following": 2,
@@ -6245,7 +6245,7 @@
         "forks": 0,
         "language": "JavaScript",
         "topics": [],
-        "pushedAt": "2026-12-21",
+        "pushedAt": "2026-12-22",
         "updatedAt": "2026-12-08"
       },
       {
