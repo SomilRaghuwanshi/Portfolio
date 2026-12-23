@@ -1,21 +1,21 @@
 {
-  "syncedAt": "2026-12-23T03:45:04.878Z",
+  "syncedAt": "2026-12-23T18:17:39.323Z",
   "syncStatus": {
     "leetcode": {
       "ok": true,
-      "syncedAt": "2026-12-23T03:45:04.878Z"
+      "syncedAt": "2026-12-23T18:17:39.323Z"
     },
     "codechef": {
       "ok": true,
-      "syncedAt": "2026-12-23T03:45:04.878Z"
+      "syncedAt": "2026-12-23T18:17:39.323Z"
     },
     "codeforces": {
       "ok": true,
-      "syncedAt": "2026-12-23T03:45:04.878Z"
+      "syncedAt": "2026-12-23T18:17:39.323Z"
     },
     "github": {
       "ok": true,
-      "syncedAt": "2026-12-23T03:45:04.878Z"
+      "syncedAt": "2026-12-23T18:17:39.323Z"
     }
   },
   "leetcode": {
@@ -30,12 +30,12 @@
     "globalRank": 53647,
     "globalTotal": 896435,
     "contestsAttended": 31,
-    "profileRank": 70217,
+    "profileRank": 70008,
     "solved": {
       "easy": 270,
-      "medium": 486,
+      "medium": 488,
       "hard": 53,
-      "total": 809
+      "total": 811
     },
     "totals": {
       "easy": 982,
@@ -63,7 +63,7 @@
         "detail": "Earned 2026-04-20"
       }
     ],
-    "submissionsPastYear": 1759,
+    "submissionsPastYear": 1761,
     "activeDays": 309,
     "maxStreak": 98,
     "ratingHistory": [
@@ -295,7 +295,7 @@
     "topTopics": [
       {
         "name": "Array",
-        "count": 445
+        "count": 446
       },
       {
         "name": "String",
@@ -303,7 +303,7 @@
       },
       {
         "name": "Hash Table",
-        "count": 150
+        "count": 151
       },
       {
         "name": "Math",
@@ -2144,8 +2144,8 @@
       },
       {
         "date": "2026-12-23",
-        "count": 0,
-        "level": 0
+        "count": 2,
+        "level": 1
       }
     ],
     "source": "snapshot"
@@ -2155,20 +2155,20 @@
     "username": "somilraghu1",
     "url": "https://www.codechef.com/users/somilraghu1",
     "lastUpdated": "2026-12-23",
-    "rating": 1500,
+    "rating": 1506,
     "division": "Div 3",
-    "maxRating": 1500,
+    "maxRating": 1506,
     "stars": 2,
     "league": "Bronze",
-    "globalRank": 25181,
-    "countryRank": 23839,
-    "contests": 15,
-    "totalSolved": 332,
+    "globalRank": 24346,
+    "countryRank": 23041,
+    "contests": 16,
+    "totalSolved": 337,
     "latestContest": {
-      "name": "Starters 269(Rated)",
-      "rank": 409,
-      "change": "+38",
-      "date": "2026-12-16"
+      "name": "Starters 270(Rated)",
+      "rank": 1223,
+      "change": "+4",
+      "date": "2026-12-23"
     },
     "ratingHistory": [
       {
@@ -2272,9 +2272,16 @@
       {
         "contest": "Starters 269(Rated)",
         "date": "2026-12-16",
-        "rank": 409,
-        "delta": "+38",
-        "rating": 1500
+        "rank": 383,
+        "delta": "+40",
+        "rating": 1502
+      },
+      {
+        "contest": "Starters 270(Rated)",
+        "date": "2026-12-23",
+        "rank": 1223,
+        "delta": "+4",
+        "rating": 1506
       }
     ],
     "starBands": [
@@ -4174,8 +4181,8 @@
       },
       {
         "date": "2026-12-23",
-        "count": 0,
-        "level": 0
+        "count": 18,
+        "level": 4
       }
     ],
     "source": "snapshot"
@@ -4192,15 +4199,15 @@
     "contribution": 0,
     "registered": "about 13 months ago",
     "contests": 10,
-    "solvedCount": 204,
+    "solvedCount": 208,
     "difficultyBuckets": [
       {
         "bucket": "800",
-        "count": 150
+        "count": 152
       },
       {
         "bucket": "900",
-        "count": 24
+        "count": 26
       },
       {
         "bucket": "1000",
@@ -4317,15 +4324,15 @@
     "topTopics": [
       {
         "name": "implementation",
-        "count": 109
+        "count": 111
       },
       {
         "name": "math",
-        "count": 76
+        "count": 77
       },
       {
         "name": "greedy",
-        "count": 51
+        "count": 53
       },
       {
         "name": "brute force",
@@ -4333,15 +4340,15 @@
       },
       {
         "name": "strings",
-        "count": 30
+        "count": 32
       },
       {
         "name": "sortings",
-        "count": 25
+        "count": 26
       },
       {
         "name": "constructive algorithms",
-        "count": 22
+        "count": 23
       },
       {
         "name": "number theory",
@@ -6166,8 +6173,8 @@
       },
       {
         "date": "2026-12-23",
-        "count": 3,
-        "level": 2
+        "count": 15,
+        "level": 4
       }
     ],
     "badges": [
@@ -6181,7 +6188,7 @@
       },
       {
         "name": "Unique Solved",
-        "detail": "204 accepted problems"
+        "detail": "208 accepted problems"
       },
       {
         "name": "Contribution",
@@ -6195,7 +6202,7 @@
     "username": "SomilRaghuwanshi",
     "url": "https://github.com/SomilRaghuwanshi",
     "source": "snapshot",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-23",
     "publicRepos": 4,
     "followers": 0,
     "following": 2,
@@ -6252,7 +6259,7 @@
         "forks": 0,
         "language": "JavaScript",
         "topics": [],
-        "pushedAt": "2026-12-22",
+        "pushedAt": "2026-12-23",
         "updatedAt": "2026-12-08"
       },
       {
