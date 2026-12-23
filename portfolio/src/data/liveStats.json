@@ -1,21 +1,21 @@
 {
-  "syncedAt": "2026-12-22T18:23:49.108Z",
+  "syncedAt": "2026-12-23T03:45:04.878Z",
   "syncStatus": {
     "leetcode": {
       "ok": true,
-      "syncedAt": "2026-12-22T18:23:49.108Z"
+      "syncedAt": "2026-12-23T03:45:04.878Z"
     },
     "codechef": {
       "ok": true,
-      "syncedAt": "2026-12-22T18:23:49.108Z"
+      "syncedAt": "2026-12-23T03:45:04.878Z"
     },
     "codeforces": {
       "ok": true,
-      "syncedAt": "2026-12-22T18:23:49.108Z"
+      "syncedAt": "2026-12-23T03:45:04.878Z"
     },
     "github": {
       "ok": true,
-      "syncedAt": "2026-12-22T18:23:49.108Z"
+      "syncedAt": "2026-12-23T03:45:04.878Z"
     }
   },
   "leetcode": {
@@ -23,7 +23,7 @@
     "username": "Somil_Raghu7719",
     "displayName": "SomilRaghuwanshi19",
     "url": "https://leetcode.com/u/Somil_Raghu7719",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-23",
     "contestRating": 1861,
     "maxRating": 1861,
     "topPercent": 6.13,
@@ -63,7 +63,7 @@
         "detail": "Earned 2026-04-20"
       }
     ],
-    "submissionsPastYear": 1760,
+    "submissionsPastYear": 1759,
     "activeDays": 309,
     "maxStreak": 98,
     "ratingHistory": [
@@ -327,11 +327,6 @@
       }
     ],
     "heatmap": [
-      {
-        "date": "2025-12-24",
-        "count": 1,
-        "level": 1
-      },
       {
         "date": "2025-12-25",
         "count": 0,
@@ -2146,6 +2141,11 @@
         "date": "2026-12-22",
         "count": 1,
         "level": 1
+      },
+      {
+        "date": "2026-12-23",
+        "count": 0,
+        "level": 0
       }
     ],
     "source": "snapshot"
@@ -2154,7 +2154,7 @@
     "platform": "CodeChef",
     "username": "somilraghu1",
     "url": "https://www.codechef.com/users/somilraghu1",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-23",
     "rating": 1500,
     "division": "Div 3",
     "maxRating": 1500,
@@ -2357,11 +2357,6 @@
       }
     ],
     "heatmap": [
-      {
-        "date": "2025-12-24",
-        "count": 3,
-        "level": 2
-      },
       {
         "date": "2025-12-25",
         "count": 0,
@@ -4176,6 +4171,11 @@
         "date": "2026-12-22",
         "count": 0,
         "level": 0
+      },
+      {
+        "date": "2026-12-23",
+        "count": 0,
+        "level": 0
       }
     ],
     "source": "snapshot"
@@ -4184,19 +4184,19 @@
     "platform": "Codeforces",
     "handle": "SomilR",
     "url": "https://codeforces.com/profile/SomilR",
-    "lastUpdated": "2026-12-22",
-    "rank": "Pupil",
+    "lastUpdated": "2026-12-23",
+    "rank": "Newbie",
     "maxRank": "Pupil",
-    "rating": 1224,
+    "rating": 1115,
     "maxRating": 1224,
     "contribution": 0,
     "registered": "about 13 months ago",
-    "contests": 9,
-    "solvedCount": 202,
+    "contests": 10,
+    "solvedCount": 204,
     "difficultyBuckets": [
       {
         "bucket": "800",
-        "count": 149
+        "count": 150
       },
       {
         "bucket": "900",
@@ -4204,7 +4204,7 @@
       },
       {
         "bucket": "1000",
-        "count": 10
+        "count": 11
       },
       {
         "bucket": "1100",
@@ -4278,6 +4278,13 @@
         "rank": 2749,
         "delta": "+71",
         "rating": 1224
+      },
+      {
+        "contest": "Codeforces Round 1142 (Div. 3)",
+        "date": "2026-12-22",
+        "rank": 12226,
+        "delta": "-109",
+        "rating": 1115
       }
     ],
     "rankBands": [
@@ -4310,7 +4317,7 @@
     "topTopics": [
       {
         "name": "implementation",
-        "count": 107
+        "count": 109
       },
       {
         "name": "math",
@@ -4326,7 +4333,7 @@
       },
       {
         "name": "strings",
-        "count": 29
+        "count": 30
       },
       {
         "name": "sortings",
@@ -4342,11 +4349,6 @@
       }
     ],
     "heatmap": [
-      {
-        "date": "2025-12-24",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2025-12-25",
         "count": 0,
@@ -6161,12 +6163,17 @@
         "date": "2026-12-22",
         "count": 9,
         "level": 4
+      },
+      {
+        "date": "2026-12-23",
+        "count": 3,
+        "level": 2
       }
     ],
     "badges": [
       {
-        "name": "Rank: Pupil",
-        "detail": "Current rating 1,224"
+        "name": "Rank: Newbie",
+        "detail": "Current rating 1,115"
       },
       {
         "name": "Peak Rating: 1,224",
@@ -6174,7 +6181,7 @@
       },
       {
         "name": "Unique Solved",
-        "detail": "202 accepted problems"
+        "detail": "204 accepted problems"
       },
       {
         "name": "Contribution",
