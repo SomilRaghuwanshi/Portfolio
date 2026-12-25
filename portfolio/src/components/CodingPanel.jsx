@@ -625,15 +625,17 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
       {/* 7. VIEW FOOTER */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-hairline text-xs text-muted">
         <span className="font-mono">Last updated: {data.lastUpdated}</span>
-        <a
-          href={data.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-ink hover:text-coral transition-colors"
-        >
-          <span>View full profile</span>
-          <ArrowUpRight className="w-3.5 h-3.5" />
-        </a>
+        {platformKey !== 'codeforces' && data.url && (
+          <a
+            href={data.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-ink hover:text-coral transition-colors"
+          >
+            <span>View full profile</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        )}
       </div>
     </div>
   );
@@ -654,14 +656,16 @@ function SummaryMetricCard({ card, reduced, onSelect }) {
             <PlatformLogo platform={card.platform} />
             <h3 className="font-heading text-lg font-semibold text-ink">{card.platform}</h3>
           </div>
-          <a
-            href={card.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-[11px] px-2.5 py-1 border border-white/[0.08] hover:border-coral rounded-md text-muted hover:text-ink transition-colors"
-          >
-            View Profile
-          </a>
+          {card.url && (
+            <a
+              href={card.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[11px] px-2.5 py-1 border border-white/[0.08] hover:border-coral rounded-md text-muted hover:text-ink transition-colors"
+            >
+              View Profile
+            </a>
+          )}
         </div>
 
         <div className="font-mono text-xs text-muted mb-2">@{card.username}</div>
@@ -776,7 +780,7 @@ export default function CodingPanel() {
       key: 'codeforces',
       platform: 'Codeforces',
       username: cfData.handle,
-      url: cfData.url,
+      url: null,
       rating: cfData.rating,
       maxRating: cfData.maxRating,
       rank: cfData.rank,
