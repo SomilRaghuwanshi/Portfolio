@@ -1,21 +1,21 @@
 {
-  "syncedAt": "2026-12-28T03:32:34.008Z",
+  "syncedAt": "2026-12-28T21:44:04.648Z",
   "syncStatus": {
     "leetcode": {
       "ok": true,
-      "syncedAt": "2026-12-28T03:32:34.008Z"
+      "syncedAt": "2026-12-28T21:44:04.648Z"
     },
     "codechef": {
       "ok": true,
-      "syncedAt": "2026-12-28T03:32:34.008Z"
+      "syncedAt": "2026-12-28T21:44:04.648Z"
     },
     "codeforces": {
       "ok": true,
-      "syncedAt": "2026-12-28T03:32:34.008Z"
+      "syncedAt": "2026-12-28T21:44:04.648Z"
     },
     "github": {
       "ok": true,
-      "syncedAt": "2026-12-28T03:32:34.008Z"
+      "syncedAt": "2026-12-28T21:44:04.648Z"
     }
   },
   "leetcode": {
@@ -30,12 +30,12 @@
     "globalRank": 49235,
     "globalTotal": 897632,
     "contestsAttended": 32,
-    "profileRank": 69208,
+    "profileRank": 67546,
     "solved": {
       "easy": 271,
-      "medium": 493,
+      "medium": 496,
       "hard": 53,
-      "total": 817
+      "total": 820
     },
     "totals": {
       "easy": 983,
@@ -63,7 +63,7 @@
         "detail": "Earned 2026-04-20"
       }
     ],
-    "submissionsPastYear": 1778,
+    "submissionsPastYear": 1783,
     "activeDays": 310,
     "maxStreak": 98,
     "ratingHistory": [
@@ -302,11 +302,11 @@
     "topTopics": [
       {
         "name": "Array",
-        "count": 448
+        "count": 449
       },
       {
         "name": "String",
-        "count": 176
+        "count": 177
       },
       {
         "name": "Hash Table",
@@ -314,7 +314,7 @@
       },
       {
         "name": "Math",
-        "count": 139
+        "count": 140
       },
       {
         "name": "Sorting",
@@ -322,11 +322,11 @@
       },
       {
         "name": "Two Pointers",
-        "count": 87
+        "count": 90
       },
       {
         "name": "Greedy",
-        "count": 82
+        "count": 83
       },
       {
         "name": "Dynamic Programming",
@@ -2151,8 +2151,8 @@
       },
       {
         "date": "2026-12-28",
-        "count": 1,
-        "level": 1
+        "count": 6,
+        "level": 3
       }
     ],
     "source": "snapshot"
@@ -4210,23 +4210,23 @@
     "difficultyBuckets": [
       {
         "bucket": "800",
-        "count": 153
+        "count": 158
       },
       {
         "bucket": "900",
-        "count": 26
+        "count": 27
       },
       {
         "bucket": "1000",
-        "count": 11
+        "count": 12
       },
       {
         "bucket": "1100",
-        "count": 4
+        "count": 5
       },
       {
         "bucket": "1200+",
-        "count": 3
+        "count": 4
       }
     ],
     "ratingHistory": [
@@ -6209,7 +6209,7 @@
     "username": "SomilRaghuwanshi",
     "url": "https://github.com/SomilRaghuwanshi",
     "source": "snapshot",
-    "lastUpdated": "2026-12-27",
+    "lastUpdated": "2026-12-28",
     "publicRepos": 5,
     "followers": 0,
     "following": 2,
@@ -6242,7 +6242,7 @@
         "forks": 0,
         "language": "",
         "topics": [],
-        "pushedAt": "2026-12-27",
+        "pushedAt": "2026-12-28",
         "updatedAt": "2026-12-26"
       },
       {
@@ -6278,7 +6278,7 @@
         "forks": 0,
         "language": "JavaScript",
         "topics": [],
-        "pushedAt": "2026-12-27",
+        "pushedAt": "2026-12-28",
         "updatedAt": "2026-12-08"
       },
       {
