@@ -1,21 +1,21 @@
 {
-  "syncedAt": "2026-12-28T21:44:04.648Z",
+  "syncedAt": "2026-12-29T05:02:20.462Z",
   "syncStatus": {
     "leetcode": {
       "ok": true,
-      "syncedAt": "2026-12-28T21:44:04.648Z"
+      "syncedAt": "2026-12-29T05:02:20.462Z"
     },
     "codechef": {
       "ok": true,
-      "syncedAt": "2026-12-28T21:44:04.648Z"
+      "syncedAt": "2026-12-29T05:02:20.462Z"
     },
     "codeforces": {
       "ok": true,
-      "syncedAt": "2026-12-28T21:44:04.648Z"
+      "syncedAt": "2026-12-29T05:02:20.462Z"
     },
     "github": {
       "ok": true,
-      "syncedAt": "2026-12-28T21:44:04.648Z"
+      "syncedAt": "2026-12-29T05:02:20.462Z"
     }
   },
   "leetcode": {
@@ -23,7 +23,7 @@
     "username": "Somil_Raghu7719",
     "displayName": "SomilRaghuwanshi19",
     "url": "https://leetcode.com/u/Somil_Raghu7719",
-    "lastUpdated": "2026-12-28",
+    "lastUpdated": "2026-12-29",
     "contestRating": 1874,
     "maxRating": 1874,
     "topPercent": 5.62,
@@ -63,7 +63,7 @@
         "detail": "Earned 2026-04-20"
       }
     ],
-    "submissionsPastYear": 1783,
+    "submissionsPastYear": 1782,
     "activeDays": 310,
     "maxStreak": 98,
     "ratingHistory": [
@@ -334,11 +334,6 @@
       }
     ],
     "heatmap": [
-      {
-        "date": "2025-12-30",
-        "count": 2,
-        "level": 1
-      },
       {
         "date": "2025-12-31",
         "count": 0,
@@ -2153,6 +2148,11 @@
         "date": "2026-12-28",
         "count": 6,
         "level": 3
+      },
+      {
+        "date": "2026-12-29",
+        "count": 0,
+        "level": 0
       }
     ],
     "source": "snapshot"
@@ -2161,7 +2161,7 @@
     "platform": "CodeChef",
     "username": "somilraghu1",
     "url": "https://www.codechef.com/users/somilraghu1",
-    "lastUpdated": "2026-12-28",
+    "lastUpdated": "2026-12-29",
     "rating": 1506,
     "division": "Div 3",
     "maxRating": 1506,
@@ -2371,11 +2371,6 @@
       }
     ],
     "heatmap": [
-      {
-        "date": "2025-12-30",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2025-12-31",
         "count": 0,
@@ -4190,6 +4185,11 @@
         "date": "2026-12-28",
         "count": 0,
         "level": 0
+      },
+      {
+        "date": "2026-12-29",
+        "count": 0,
+        "level": 0
       }
     ],
     "source": "snapshot"
@@ -4198,7 +4198,7 @@
     "platform": "Codeforces",
     "handle": "SomilR",
     "url": "https://codeforces.com/profile/SomilR",
-    "lastUpdated": "2026-12-28",
+    "lastUpdated": "2026-12-29",
     "rank": "Newbie",
     "maxRank": "Pupil",
     "rating": 1115,
@@ -4363,11 +4363,6 @@
       }
     ],
     "heatmap": [
-      {
-        "date": "2025-12-30",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2025-12-31",
         "count": 0,
@@ -6180,6 +6175,11 @@
       },
       {
         "date": "2026-12-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-29",
         "count": 0,
         "level": 0
       }
