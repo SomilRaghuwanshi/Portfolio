@@ -1,21 +1,21 @@
 {
-  "syncedAt": "2026-12-30T03:52:12.324Z",
+  "syncedAt": "2026-12-30T18:47:12.401Z",
   "syncStatus": {
     "leetcode": {
       "ok": true,
-      "syncedAt": "2026-12-30T03:52:12.324Z"
+      "syncedAt": "2026-12-30T18:47:12.401Z"
     },
     "codechef": {
       "ok": true,
-      "syncedAt": "2026-12-30T03:52:12.324Z"
+      "syncedAt": "2026-12-30T18:47:12.401Z"
     },
     "codeforces": {
       "ok": true,
-      "syncedAt": "2026-12-30T03:52:12.324Z"
+      "syncedAt": "2026-12-30T18:47:12.401Z"
     },
     "github": {
       "ok": true,
-      "syncedAt": "2026-12-30T03:52:12.324Z"
+      "syncedAt": "2026-12-30T18:47:12.401Z"
     }
   },
   "leetcode": {
@@ -30,12 +30,12 @@
     "globalRank": 49235,
     "globalTotal": 897632,
     "contestsAttended": 32,
-    "profileRank": 67587,
+    "profileRank": 67179,
     "solved": {
-      "easy": 272,
-      "medium": 496,
+      "easy": 273,
+      "medium": 500,
       "hard": 53,
-      "total": 821
+      "total": 826
     },
     "totals": {
       "easy": 983,
@@ -63,7 +63,7 @@
         "detail": "Earned 2026-04-20"
       }
     ],
-    "submissionsPastYear": 1781,
+    "submissionsPastYear": 1799,
     "activeDays": 310,
     "maxStreak": 98,
     "ratingHistory": [
@@ -302,15 +302,15 @@
     "topTopics": [
       {
         "name": "Array",
-        "count": 450
+        "count": 455
       },
       {
         "name": "String",
-        "count": 177
+        "count": 178
       },
       {
         "name": "Hash Table",
-        "count": 153
+        "count": 154
       },
       {
         "name": "Math",
@@ -318,7 +318,7 @@
       },
       {
         "name": "Sorting",
-        "count": 129
+        "count": 131
       },
       {
         "name": "Two Pointers",
@@ -330,7 +330,7 @@
       },
       {
         "name": "Dynamic Programming",
-        "count": 78
+        "count": 79
       }
     ],
     "heatmap": [
@@ -2151,8 +2151,8 @@
       },
       {
         "date": "2026-12-30",
-        "count": 0,
-        "level": 0
+        "count": 18,
+        "level": 4
       }
     ],
     "source": "snapshot"
@@ -2162,20 +2162,20 @@
     "username": "somilraghu1",
     "url": "https://www.codechef.com/users/somilraghu1",
     "lastUpdated": "2026-12-30",
-    "rating": 1506,
+    "rating": 1475,
     "division": "Div 3",
-    "maxRating": 1506,
+    "maxRating": 1502,
     "stars": 2,
     "league": "Bronze",
-    "globalRank": 24346,
-    "countryRank": 23041,
-    "contests": 16,
-    "totalSolved": 337,
+    "globalRank": 28646,
+    "countryRank": 27242,
+    "contests": 17,
+    "totalSolved": 340,
     "latestContest": {
-      "name": "Starters 270(Rated)",
-      "rank": 1166,
-      "change": "+4",
-      "date": "2026-12-23"
+      "name": "Starters 271(Rated)",
+      "rank": 1460,
+      "change": "-2",
+      "date": "2026-12-30"
     },
     "ratingHistory": [
       {
@@ -2287,8 +2287,15 @@
         "contest": "Starters 270(Rated)",
         "date": "2026-12-23",
         "rank": 1166,
-        "delta": "+4",
-        "rating": 1506
+        "delta": "-25",
+        "rating": 1477
+      },
+      {
+        "contest": "Starters 271(Rated)",
+        "date": "2026-12-30",
+        "rank": 1460,
+        "delta": "-2",
+        "rating": 1475
       }
     ],
     "starBands": [
@@ -4188,8 +4195,8 @@
       },
       {
         "date": "2026-12-30",
-        "count": 0,
-        "level": 0
+        "count": 7,
+        "level": 3
       }
     ],
     "source": "snapshot"
@@ -6209,7 +6216,7 @@
     "username": "SomilRaghuwanshi",
     "url": "https://github.com/SomilRaghuwanshi",
     "source": "snapshot",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2026-12-30",
     "publicRepos": 5,
     "followers": 0,
     "following": 2,
@@ -6242,7 +6249,7 @@
         "forks": 0,
         "language": "",
         "topics": [],
-        "pushedAt": "2026-12-29",
+        "pushedAt": "2026-12-30",
         "updatedAt": "2026-12-26"
       },
       {
@@ -6278,7 +6285,7 @@
         "forks": 0,
         "language": "JavaScript",
         "topics": [],
-        "pushedAt": "2026-12-29",
+        "pushedAt": "2026-12-30",
         "updatedAt": "2026-12-08"
       },
       {
