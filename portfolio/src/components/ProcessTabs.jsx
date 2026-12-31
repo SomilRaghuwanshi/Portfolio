@@ -30,7 +30,7 @@ function ProcessStepCard({ step, idx, isMotionDisabled }) {
           <h3 className="font-heading text-lg font-semibold text-ink mb-2">
             {step.title}
           </h3>
-          <p className="text-xs sm:text-sm text-muted leading-relaxed">
+          <p className="text-base lg:text-sm text-muted leading-relaxed">
             {step.detail}
           </p>
         </div>
@@ -47,7 +47,7 @@ export default function ProcessTabs() {
   const currentTab = tabs.find((t) => t.id === activeId) || tabs[0];
 
   return (
-    <section id="process" className="section-horizon-bottom section-twilight py-20 sm:py-28">
+    <section id="process" className="section-horizon-bottom section-twilight py-12 md:py-16 lg:py-28">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <SectionTitle
           eyebrow={eyebrow}
@@ -66,7 +66,7 @@ export default function ProcessTabs() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setActiveId(tab.id)}
-                className={`relative px-4 py-2 text-xs sm:text-sm font-mono rounded-[14px] border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+                className={`relative min-h-[44px] lg:min-h-0 px-4 py-2.5 lg:py-2 text-sm font-mono rounded-[14px] border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
                   active
                     ? 'text-white border-coral/80 shadow-[0_0_24px_-6px_rgba(232,66,63,0.3)]'
                     : 'bg-white/[0.025] border-white/[0.06] text-muted hover:text-ink hover:border-white/[0.12] hover:shadow-[0_0_24px_-6px_rgba(56,189,248,0.12)]'
@@ -93,7 +93,7 @@ export default function ProcessTabs() {
             animate={{ opacity: 1, y: 0 }}
             exit={isMotionDisabled ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: 0.25 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+            className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6"
           >
             {currentTab.steps.map((step, idx) => (
               <ProcessStepCard

@@ -77,7 +77,7 @@ function ProjectCard({ project, repoMeta, reverse = false }) {
             <ArrowUpRight className="w-4 h-4 text-muted group-hover:text-coral group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 flex-shrink-0 mt-1" />
           </div>
 
-          <p className="text-xs sm:text-sm text-muted leading-relaxed line-clamp-2 mb-4">
+          <p className="text-base lg:text-sm text-muted leading-relaxed line-clamp-3 lg:line-clamp-2 mb-4">
             {project.description}
           </p>
 
@@ -111,7 +111,7 @@ function ProjectCard({ project, repoMeta, reverse = false }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-sheen inline-flex items-center gap-1.5 px-4 py-2 bg-coral hover:bg-[#d63835] text-white text-xs font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                className="btn-sheen inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-5 py-2.5 lg:px-4 lg:py-2 bg-coral hover:bg-[#d63835] text-white text-sm lg:text-xs font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
               >
                 <span className="relative z-10">Live</span>
                 <ArrowUpRight className="relative z-10 w-3.5 h-3.5" />
@@ -123,7 +123,7 @@ function ProjectCard({ project, repoMeta, reverse = false }) {
                 href={project.codeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-sheen inline-flex items-center gap-1.5 px-4 py-2 border border-hairline hover:border-coral text-ink text-xs font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                className="btn-sheen inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-5 py-2.5 lg:px-4 lg:py-2 border border-hairline hover:border-coral text-ink text-sm lg:text-xs font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
               >
                 <Code2 className="relative z-10 w-3.5 h-3.5" />
                 <span className="relative z-10">Code</span>
@@ -149,10 +149,10 @@ function GitHubProfileBanner({ github }) {
       style={{ backdropFilter: 'none', WebkitBackdropFilter: 'none' }}
       className="glass-card rounded-[22px] overflow-hidden"
     >
-      <div className="px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3 bg-[#0D1117]/80 border-b border-white/[0.05]">
+      <div className="px-4 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-2 bg-[#0D1117]/80 border-b border-white/[0.05]">
         <div className="flex items-center gap-2.5 min-w-0">
           <Github className="w-4 h-4 text-coral flex-shrink-0" aria-hidden="true" />
-          <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink truncate">
+          <span className="font-mono text-xs uppercase tracking-[0.1em] lg:tracking-[0.12em] text-ink break-words lg:truncate">
             GitHub Profile · @{username}
           </span>
         </div>
@@ -167,7 +167,7 @@ function GitHubProfileBanner({ github }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Open Somil Raghuwanshi GitHub profile"
-            className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-muted hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+            className="inline-flex items-center gap-1 min-h-[44px] lg:min-h-0 px-2 py-2 lg:p-0 font-mono text-xs lg:text-[11px] uppercase tracking-[0.08em] text-muted hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
           >
             <span>View Profile</span>
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5" />
@@ -177,14 +177,14 @@ function GitHubProfileBanner({ github }) {
 
       {/* Live GitHub Profile Section matching exact 1024x275 showcase layout */}
       <div className="bg-[#0D1117] px-4 sm:px-8 py-5 sm:py-6">
-        <div className="max-w-[1060px] mx-auto flex flex-col md:flex-row items-center md:items-start gap-6 lg:gap-8">
+        <div className="max-w-[1060px] mx-auto flex flex-col lg:flex-row items-center lg:items-start gap-6 lg:gap-8">
           {/* Left Circular Avatar */}
           <a
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${username} GitHub avatar`}
-            className="relative flex-shrink-0 w-[160px] h-[160px] sm:w-[196px] sm:h-[196px] lg:w-[232px] lg:h-[232px] rounded-full border border-[#30363d] bg-black overflow-hidden hover:border-[#4493f8]/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+            className="relative flex-shrink-0 w-[min(46vw,176px)] aspect-square lg:w-[232px] lg:h-[232px] rounded-full border border-[#30363d] bg-black overflow-hidden hover:border-[#4493f8]/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
           >
             <img
               src={avatarUrl}
@@ -197,14 +197,14 @@ function GitHubProfileBanner({ github }) {
           {/* Right Popular Repositories Grid */}
           <div className="flex-1 w-full min-w-0">
             <div className="flex items-center justify-between gap-2 mb-3">
-              <h3 className="text-[15px] font-normal text-[#f0f6fc]">Popular repositories</h3>
+              <h3 className="text-base lg:text-[15px] font-normal text-[#f0f6fc]">Popular repositories</h3>
               <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8b949e]">
                 {github?.source === 'live' ? 'Live GitHub' : 'Auto-synced'}
               </span>
             </div>
 
             {repos.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
                 {repos.map((repo) => {
                   const langColor = GITHUB_LANG_COLORS[repo.language] || '#8b949e';
                   return (
@@ -213,11 +213,11 @@ function GitHubProfileBanner({ github }) {
                       href={repo.htmlUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-[6px] border border-[#30363d] bg-[#0D1117] hover:border-[#58a6ff]/70 p-3.5 sm:p-4 flex flex-col justify-between min-h-[104px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                      className="rounded-[6px] border border-[#30363d] bg-[#0D1117] hover:border-[#58a6ff]/70 p-4 flex flex-col justify-between min-h-[104px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-semibold text-[#4493f8] hover:underline truncate">
+                          <span className="text-base lg:text-sm font-semibold text-[#4493f8] hover:underline break-words lg:truncate">
                             {repo.name}
                           </span>
                           <span className="flex-shrink-0 text-[11px] font-medium text-[#9198a1] border border-[#30363d] rounded-full px-2 py-0.5 leading-tight">
@@ -225,7 +225,7 @@ function GitHubProfileBanner({ github }) {
                           </span>
                         </div>
                         {repo.description && (
-                          <p className="text-xs text-[#9198a1] leading-relaxed line-clamp-2 mt-2">
+                          <p className="text-base lg:text-xs text-[#9198a1] leading-relaxed line-clamp-2 mt-2">
                             {repo.description}
                           </p>
                         )}

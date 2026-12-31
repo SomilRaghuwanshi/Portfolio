@@ -1160,9 +1160,9 @@ export default function HeroRoleBackdrop({ activeIndex, paused, isStatic, isMobi
     <div
       data-role-backdrop="true"
       aria-hidden="true"
-      className="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 flex items-center justify-center"
+      className="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 flex items-center justify-center max-h-full lg:max-h-none"
     >
-      <div className="relative w-full max-w-[1220px] aspect-[5/2] min-h-[280px] sm:min-h-[360px] lg:min-h-[450px]">
+      <div className="relative w-full max-w-[1220px] aspect-[5/2] min-h-[200px] sm:min-h-[280px] lg:min-h-[450px]">
         {/* Role 1: Competitive Programmer (Dijkstra) */}
         <div
           data-role-layer="cp"

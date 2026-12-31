@@ -32,7 +32,7 @@ function ClosingCtaButton({ label, onClick }) {
       onMouseLeave={magnetic.onMouseLeave}
       type="button"
       onClick={onClick}
-      className="btn-sheen group inline-flex items-center gap-2 px-6 py-3.5 bg-coral hover:bg-[#d63835] hover:-translate-y-0.5 text-white text-sm font-medium rounded-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+      className="btn-sheen group inline-flex items-center justify-center gap-2 min-h-[44px] lg:min-h-0 px-6 py-3.5 bg-coral hover:bg-[#d63835] hover:-translate-y-0.5 text-white text-base lg:text-sm font-medium rounded-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
     >
       <span className="relative z-10">{label}</span>
       <span
@@ -176,7 +176,7 @@ function AppContent() {
   return (
     <MotionProvider>
       <PageLoader />
-      <div className="min-h-screen bg-transparent text-ink flex flex-col overflow-x-hidden">
+      <div className="min-h-screen bg-transparent text-ink flex flex-col overflow-x-clip">
         <ScrollProgressBar />
         <Navbar activeNav={activeNav} onNavigate={handleNavigate} />
 
@@ -194,7 +194,7 @@ function AppContent() {
             />
 
             {/* 1. 01 / THE PERSON BEHIND THE WORK */}
-            <section id="about-intro" className="section-horizon-bottom section-twilight py-20 sm:py-28">
+            <section id="about-intro" className="section-horizon-bottom section-twilight py-12 md:py-16 lg:py-28">
               <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
                 <SectionTitle
                   eyebrow={narrative.aboutIntro.eyebrow}
@@ -206,7 +206,7 @@ function AppContent() {
                 <button
                   type="button"
                   onClick={() => handleJumpToSection('about', 'about')}
-                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-coral transition-colors mb-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm py-1"
+                  className="group inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-1 py-2 lg:px-0 lg:py-1 text-base lg:text-sm font-medium text-ink hover:text-coral transition-colors mb-8 lg:mb-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
                 >
                   <span>{narrative.aboutIntro.ctaLabel}</span>
                   <span
@@ -245,7 +245,7 @@ function AppContent() {
             <MultipliedStats />
 
             {/* 5. 05 / CODING PROFILES */}
-            <section id="coding-section" className="section-horizon-bottom section-twilight py-20 sm:py-28">
+            <section id="coding-section" className="section-horizon-bottom section-twilight py-12 md:py-16 lg:py-28">
               <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
                 <SectionTitle
                   eyebrow={narrative.codingIntro.eyebrow}
@@ -277,14 +277,14 @@ function AppContent() {
                       />
 
                       {/* Huge, barely-there concentric rings */}
-                      <div className="absolute left-[74%] top-[48%] -translate-x-1/2 -translate-y-1/2 w-[760px] sm:w-[900px] lg:w-[1040px] aspect-square">
+                      <div className="absolute left-[74%] top-[48%] -translate-x-1/2 -translate-y-1/2 w-[min(96vw,440px)] sm:w-[min(92vw,700px)] lg:w-[1040px] aspect-square">
                         <div className="absolute inset-0 rounded-full border border-[#3B5BDB]/[0.07]" />
                         <div className="absolute inset-[13%] rounded-full border border-[#3B5BDB]/[0.055]" />
                         <div className="absolute inset-[26%] rounded-full border border-[#3B5BDB]/[0.04]" />
                       </div>
 
                       {/* Portrait: hat tucked under ACTIVE DAYS, finger pointing up between the tabs and cards */}
-                      <div className="absolute right-[-4%] top-[115px] sm:top-[138px] w-[400px] sm:w-[560px] lg:w-[650px] max-w-[92%]">
+                      <div className="absolute right-[-4%] top-[115px] sm:top-[138px] w-[280px] sm:w-[440px] lg:w-[650px] max-w-[92%]">
                         <div
                           style={{
                             WebkitMaskImage:
@@ -328,7 +328,7 @@ function AppContent() {
             </section>
 
             {/* 6. 02 / SELECTED WORK */}
-            <section id="work" className="section-horizon-bottom bg-transparent py-20 sm:py-28">
+            <section id="work" className="section-horizon-bottom bg-transparent py-12 md:py-16 lg:py-28">
               <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
                 <SectionTitle
                   eyebrow={narrative.workIntro.eyebrow}
@@ -353,7 +353,7 @@ function AppContent() {
                           <h3 className="font-heading text-xl sm:text-3xl font-bold text-ink group-hover:text-white transition-colors">
                             {proj.title}
                           </h3>
-                          <p className="text-xs sm:text-sm text-muted mt-1">
+                          <p className="text-base lg:text-sm text-muted mt-1">
                             {proj.tech.join(' · ')}
                           </p>
                         </div>
@@ -364,7 +364,7 @@ function AppContent() {
                           <button
                             type="button"
                             onClick={openCaseStudy}
-                            className="font-mono text-xs px-3 py-1.5 border border-hairline hover:border-coral text-muted hover:text-ink rounded-sm transition-colors"
+                            className="inline-flex items-center justify-center min-h-[44px] lg:min-h-0 font-mono text-sm lg:text-xs px-4 py-2.5 lg:px-3 lg:py-1.5 border border-hairline hover:border-coral text-muted hover:text-ink rounded-sm transition-colors"
                           >
                             Case Study ↗
                           </button>
@@ -373,7 +373,7 @@ function AppContent() {
                           type="button"
                           onClick={() => handleJumpToSection('projects', 'projects')}
                           aria-label={`Inspect ${proj.title}`}
-                          className="inline-flex items-center gap-1.5 font-mono text-xs text-muted group-hover:text-coral transition-colors"
+                          className="inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 px-2 py-2 lg:p-0 font-mono text-sm lg:text-xs text-muted group-hover:text-coral transition-colors"
                         >
                           <span>Inspect</span>
                           <span
@@ -405,7 +405,7 @@ function AppContent() {
             <JourneyTimeline />
 
             {/* 8. 07 / RESUME */}
-            <section id="resume-section" className="section-horizon-bottom section-twilight py-20 sm:py-28">
+            <section id="resume-section" className="section-horizon-bottom section-twilight py-12 md:py-16 lg:py-28">
               <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
                 <SectionTitle
                   eyebrow={narrative.resumeIntro.eyebrow}
@@ -427,7 +427,7 @@ function AppContent() {
             </section>
 
             {/* 9. 08 / LET'S MAKE IT MATTER */}
-            <section id="closing" className="py-20 sm:py-28 bg-transparent">
+            <section id="closing" className="py-12 md:py-16 lg:py-28 bg-transparent">
               <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
                 <SectionTitle
                   eyebrow={narrative.closing.eyebrow}
@@ -435,7 +435,7 @@ function AppContent() {
                   headlineItalic={narrative.closing.headlineItalic}
                 />
 
-                <div className="mb-12">
+                <div className="mb-8 lg:mb-12">
                   <ClosingCtaButton
                     label={narrative.closing.ctaLabel}
                     onClick={() => handleJumpToSection('contact', 'contact')}

@@ -20,7 +20,7 @@
     background-color: #050816;
     color: #F2F2F2;
     font-family: 'DM Sans', system-ui, sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.12) #050816;
   }
@@ -34,7 +34,7 @@
       radial-gradient(ellipse 85% 32% at 75% 88%, rgba(59, 130, 246, 0.012), transparent 68%),
       linear-gradient(180deg, #000000 0%, #010104 24%, #010206 58%, #020309 80%, #010104 100%);
     color: #F2F2F2;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::-webkit-scrollbar {

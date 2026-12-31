@@ -92,21 +92,21 @@ export default function Navbar({ activeNav, onNavigate }) {
             href="#home"
             aria-label="Back to top"
             onClick={(e) => handleLinkClick(e, { id: 'home', accordionKey: null })}
-            className="inline-flex items-center justify-center p-1.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral transition-transform duration-200 hover:scale-110"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 p-1.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral transition-transform duration-200 hover:scale-110"
           >
-            <AsteriskLogo className="w-[56px] h-[56px]" />
+            <AsteriskLogo className="w-[44px] h-[44px] sm:w-[56px] sm:h-[56px]" />
           </a>
         </div>
 
         {/* Right: Small Social Icons + Resume + Mobile Hamburger */}
         <div className="flex items-center justify-end gap-3 sm:gap-4">
-          <div className="hidden sm:flex items-center gap-3.5">
+          <div className="hidden sm:flex items-center gap-2 lg:gap-3.5">
             <a
               href={SITE_CONTENT.socials.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="text-muted hover:text-coral hover:-translate-y-0.5 transition-[color,transform] duration-200 p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+              className="text-muted hover:text-coral hover:-translate-y-0.5 transition-[color,transform] duration-200 inline-flex items-center justify-center min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 p-2 lg:p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
             >
               <Github className="w-4 h-4" />
             </a>
@@ -115,14 +115,14 @@ export default function Navbar({ activeNav, onNavigate }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="text-muted hover:text-coral hover:-translate-y-0.5 transition-[color,transform] duration-200 p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+              className="text-muted hover:text-coral hover:-translate-y-0.5 transition-[color,transform] duration-200 inline-flex items-center justify-center min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 p-2 lg:p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
             >
               <Linkedin className="w-4 h-4" />
             </a>
             <a
               href={`mailto:${SITE_CONTENT.socials.email}`}
               aria-label="Send email"
-              className="text-muted hover:text-coral hover:-translate-y-0.5 transition-[color,transform] duration-200 p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+              className="text-muted hover:text-coral hover:-translate-y-0.5 transition-[color,transform] duration-200 inline-flex items-center justify-center min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 p-2 lg:p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
             >
               <Mail className="w-4 h-4" />
             </a>
@@ -141,7 +141,7 @@ export default function Navbar({ activeNav, onNavigate }) {
                   ? 'Open Resume on Google Drive'
                   : 'Drive link placeholder — update SITE_CONTENT.socials.resumeDriveUrl'
               }
-              className="btn-sheen group inline-flex items-center gap-1.5 px-4 py-1.5 sm:px-5 sm:py-2 border border-coral/60 bg-coral/15 hover:bg-coral hover:border-coral hover:text-white rounded-full font-mono text-xs sm:text-[13px] font-semibold tracking-[0.1em] uppercase text-ink shadow-[0_0_24px_-4px_rgba(232,66,63,0.45)] hover:shadow-[0_0_30px_-2px_rgba(232,66,63,0.7)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+              className="btn-sheen group inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-4 py-2 sm:px-5 lg:py-2 border border-coral/60 bg-coral/15 hover:bg-coral hover:border-coral hover:text-white rounded-full font-mono text-xs sm:text-[13px] font-semibold tracking-[0.1em] uppercase text-ink shadow-[0_0_24px_-4px_rgba(232,66,63,0.45)] hover:shadow-[0_0_30px_-2px_rgba(232,66,63,0.7)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
             >
               <span className="relative z-10">Resume</span>
               <span
@@ -155,7 +155,7 @@ export default function Navbar({ activeNav, onNavigate }) {
 
           <button
             type="button"
-            className="lg:hidden inline-flex items-center justify-center p-2 text-ink hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+            className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2.5 text-ink hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-panel"
@@ -192,7 +192,7 @@ export default function Navbar({ activeNav, onNavigate }) {
                         ? { duration: 0 }
                         : { duration: 0.25, delay: idx * 0.035, ease: [0.22, 1, 0.36, 1] }
                     }
-                    className={`py-2 text-sm uppercase tracking-[0.08em] border-b border-white/[0.05] last:border-none transition-colors ${
+                    className={`min-h-[44px] flex items-center py-2.5 text-base uppercase tracking-[0.08em] border-b border-white/[0.05] last:border-none transition-colors ${
                       isActive ? 'text-coral font-medium' : 'text-ink hover:text-coral'
                     }`}
                   >
@@ -201,14 +201,14 @@ export default function Navbar({ activeNav, onNavigate }) {
                 );
               })}
 
-              <div className="flex items-center justify-start gap-5 pt-2">
-                <div className="flex items-center gap-5">
+              <div className="flex items-center justify-start gap-3 pt-2">
+                <div className="flex items-center flex-wrap gap-2">
                   <a
                     href={SITE_CONTENT.socials.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="text-muted hover:text-coral transition-colors"
+                    className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-muted hover:text-coral transition-colors"
                   >
                     <Github className="w-4 h-4" />
                   </a>
@@ -217,14 +217,14 @@ export default function Navbar({ activeNav, onNavigate }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="text-muted hover:text-coral transition-colors"
+                    className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-muted hover:text-coral transition-colors"
                   >
                     <Linkedin className="w-4 h-4" />
                   </a>
                   <a
                     href={`mailto:${SITE_CONTENT.socials.email}`}
                     aria-label="Email"
-                    className="text-muted hover:text-coral transition-colors"
+                    className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-muted hover:text-coral transition-colors"
                   >
                     <Mail className="w-4 h-4" />
                   </a>
@@ -237,7 +237,7 @@ export default function Navbar({ activeNav, onNavigate }) {
                         ? () => setMobileOpen(false)
                         : (e) => handleLinkClick(e, { id: 'resume', accordionKey: 'resume' })
                     }
-                    className="inline-flex items-center gap-1.5 px-4 py-2 border border-coral/60 bg-coral/15 hover:bg-coral hover:text-white rounded-full font-mono text-xs font-semibold tracking-[0.1em] uppercase text-ink transition-colors"
+                    className="inline-flex items-center justify-center min-h-[44px] gap-1.5 px-5 py-2.5 border border-coral/60 bg-coral/15 hover:bg-coral hover:text-white rounded-full font-mono text-sm font-semibold tracking-[0.1em] uppercase text-ink transition-colors"
                   >
                     <span>Resume</span>
                     <span aria-hidden="true" className="text-coral text-xs leading-none">

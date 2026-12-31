@@ -56,7 +56,7 @@ export default function AccordionRow({
         aria-expanded={isOpen}
         aria-controls={panelId}
         onClick={handleClick}
-        className="relative z-10 w-full py-7 sm:py-9 flex items-center justify-between gap-4 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+        className="relative z-10 w-full py-5 sm:py-7 lg:py-9 flex items-center justify-between gap-4 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
       >
         <div className="flex items-baseline gap-4 sm:gap-8 min-w-0">
           <span
@@ -75,7 +75,7 @@ export default function AccordionRow({
               {title}
             </h2>
             {subtitle && (
-              <p className="text-xs sm:text-sm text-muted mt-1 truncate">
+              <p className="text-base lg:text-sm text-muted mt-1 leading-snug lg:truncate">
                 {subtitle}
               </p>
             )}
@@ -84,7 +84,7 @@ export default function AccordionRow({
 
         <span
           aria-hidden="true"
-          className={`flex-shrink-0 w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${
+          className={`flex-shrink-0 w-11 h-11 lg:w-10 lg:h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${
             isOpen
               ? 'border-coral/70 bg-coral/10 text-coral rotate-45 shadow-[0_0_20px_-4px_rgba(232,66,63,0.22)]'
               : 'border-white/[0.08] bg-white/[0.02] text-muted group-hover:border-white/[0.18] group-hover:text-ink group-hover:shadow-[0_0_20px_-4px_rgba(56,189,248,0.16)]'

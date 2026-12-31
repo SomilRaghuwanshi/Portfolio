@@ -47,7 +47,7 @@ export default function PerspectiveSwitcher({ onSelectAction }) {
   };
 
   return (
-    <section className="section-horizon-bottom section-twilight py-20 sm:py-24">
+    <section className="section-horizon-bottom section-twilight py-12 md:py-16 lg:py-24">
       <motion.div
         initial={isMotionDisabled ? false : { opacity: 0, x: -18 }}
         whileInView={{ opacity: 1, x: 0 }}
@@ -55,7 +55,7 @@ export default function PerspectiveSwitcher({ onSelectAction }) {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="max-w-[1280px] mx-auto px-5 sm:px-8"
       >
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted mb-6">
+        <p className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.16em] text-muted mb-6">
           {eyebrow}
         </p>
 
@@ -74,7 +74,7 @@ export default function PerspectiveSwitcher({ onSelectAction }) {
                 aria-selected={active}
                 onClick={() => setSelectedId(item.id)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
-                className={`relative px-5 py-2.5 rounded-[14px] border font-heading text-sm sm:text-base font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+                className={`relative min-h-[44px] lg:min-h-0 px-5 py-2.5 rounded-[14px] border font-heading text-base font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
                   active
                     ? 'text-white border-coral/80 shadow-[0_0_24px_-6px_rgba(232,66,63,0.3)]'
                     : 'bg-white/[0.025] border-white/[0.06] text-muted hover:text-ink hover:border-white/[0.12] hover:shadow-[0_0_24px_-6px_rgba(56,189,248,0.12)]'
@@ -106,7 +106,7 @@ export default function PerspectiveSwitcher({ onSelectAction }) {
             <h3 className="text-3xl sm:text-4xl lg:text-5xl font-normal text-ink mb-3 [font-synthesis:none]">
               <Display>{current.headline}</Display>
             </h3>
-            <p className="text-sm sm:text-base text-muted leading-relaxed mb-6">
+            <p className="text-base text-muted leading-relaxed mb-6">
               {current.line}
             </p>
             <button
@@ -115,7 +115,7 @@ export default function PerspectiveSwitcher({ onSelectAction }) {
               onMouseLeave={magneticCta.onMouseLeave}
               type="button"
               onClick={() => onSelectAction(current.accordionKey, current.targetSection)}
-              className="btn-sheen group inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm px-1 py-1"
+              className="btn-sheen group inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-2 py-2 lg:px-1 lg:py-1 text-base lg:text-sm font-medium text-ink hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
             >
               <span>{current.ctaLabel}</span>
               <span

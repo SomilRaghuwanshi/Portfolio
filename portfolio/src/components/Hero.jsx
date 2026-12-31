@@ -60,7 +60,7 @@ function StripStat({ value, suffix = '', label, badge = null }) {
         </div>
         {badge}
       </div>
-      <p className="text-[11px] sm:text-xs text-muted mt-2 leading-snug max-w-[26ch]">
+      <p className="text-base lg:text-xs text-muted mt-2 leading-snug max-w-[26ch]">
         {label}
       </p>
     </div>
@@ -119,7 +119,7 @@ export default function Hero({ onJumpToSection }) {
     !isMotionDisabled && isHeroInView && !isTabHidden && rolesCount > 0;
 
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
+    const check = () => setIsMobile(window.innerWidth < 1024);
     check();
     window.addEventListener('resize', check);
     return () => window.removeEventListener('resize', check);
@@ -240,14 +240,14 @@ export default function Hero({ onJumpToSection }) {
       id="home"
       ref={heroRef}
       className={`relative bg-gradient-to-b from-black via-black to-[#050816] section-horizon-bottom ${
-        isMotionDisabled ? '' : 'min-h-[145vh]'
+        isMotionDisabled ? '' : 'lg:min-h-[145vh]'
       }`}
     >
       <div
         className={`${
           isMotionDisabled
-            ? 'relative flex flex-col justify-between min-h-[calc(100vh-4rem)]'
-            : 'sticky top-16 min-h-[calc(100vh-4rem)] flex flex-col justify-between overflow-hidden'
+            ? 'relative flex flex-col justify-between min-h-[calc(100svh-4rem)] lg:min-h-[calc(100vh-4rem)]'
+            : 'relative lg:sticky lg:top-16 min-h-[calc(100svh-4rem)] lg:min-h-[calc(100vh-4rem)] flex flex-col justify-between overflow-x-clip lg:overflow-hidden'
         }`}
       >
         {/* Ultra-subtle animated background grid strictly behind the portrait stage */}
@@ -261,7 +261,7 @@ export default function Hero({ onJumpToSection }) {
         {/* Rotated warm-orange "S. Ragh" signature mark anchored in the Hero top-left corner */}
         <motion.div
           style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
-          className="absolute top-6 left-4 sm:top-9 sm:left-8 lg:top-12 lg:left-12 z-20 will-change-transform"
+          className="relative self-start ml-3 mt-2 mb-1 lg:m-0 lg:absolute lg:top-12 lg:left-12 z-20 will-change-transform"
         >
           <motion.a
             href="#home"
@@ -271,53 +271,55 @@ export default function Hero({ onJumpToSection }) {
             }}
             aria-label="S. Ragh signature"
             {...enterUp(0.42)}
-            className="group inline-flex items-center justify-center p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-md"
+            className="group inline-flex items-center justify-center min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-md"
           >
             <img
               src={signatureLogo}
               alt="S. Ragh signature"
               draggable={false}
-              className="h-[22px] sm:h-[34px] lg:h-[42px] w-auto max-w-none select-none -rotate-[20deg] origin-center transition-all duration-300 group-hover:scale-105 group-hover:brightness-110 drop-shadow-[0_0_20px_rgba(242,89,67,0.3)]"
+              className="h-[24px] sm:h-[32px] lg:h-[42px] w-auto max-w-none select-none -rotate-[20deg] origin-center transition-all duration-300 group-hover:scale-105 group-hover:brightness-110 drop-shadow-[0_0_20px_rgba(242,89,67,0.3)]"
             />
           </motion.a>
         </motion.div>
 
         {/* Main Centered Editorial Stage */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-0 pb-2 text-center">
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-0 pb-4 lg:pb-2 text-center">
           {/* 1. Role Backdrop (z-0) + Portrait (z-10) + Right-side Identity Stack (z-20) */}
-          <div className="relative z-0 w-full flex flex-col items-center justify-center mb-4 lg:mb-0">
-            <HeroRoleBackdrop
-              activeIndex={activeRoleIndex}
-              paused={!isRoleLoopRunning}
-              isStatic={isMotionDisabled}
-              isMobile={isMobile}
-              reenterKey={roleReenterKey}
-            />
-
-            <div className="relative z-10 w-full flex justify-center">
-              <HeroParticleCanvas
-                src={heroPortrait}
-                alt={hero.portraitAlt}
-                isMotionDisabled={isMotionDisabled}
-                scrollProgressRef={scrollProgressRef}
-                onResolved={handleResolved}
-                photoParallaxStyle={{
-                  y: portraitY,
-                  scale: portraitScale,
-                  opacity: portraitOpacity,
-                }}
-                waveParallaxStyle={{
-                  y: waveY,
-                  x: waveX,
-                }}
+          <div className="contents lg:relative lg:z-0 lg:w-full lg:flex lg:flex-col lg:items-center lg:justify-center lg:mb-0">
+            <div className="relative w-full flex flex-col items-center justify-center order-1 lg:order-none mb-3 lg:mb-0 overflow-hidden lg:overflow-visible">
+              <HeroRoleBackdrop
+                activeIndex={activeRoleIndex}
+                paused={!isRoleLoopRunning}
+                isStatic={isMotionDisabled}
+                isMobile={isMobile}
+                reenterKey={roleReenterKey}
               />
+
+              <div className="relative z-10 w-full flex justify-center">
+                <HeroParticleCanvas
+                  src={heroPortrait}
+                  alt={hero.portraitAlt}
+                  isMotionDisabled={isMotionDisabled}
+                  scrollProgressRef={scrollProgressRef}
+                  onResolved={handleResolved}
+                  photoParallaxStyle={{
+                    y: portraitY,
+                    scale: portraitScale,
+                    opacity: portraitOpacity,
+                  }}
+                  waveParallaxStyle={{
+                    y: waveY,
+                    x: waveX,
+                  }}
+                />
+              </div>
             </div>
 
-            {/* 3 stacked right-aligned role items flanking the upper portrait on desktop, compactly centered on smaller screens */}
+            {/* 3 stacked right-aligned role items flanking the upper portrait on desktop, stacked cleanly after Name on mobile/tablet */}
             {hero.roles && hero.roles.length > 0 && (
               <motion.div
                 style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
-                className="relative z-20 mt-2 mb-1 lg:my-0 flex flex-col items-center lg:items-end lg:absolute lg:right-0 lg:top-[30%] lg:-translate-y-1/2 lg:pr-5 will-change-transform"
+                className="order-4 lg:order-none relative z-20 mt-3 mb-1 lg:my-0 flex flex-col items-center lg:items-end lg:absolute lg:right-0 lg:top-[30%] lg:-translate-y-1/2 lg:pr-5 will-change-transform"
               >
                 {/* Delicate vertical horizon spine linking the 3 disciplines on desktop */}
                 <span
@@ -342,7 +344,7 @@ export default function Hero({ onJumpToSection }) {
                       >
                         <div
                           style={{ opacity: isDimmed ? 0.35 : 1 }}
-                          className={`group relative flex items-center gap-2 lg:flex-row-reverse rounded-full px-2.5 py-1 lg:px-4 lg:py-2 border border-white/[0.04] lg:border-transparent bg-white/[0.02] lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none transition-all duration-500 ${
+                          className={`group relative flex items-center gap-2 lg:flex-row-reverse rounded-full px-3 py-1.5 lg:px-4 lg:py-2 border border-white/[0.04] lg:border-transparent bg-white/[0.02] lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none transition-all duration-500 ${
                             isActive ? 'lg:-translate-x-1' : ''
                           }`}
                         >
@@ -357,7 +359,7 @@ export default function Hero({ onJumpToSection }) {
                             }`}
                           />
                           <span
-                            className={`font-heading text-[11px] sm:text-sm lg:text-lg xl:text-[1.3rem] font-medium tracking-[-0.01em] whitespace-nowrap bg-clip-text text-transparent transition-all duration-500 ${
+                            className={`font-heading text-xs sm:text-sm lg:text-lg xl:text-[1.3rem] font-medium tracking-[-0.01em] whitespace-nowrap bg-clip-text text-transparent transition-all duration-500 ${
                               isActive
                                 ? 'bg-gradient-to-r from-[#FF9F7A] via-[#FF684B] to-[#F25943] drop-shadow-[0_0_22px_rgba(242,89,67,0.42)]'
                                 : 'bg-gradient-to-r from-[#FF7D54] via-[#F25943] to-[#E8423F] drop-shadow-[0_0_18px_rgba(242,89,67,0.18)]'
@@ -374,27 +376,27 @@ export default function Hero({ onJumpToSection }) {
             )}
           </div>
 
-          {/* 2. Eyebrow & Name positioned down to match the indicated pink horizon line */}
+          {/* 2. Eyebrow / Tagline above Name */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
-            className="mt-1 sm:-mt-2 lg:-mt-3 relative z-20 will-change-transform"
+            className="order-2 lg:order-none mt-1 lg:-mt-3 relative z-20 will-change-transform"
           >
             <motion.p
               {...enterUp(0.35)}
-              className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.22em] uppercase text-muted"
+              className="font-mono text-xs sm:text-sm lg:text-[11px] tracking-[0.12em] sm:tracking-[0.22em] uppercase text-muted"
             >
               {hero.eyebrow}
             </motion.p>
           </motion.div>
 
-          {/* 3. Name (front layer, scaled cleanly so first name never clips on narrow mobile/tablet) */}
+          {/* 3. Name (front layer, scaled cleanly so first/last name never clip on narrow mobile/tablet) */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: nameY, opacity: nameOpacity }}
-            className="relative z-20 mt-1 sm:mt-1.5 max-w-full px-1 will-change-transform"
+            className="order-3 lg:order-none relative z-20 mt-1.5 max-w-full px-1 will-change-transform"
           >
             <motion.h1
               {...enterUp(0.55)}
-              className="font-normal text-ink tracking-[0.005em] leading-[1.02] text-[clamp(2.2rem,7.2vw,7.35rem)] md:whitespace-nowrap [font-synthesis:none]"
+              className="font-normal text-ink tracking-[0.005em] leading-[1.02] text-[clamp(2rem,8.4vw,4.5rem)] lg:text-[clamp(2.2rem,7.2vw,7.35rem)] lg:whitespace-nowrap [font-synthesis:none]"
             >
               <Display className="block md:inline">{hero.firstName}</Display>{' '}
               <SortingName
@@ -405,21 +407,21 @@ export default function Hero({ onJumpToSection }) {
             </motion.h1>
           </motion.div>
 
-          {/* 4. Tagline + 5. Actions */}
+          {/* 4. Description + 5. Actions */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: bodyY, opacity: bodyOpacity }}
-            className="relative z-20 mt-2.5 sm:mt-3 flex flex-col items-center will-change-transform"
+            className="order-5 lg:order-none relative z-20 mt-3 lg:mt-3 flex flex-col items-center will-change-transform"
           >
             <motion.p
               {...enterUp(0.75)}
-              className="font-sans text-xs sm:text-sm text-muted leading-relaxed max-w-[44ch]"
+              className="font-sans text-base lg:text-sm text-muted leading-relaxed max-w-[44ch]"
             >
               {hero.tagline}
             </motion.p>
 
             <motion.div
               {...enterUp(0.95)}
-              className="mt-3.5 sm:mt-4 flex flex-wrap items-center justify-center gap-5 sm:gap-7"
+              className="mt-4 flex flex-wrap items-center justify-center gap-4 sm:gap-7"
             >
               <button
                 ref={magneticExplore.ref}
@@ -429,7 +431,7 @@ export default function Hero({ onJumpToSection }) {
                 onClick={() =>
                   onJumpToSection(hero.primaryCta.targetAccordion, hero.primaryCta.targetSection)
                 }
-                className="btn-sheen px-6 py-2.5 rounded-full bg-white/[0.03] border border-white/[0.08] hover:border-sky-400/35 hover:shadow-[0_0_26px_-6px_rgba(56,189,248,0.22)] text-ink text-xs sm:text-sm font-medium transition-[border-color,box-shadow,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                className="btn-sheen inline-flex items-center justify-center min-h-[44px] lg:min-h-0 px-6 py-3 lg:py-2.5 rounded-full bg-white/[0.03] border border-white/[0.08] hover:border-sky-400/35 hover:shadow-[0_0_26px_-6px_rgba(56,189,248,0.22)] text-ink text-base lg:text-sm font-medium transition-[border-color,box-shadow,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
               >
                 <span className="relative z-10">{hero.primaryCta.label} ↓</span>
               </button>
@@ -442,7 +444,7 @@ export default function Hero({ onJumpToSection }) {
                     hero.secondaryCta.targetSection
                   )
                 }
-                className="group inline-flex items-center gap-1.5 text-xs sm:text-sm text-ink hover:text-coral border-b border-hairline hover:border-coral pb-0.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                className="group inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-2 py-2 lg:p-0 lg:pb-0.5 text-base lg:text-sm text-ink hover:text-coral border-b border-hairline hover:border-coral transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
               >
                 <span>{hero.secondaryCta.label}</span>
                 <span
@@ -458,11 +460,11 @@ export default function Hero({ onJumpToSection }) {
           {/* 6. Spaced Caption */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: captionY, opacity: captionOpacity }}
-            className="relative z-20 mt-3 sm:mt-3.5 will-change-transform"
+            className="order-6 lg:order-none relative z-20 mt-4 lg:mt-3.5 will-change-transform"
           >
             <motion.p
               {...enterUp(1.12)}
-              className="font-mono text-[10px] tracking-[0.14em] sm:tracking-[0.22em] uppercase text-muted"
+              className="font-mono text-xs lg:text-[10px] tracking-[0.14em] sm:tracking-[0.22em] uppercase text-muted"
             >
               {hero.caption}
             </motion.p>
@@ -476,7 +478,7 @@ export default function Hero({ onJumpToSection }) {
         >
           <motion.div
             {...enterUp(1.28)}
-            className="max-w-[1280px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.04]"
+            className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.04]"
           >
             {liveHeroStats.map((stat) => (
               <StripStat
@@ -493,7 +495,7 @@ export default function Hero({ onJumpToSection }) {
                 {hero.statsClosing.map((line) => (
                   <span
                     key={line}
-                    className="font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-muted leading-relaxed"
+                    className="font-mono text-xs tracking-[0.12em] uppercase text-muted leading-relaxed"
                   >
                     {line}
                   </span>
@@ -503,7 +505,7 @@ export default function Hero({ onJumpToSection }) {
                 type="button"
                 onClick={refreshAll}
                 disabled={refreshing}
-                className="inline-flex items-center gap-1.5 self-start font-mono text-[10px] uppercase tracking-[0.1em] text-muted hover:text-coral transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+                className="inline-flex items-center gap-1.5 self-start min-h-[44px] lg:min-h-0 py-2 lg:py-0 font-mono text-xs lg:text-[10px] uppercase tracking-[0.1em] text-muted hover:text-coral transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
               >
                 <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
                 <span>{refreshing ? 'Syncing stats...' : 'Refresh live stats'}</span>

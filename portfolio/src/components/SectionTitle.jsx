@@ -30,17 +30,17 @@ export default function SectionTitle({
         };
 
   return (
-    <header className="mb-10 sm:mb-12">
+    <header className="mb-8 lg:mb-12">
       <motion.p
         {...lineProps(0)}
-        className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted mb-3"
+        className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.16em] text-muted mb-3"
       >
         {eyebrow}
       </motion.p>
 
       <motion.h2
         {...lineProps(0.08)}
-        className="font-normal tracking-[0.005em] leading-[0.96] text-ink max-w-4xl text-[clamp(2.35rem,4.6vw,3.85rem)] [font-synthesis:none]"
+        className="font-normal tracking-[0.005em] leading-[0.96] text-ink max-w-4xl text-[clamp(2rem,6vw,3.85rem)] lg:text-[clamp(2.35rem,4.6vw,3.85rem)] [font-synthesis:none]"
       >
         <Display>{headlineLead}</Display>{' '}
         <em className="font-serif italic font-normal text-ink/90">{headlineItalic}</em>
@@ -52,7 +52,7 @@ export default function SectionTitle({
             <motion.p
               key={i}
               {...lineProps(0.14 + i * 0.06)}
-              className="text-sm sm:text-base text-muted leading-relaxed"
+              className="text-base text-muted leading-relaxed"
             >
               {line}
             </motion.p>

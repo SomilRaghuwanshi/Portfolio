@@ -130,7 +130,7 @@ export default function SortingName({ text = 'Raghuwanshi', isMotionDisabled = f
       {/* Screen readers always read the intact, correctly spelled surname */}
       <span className="sr-only">{text}</span>
 
-      <span className="relative inline-block whitespace-nowrap">
+      <span className="relative inline-block whitespace-nowrap pr-[0.1em] lg:pr-[0.04em]">
         {/* Exact flow anchor reserving width & height so layout never shifts */}
         <span
           ref={measureRef}

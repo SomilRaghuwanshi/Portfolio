@@ -244,7 +244,7 @@ function SubmissionHeatmap({ cells, titleNote }) {
 
       <div className="overflow-x-auto pb-1">
         <div
-          className="grid grid-flow-col grid-rows-7 gap-[3px] min-w-[680px]"
+          className="grid grid-flow-col grid-rows-7 auto-cols-fr lg:auto-cols-auto gap-[1px] sm:gap-[2px] lg:gap-[3px] w-full lg:min-w-[680px]"
           role="img"
           aria-label="52-week submission activity heatmap"
         >
@@ -256,7 +256,7 @@ function SubmissionHeatmap({ cells, titleNote }) {
               onFocus={() => setHovered(cell)}
               aria-label={`${cell.count} submissions on ${cell.date}`}
               style={{ backgroundColor: levelBg[cell.level] }}
-              className="w-[11px] h-[11px] rounded-[2px] border border-[#1d1d1d] focus:outline-none focus:ring-1 focus:ring-coral"
+              className="w-full aspect-square lg:w-[11px] lg:h-[11px] lg:aspect-auto rounded-[2px] border border-[#1d1d1d] focus:outline-none focus:ring-1 focus:ring-coral"
             />
           ))}
         </div>
@@ -373,10 +373,10 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
       </p>
 
       {/* 1. RATING GRAPH */}
-      <div className="glass-card rounded-[20px] p-5 sm:p-6">
+      <div className="glass-card rounded-[20px] p-4 sm:p-5 lg:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div>
-            <div className="flex items-center gap-2.5">
+          <div className="min-w-0">
+            <div className="flex items-center flex-wrap gap-2">
               <h3 className="font-heading text-lg font-semibold text-ink">
                 {data.platform} Rating Progression
               </h3>
@@ -400,18 +400,18 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
                     : 'Auto-synced'}
               </span>
             </div>
-            <p className="font-mono text-[11px] text-muted mt-1">
+            <p className="font-mono text-sm lg:text-[11px] text-muted mt-1">
               {data.platform} contest history · Peak marked on curve
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5" role="group" aria-label="Chart time range">
+          <div className="flex items-center flex-wrap gap-1.5" role="group" aria-label="Chart time range">
             {['3M', '6M', '1Y', 'All'].map((r) => (
               <button
                 key={r}
                 type="button"
                 onClick={() => setRange(r)}
-                className={`font-mono text-xs px-2.5 py-1 rounded-sm border transition-colors ${
+                className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 font-mono text-xs px-3 py-2 lg:px-2.5 lg:py-1 rounded-sm border transition-colors ${
                   range === r
                     ? 'border-coral text-coral bg-coral/10'
                     : 'border-hairline text-muted hover:text-ink'
@@ -426,7 +426,7 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
         <div
           ref={chartReveal.wrapRef}
           data-chart-reveal={chartReveal.revealState}
-          className="w-full h-72"
+          className="w-full h-56 sm:h-64 lg:h-72"
           aria-label={`${data.platform} rating chart`}
         >
           <ResponsiveContainer width="100%" height="100%">
@@ -529,13 +529,13 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
 
       {/* 2. PROBLEMS SOLVED BREAKDOWN & 3. TOPIC STRENGTH */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="glass-card rounded-[20px] p-5 sm:p-6">
+        <div className="glass-card rounded-[20px] p-4 sm:p-5 lg:p-6">
           <h4 className="font-mono text-xs uppercase tracking-[0.12em] text-muted mb-4">
             Problems Solved Breakdown
           </h4>
 
           {platformKey === 'leetcode' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
               <div className="h-44">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
@@ -566,7 +566,7 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
                   </PieChart>
                 </ResponsiveContainer>
               </div>
-              <div className="space-y-3 text-xs">
+              <div className="space-y-3 text-base lg:text-xs">
                 <div className="flex justify-between">
                   <span className="text-muted">Easy</span>
                   <span className="font-mono text-ink">
@@ -610,7 +610,7 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
                   Total problems solved on CodeChef ({codechef.division} · {codechef.league})
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-base lg:text-xs">
                 <div className="bg-canvas border border-hairline rounded-sm p-3">
                   <div className="text-muted">Global Rank</div>
                   <div className="font-mono text-ink mt-1">
@@ -665,7 +665,7 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
       </div>
 
       {/* 4. SUBMISSION HEATMAP */}
-      <div className="glass-card rounded-[20px] p-5 sm:p-6">
+      <div className="glass-card rounded-[20px] p-4 sm:p-5 lg:p-6">
         <SubmissionHeatmap
           cells={data.heatmap || []}
           titleNote={
@@ -677,7 +677,7 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
       </div>
 
       {/* 5. CONTEST HISTORY TABLE */}
-      <div className="glass-card rounded-[20px] p-5 sm:p-6">
+      <div className="glass-card rounded-[20px] p-4 sm:p-5 lg:p-6">
         <div className="flex items-center justify-between gap-3 mb-4">
           <h4 className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
             Contest History ({data.ratingHistory.length})
@@ -686,15 +686,34 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
             <button
               type="button"
               onClick={() => setShowAllContests((p) => !p)}
-              className="font-mono text-xs text-coral hover:underline"
+              className="inline-flex items-center min-h-[44px] lg:min-h-0 px-2 font-mono text-xs text-coral hover:underline"
             >
               {showAllContests ? 'Show last 10' : 'Show all'}
             </button>
           )}
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[540px]">
+        {/* Stacked cards on narrow mobile (< md) so no horizontal scrolling is needed */}
+        <div className="md:hidden space-y-3">
+          {tableRows.map((row, idx) => {
+            const isNeg = String(row.delta).startsWith('-');
+            return (
+              <div key={`m-${row.contest}-${idx}`} className="border-b border-hairline/60 pb-3 last:border-none last:pb-0 space-y-1">
+                <div className="text-base text-ink font-medium">{row.contest}</div>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-mono">
+                  <span className="text-muted">{row.date} · #{row.rank}</span>
+                  <div className="flex items-center gap-3">
+                    <span className={isNeg ? 'text-coral' : 'text-emerald-400'}>{row.delta}</span>
+                    <span className="text-ink font-semibold">{row.rating}</span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="hidden md:block overflow-x-auto">
+          <table className="w-full text-left border-collapse text-base lg:text-sm min-w-[540px]">
             <thead>
               <tr className="border-b border-hairline font-mono text-[11px] uppercase text-muted">
                 <th className="py-2.5 pr-4">Contest</th>
@@ -725,17 +744,17 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
       </div>
 
       {/* 6. HIGHLIGHTS ROW & BADGES */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
         {data.badges.map((badge) => (
           <div key={badge.name} className="glass-card rounded-[18px] p-4">
-            <div className="font-heading text-sm font-semibold text-ink">{badge.name}</div>
-            <div className="text-xs text-muted mt-1">{badge.detail}</div>
+            <div className="font-heading text-base lg:text-sm font-semibold text-ink">{badge.name}</div>
+            <div className="text-base lg:text-xs text-muted mt-1">{badge.detail}</div>
           </div>
         ))}
       </div>
 
       {platformKey === 'leetcode' && (
-        <div className="glass-card rounded-[18px] px-4 py-3 flex flex-wrap gap-x-8 gap-y-2 text-xs font-mono text-muted">
+        <div className="glass-card rounded-[18px] px-4 py-3 flex flex-wrap gap-x-8 gap-y-2 text-base lg:text-xs font-mono text-muted">
           <span>
             Global Rank:{' '}
             <strong className="text-ink">
@@ -752,14 +771,14 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
       )}
 
       {/* 7. VIEW FOOTER */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-hairline text-xs text-muted">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-hairline text-base lg:text-xs text-muted">
         <span className="font-mono">Last updated: {data.lastUpdated}</span>
         {platformKey !== 'codeforces' && data.url && (
           <a
             href={data.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-ink hover:text-coral transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-2 py-2 lg:p-0 text-ink hover:text-coral transition-colors"
           >
             <span>View full profile</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -808,7 +827,7 @@ function SummaryMetricCard({ card, reduced, onSelect }) {
               href={card.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-[11px] px-2.5 py-1 border border-white/[0.08] hover:border-coral rounded-md text-muted hover:text-ink transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 font-mono text-xs lg:text-[11px] px-3 py-2 lg:px-2.5 lg:py-1 border border-white/[0.08] hover:border-coral rounded-md text-muted hover:text-ink transition-colors"
             >
               View Profile
             </a>
@@ -832,11 +851,11 @@ function SummaryMetricCard({ card, reduced, onSelect }) {
             />
           )}
         </div>
-        <div className="flex items-center justify-between text-xs text-muted mt-2">
+        <div className="flex items-center justify-between text-base lg:text-xs text-muted mt-2">
           <span>Max: {card.maxRating.toLocaleString('en-US')}</span>
           <span style={{ color: card.accent }}>{card.rank}</span>
         </div>
-        <div className="font-mono text-[11px] text-muted mt-1">{card.contests} contests</div>
+        <div className="font-mono text-xs lg:text-[11px] text-muted mt-1">{card.contests} contests</div>
 
         {/* Sparkline with true dataMin -> dataMax slope */}
         <div
@@ -871,7 +890,7 @@ function SummaryMetricCard({ card, reduced, onSelect }) {
       <button
         type="button"
         onClick={() => onSelect(card.key)}
-        className="btn-sheen w-full py-2.5 bg-white/[0.02] border border-white/[0.07] hover:border-white/[0.16] hover:shadow-[0_0_24px_-6px_rgba(56,189,248,0.16)] text-ink text-xs font-medium rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+        className="btn-sheen inline-flex items-center justify-center w-full min-h-[44px] lg:min-h-0 py-3 lg:py-2.5 bg-white/[0.02] border border-white/[0.07] hover:border-white/[0.16] hover:shadow-[0_0_24px_-6px_rgba(56,189,248,0.16)] text-ink text-base lg:text-xs font-medium rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
       >
         <span className="relative z-10">View details</span>
       </button>
@@ -949,35 +968,35 @@ export default function CodingPanel() {
   return (
     <div className="space-y-6">
       {/* A. Overview Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
         <div className="glass-card rounded-[20px] p-4 sm:p-5">
-          <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+          <div className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.1em] text-muted">
             Total Solved
           </div>
           <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1.5">
             <CountUpNumber value={totalSolved} />
             <span className="text-coral">+</span>
           </div>
-          <div className="text-[11px] text-muted mt-1">
+          <div className="text-sm lg:text-[11px] text-muted mt-1">
             LC {leetcode.solved.total} + CC {codechef.totalSolved}
             {cfData.solvedCount ? ` + CF ${cfData.solvedCount}` : ''}
           </div>
         </div>
 
         <div className="glass-card rounded-[20px] p-4 sm:p-5">
-          <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+          <div className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.1em] text-muted">
             Total Contests
           </div>
           <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1.5">
             <CountUpNumber value={totalContests} />
           </div>
-          <div className="text-[11px] text-muted mt-1">
+          <div className="text-sm lg:text-[11px] text-muted mt-1">
             {leetcode.contestsAttended} LC + {codechef.contests} CC + {cfData.contests} CF
           </div>
         </div>
 
         <div className="glass-card rounded-[20px] p-4 sm:p-5">
-          <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+          <div className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.1em] text-muted">
             Highest Rating
           </div>
           <div className="flex items-center gap-2 flex-wrap mt-1.5">
@@ -990,19 +1009,19 @@ export default function CodingPanel() {
               size="xs"
             />
           </div>
-          <div className="text-[11px] text-coral mt-1">
+          <div className="text-sm lg:text-[11px] text-coral mt-1">
             LeetCode · Top {leetcode.topPercent}%
           </div>
         </div>
 
         <div className="glass-card rounded-[20px] p-4 sm:p-5">
-          <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+          <div className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.1em] text-muted">
             Active Days (1Y)
           </div>
           <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1.5">
             <CountUpNumber value={leetcode.activeDays} />
           </div>
-          <div className="text-[11px] text-muted mt-1">
+          <div className="text-sm lg:text-[11px] text-muted mt-1">
             LeetCode · {leetcode.maxStreak}d max streak
           </div>
         </div>
@@ -1020,7 +1039,7 @@ export default function CodingPanel() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-1.5 text-xs font-mono rounded-full border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+                className={`inline-flex items-center justify-center min-h-[44px] lg:min-h-0 px-4 py-2.5 lg:py-1.5 text-sm lg:text-xs font-mono rounded-full border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
                   active
                     ? 'bg-coral text-white border-coral/80 shadow-[0_0_22px_-6px_rgba(232,66,63,0.32)]'
                     : 'bg-white/[0.025] border-white/[0.06] text-muted hover:text-ink hover:border-white/[0.14]'
@@ -1036,7 +1055,7 @@ export default function CodingPanel() {
           type="button"
           onClick={refreshAll}
           disabled={refreshing}
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-coral transition-colors disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-2 py-2 lg:p-0 text-sm lg:text-xs font-mono text-muted hover:text-coral transition-colors disabled:opacity-60"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
           <span>{refreshing ? 'Syncing...' : 'Refresh stats'}</span>
@@ -1053,7 +1072,7 @@ export default function CodingPanel() {
           transition={{ duration: 0.2 }}
         >
           {activeTab === 'all' ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {summaryCards.map((card) => (
                 <SummaryMetricCard
                   key={card.key}

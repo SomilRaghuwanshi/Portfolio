@@ -70,7 +70,7 @@ function BigStat({ prefix = '', value, decimals = 0, displaySuffix = '', caption
           </div>
           {badge}
         </div>
-        <p className="text-xs sm:text-sm text-muted mt-3">{caption}</p>
+        <p className="text-base lg:text-sm text-muted mt-3">{caption}</p>
       </div>
     </motion.div>
   );
@@ -105,7 +105,7 @@ export default function MultipliedStats() {
   ];
 
   return (
-    <section className="section-horizon-bottom section-twilight py-20 sm:py-28">
+    <section className="section-horizon-bottom section-twilight py-12 md:py-16 lg:py-28">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <SectionTitle
           eyebrow={eyebrow}
@@ -114,7 +114,7 @@ export default function MultipliedStats() {
           variant="scale"
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
           {stats.map((item, idx) => (
             <BigStat
               key={item.caption}

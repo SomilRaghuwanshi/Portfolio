@@ -87,7 +87,7 @@ export default function ContactPanel() {
   return (
     <div className="space-y-8">
       {/* Large Channel Link Buttons */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
         {channels.map((ch) => {
           const Icon = ICON_MAP[ch.id] || Mail;
           const isCopied = copiedId === ch.id;
@@ -101,7 +101,7 @@ export default function ContactPanel() {
                 href={ch.href}
                 target={ch.id === 'github' || ch.id === 'linkedin' ? '_blank' : undefined}
                 rel={ch.id === 'github' || ch.id === 'linkedin' ? 'noopener noreferrer' : undefined}
-                className="flex items-center gap-3 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+                className="flex items-center gap-3 min-w-0 flex-1 min-h-[44px] lg:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
               >
                 <Icon
                   className="w-4 h-4 text-coral flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
@@ -111,7 +111,7 @@ export default function ContactPanel() {
                   <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
                     {ch.label}
                   </div>
-                  <div className="text-xs sm:text-sm text-ink truncate">{ch.value}</div>
+                  <div className="text-base lg:text-sm text-ink truncate">{ch.value}</div>
                 </div>
               </a>
 
@@ -120,7 +120,7 @@ export default function ContactPanel() {
                   type="button"
                   onClick={() => handleCopy(ch.id, ch.value)}
                   aria-label={`Copy ${ch.label}`}
-                  className="flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 border border-hairline hover:border-coral rounded-sm font-mono text-[11px] text-muted hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                  className="flex-shrink-0 inline-flex items-center justify-center gap-1 min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 px-3 py-2 lg:px-2.5 lg:py-1.5 border border-hairline hover:border-coral rounded-sm font-mono text-xs lg:text-[11px] text-muted hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
                 >
                   {isCopied ? (
                     <>
@@ -144,11 +144,11 @@ export default function ContactPanel() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="glass-card rounded-[22px] p-6 max-w-2xl space-y-4"
+        className="glass-card rounded-[22px] p-5 sm:p-6 max-w-2xl space-y-4"
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="contact-name" className="block font-mono text-xs text-muted mb-1.5">
+            <label htmlFor="contact-name" className="block font-mono text-sm lg:text-xs text-muted mb-1.5">
               Name
             </label>
             <input
@@ -157,11 +157,11 @@ export default function ContactPanel() {
               value={formData.name}
               onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
               placeholder="Your name"
-              className="w-full bg-[#0B1220]/55 border border-white/[0.07] focus:border-sky-400/45 rounded-xl px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none transition-colors duration-300"
+              className="w-full min-h-[44px] lg:min-h-0 bg-[#0B1220]/55 border border-white/[0.07] focus:border-sky-400/45 rounded-xl px-3.5 py-2.5 text-base lg:text-sm text-ink placeholder:text-muted/60 focus:outline-none transition-colors duration-300"
             />
           </div>
           <div>
-            <label htmlFor="contact-email" className="block font-mono text-xs text-muted mb-1.5">
+            <label htmlFor="contact-email" className="block font-mono text-sm lg:text-xs text-muted mb-1.5">
               Email
             </label>
             <input
@@ -170,13 +170,13 @@ export default function ContactPanel() {
               value={formData.email}
               onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
               placeholder="you@example.com"
-              className="w-full bg-[#0B1220]/55 border border-white/[0.07] focus:border-sky-400/45 rounded-xl px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none transition-colors duration-300"
+              className="w-full min-h-[44px] lg:min-h-0 bg-[#0B1220]/55 border border-white/[0.07] focus:border-sky-400/45 rounded-xl px-3.5 py-2.5 text-base lg:text-sm text-ink placeholder:text-muted/60 focus:outline-none transition-colors duration-300"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="contact-message" className="block font-mono text-xs text-muted mb-1.5">
+          <label htmlFor="contact-message" className="block font-mono text-sm lg:text-xs text-muted mb-1.5">
             Message
           </label>
           <textarea
@@ -185,14 +185,14 @@ export default function ContactPanel() {
             value={formData.message}
             onChange={(e) => setFormData((p) => ({ ...p, message: e.target.value }))}
             placeholder="Share opportunity details, project inquiry, or feedback..."
-            className="w-full bg-canvas border border-hairline focus:border-coral rounded-sm px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:outline-none resize-y"
+            className="w-full bg-canvas border border-hairline focus:border-coral rounded-sm px-3.5 py-2.5 text-base lg:text-sm text-ink placeholder:text-muted/60 focus:outline-none resize-y"
           />
         </div>
 
         {formStatus.type !== 'idle' && (
           <p
             role="status"
-            className={`text-xs font-mono ${
+            className={`text-sm lg:text-xs font-mono ${
               formStatus.type === 'error' ? 'text-coral' : 'text-ink'
             }`}
           >
@@ -206,7 +206,7 @@ export default function ContactPanel() {
           onMouseLeave={magneticSubmit.onMouseLeave}
           type="submit"
           disabled={submitting}
-          className="btn-sheen inline-flex items-center gap-2 px-6 py-3 bg-coral hover:bg-[#d63835] disabled:opacity-50 text-white text-xs sm:text-sm font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+          className="btn-sheen inline-flex items-center justify-center gap-2 min-h-[44px] lg:min-h-0 px-6 py-3 bg-coral hover:bg-[#d63835] disabled:opacity-50 text-white text-base lg:text-sm font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
         >
           <Send className="relative z-10 w-3.5 h-3.5" />
           <span className="relative z-10">{submitting ? 'Sending...' : 'Send Message'}</span>

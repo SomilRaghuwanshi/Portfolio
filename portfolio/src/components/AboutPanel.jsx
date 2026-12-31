@@ -31,19 +31,19 @@ export default function AboutPanel() {
         {/* Bio + Quick Facts */}
         <div className="lg:col-span-8 space-y-5">
           {paragraphs.map((text, idx) => (
-            <p key={idx} className="text-sm sm:text-base text-ink/90 leading-relaxed">
+            <p key={idx} className="text-base text-ink/90 leading-relaxed">
               {text}
             </p>
           ))}
 
           <div className="horizon-divider my-2" aria-hidden="true" />
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-3">
             {facts.map((fact) => (
               <div key={fact.label}>
-                <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                <div className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.12em] text-muted">
                   {fact.label}
                 </div>
-                <div className="text-xs sm:text-sm text-ink mt-1">{fact.value}</div>
+                <div className="text-base lg:text-sm text-ink mt-1">{fact.value}</div>
               </div>
             ))}
           </div>
@@ -51,11 +51,11 @@ export default function AboutPanel() {
       </div>
 
       {/* Achievements Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-3">
         {achievements.map((item) => (
           <div
             key={item}
-            className="glass-card rounded-[18px] px-4 py-3 text-xs text-ink flex items-center gap-2.5"
+            className="glass-card rounded-[18px] px-4 py-3 text-base lg:text-xs text-ink flex items-center gap-2.5"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-coral flex-shrink-0" aria-hidden="true" />
             <span>{item}</span>

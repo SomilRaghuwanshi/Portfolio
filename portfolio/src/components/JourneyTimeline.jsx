@@ -15,7 +15,7 @@ export default function JourneyTimeline() {
   });
 
   return (
-    <section id="journey" className="section-horizon-bottom section-twilight py-20 sm:py-28">
+    <section id="journey" className="section-horizon-bottom section-twilight py-12 md:py-16 lg:py-28">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <SectionTitle
           eyebrow={eyebrow}
@@ -59,7 +59,7 @@ export default function JourneyTimeline() {
                   <h3 className="font-heading text-xl sm:text-2xl font-semibold text-ink mb-2">
                     {entry.phase}
                   </h3>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed">{entry.detail}</p>
+                  <p className="text-base lg:text-sm text-muted leading-relaxed">{entry.detail}</p>
                 </div>
               </motion.article>
             ))}
