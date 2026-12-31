@@ -110,6 +110,8 @@ export default function Hero({ onJumpToSection }) {
   );
   const [hasRoleCycleStarted, setHasRoleCycleStarted] = useState(false);
   const [activeRoleIndex, setActiveRoleIndex] = useState(null);
+  const [roleReenterKey, setRoleReenterKey] = useState(0);
+  const hasFullyLeftHeroRef = useRef(false);
   const magneticExplore = useMagnetic(6);
 
   const rolesCount = hero.roles?.length || 0;
@@ -123,15 +125,22 @@ export default function Hero({ onJumpToSection }) {
     return () => window.removeEventListener('resize', check);
   }, []);
 
-  // Pause role loop & SVG animations when Hero is off-screen
+  // Pause role loop when Hero is off-screen, and trigger line redraw on scroll-back after full exit
   useEffect(() => {
     const el = heroRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return undefined;
     const observer = new IntersectionObserver(
       (entries) => {
-        setIsHeroInView(entries[0]?.isIntersecting ?? true);
+        const isVisible = entries[0]?.isIntersecting ?? true;
+        setIsHeroInView(isVisible);
+        if (!isVisible) {
+          hasFullyLeftHeroRef.current = true;
+        } else if (hasFullyLeftHeroRef.current) {
+          hasFullyLeftHeroRef.current = false;
+          setRoleReenterKey((k) => k + 1);
+        }
       },
-      { threshold: 0.05 }
+      { threshold: 0 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -153,22 +162,20 @@ export default function Hero({ onJumpToSection }) {
     }
   }, [isMotionDisabled]);
 
-  // Start automatic role animation ~1 second after page load
+  // Start automatic role animation immediately when Hero comes into view (no initial delay)
   useEffect(() => {
     if (hasRoleCycleStarted || !isRoleLoopRunning) return undefined;
-    const startTimer = window.setTimeout(() => {
-      setHasRoleCycleStarted(true);
-      setActiveRoleIndex(0);
-    }, 1000);
-    return () => window.clearTimeout(startTimer);
+    setHasRoleCycleStarted(true);
+    setActiveRoleIndex(0);
+    return undefined;
   }, [hasRoleCycleStarted, isRoleLoopRunning]);
 
-  // Hold each role for 7 seconds on a continuous loop
+  // Hold each role for 5 seconds on a continuous loop
   useEffect(() => {
     if (!hasRoleCycleStarted || !isRoleLoopRunning) return undefined;
     const cycleTimer = window.setInterval(() => {
       setActiveRoleIndex((prev) => (prev === null ? 0 : (prev + 1) % rolesCount));
-    }, 7000);
+    }, 5000);
     return () => window.clearInterval(cycleTimer);
   }, [hasRoleCycleStarted, isRoleLoopRunning, rolesCount]);
 
@@ -284,6 +291,7 @@ export default function Hero({ onJumpToSection }) {
               paused={!isRoleLoopRunning}
               isStatic={isMotionDisabled}
               isMobile={isMobile}
+              reenterKey={roleReenterKey}
             />
 
             <div className="relative z-10 w-full flex justify-center">

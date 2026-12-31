@@ -24,27 +24,39 @@ function easeInOutQuad(t) {
   return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 }
 
+function drawStrokeProps(drawProgress, start = 0, end = 1) {
+  if (drawProgress >= 1) return {};
+  const t = Math.max(0, Math.min(1, (drawProgress - start) / Math.max(0.01, end - start)));
+  return {
+    pathLength: 1,
+    strokeDasharray: 1,
+    strokeDashoffset: Number((1 - easeInOutQuad(t)).toFixed(4)),
+  };
+}
+
 /**
- * Shared 60fps simulation clock synchronized with the 7s role window.
- * Resets cleanly when entering active state, pauses cleanly when off-screen/hidden,
- * and shows the final state immediately when reduced motion is active.
+ * Shared 60fps simulation clock synchronized with the 5s role window.
+ * Phase 1 (0 -> drawMs): draws edges & outlines progressively via stroke-dashoffset.
+ * Phase 2 (drawMs -> drawMs + algoMs): advances the role's real algorithm simulation.
  */
-function useSimulationClock({ isActive, paused, isStatic, activeRunMs = 5200 }) {
-  const [progress, setProgress] = useState(() => (isStatic ? 1 : 0));
+function useSimulationClock({ isActive, paused, isStatic, reenterKey = 0, drawMs = 1000, algoMs = 3400 }) {
+  const [clock, setClock] = useState(() =>
+    isStatic ? { drawProgress: 1, progress: 1 } : { drawProgress: 0, progress: 0 }
+  );
   const elapsedRef = useRef(0);
   const lastFrameRef = useRef(0);
 
   useEffect(() => {
     if (isStatic) {
-      setProgress(1);
+      setClock({ drawProgress: 1, progress: 1 });
       return;
     }
     if (isActive) {
       elapsedRef.current = 0;
       lastFrameRef.current = 0;
-      setProgress(0);
+      setClock({ drawProgress: 0, progress: 0 });
     }
-  }, [isActive, isStatic]);
+  }, [isActive, isStatic, reenterKey]);
 
   useEffect(() => {
     if (isStatic || !isActive || paused) {
@@ -53,31 +65,49 @@ function useSimulationClock({ isActive, paused, isStatic, activeRunMs = 5200 }) 
     }
 
     let rafId = 0;
+    const totalMs = drawMs + algoMs;
+
     const tick = (now) => {
       if (!lastFrameRef.current) lastFrameRef.current = now;
       const dt = Math.min(now - lastFrameRef.current, 64);
       lastFrameRef.current = now;
-      elapsedRef.current = Math.min(activeRunMs, elapsedRef.current + dt);
+      elapsedRef.current = Math.min(totalMs, elapsedRef.current + dt);
 
-      const next = Math.min(1, elapsedRef.current / activeRunMs);
-      setProgress(next);
+      const drawProgress = Math.min(1, elapsedRef.current / drawMs);
+      const progress =
+        elapsedRef.current <= drawMs
+          ? 0
+          : Math.min(1, (elapsedRef.current - drawMs) / algoMs);
 
-      if (next < 1) {
+      setClock((prev) =>
+        prev.drawProgress === drawProgress && prev.progress === progress
+          ? prev
+          : { drawProgress, progress }
+      );
+
+      if (elapsedRef.current < totalMs) {
         rafId = requestAnimationFrame(tick);
       }
     };
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [isActive, paused, isStatic, activeRunMs]);
+  }, [isActive, paused, isStatic, drawMs, algoMs, reenterKey]);
 
-  return isStatic ? 1 : progress;
+  return isStatic ? { drawProgress: 1, progress: 1 } : clock;
 }
 
 // 1. Competitive Programmer: Real Dijkstra execution + Priority Queue + Code Trace
-function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile }) {
+function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile, reenterKey }) {
   const steps = useMemo(() => computeDijkstraSimulation(), []);
-  const progress = useSimulationClock({ isActive, paused, isStatic, activeRunMs: 5000 });
+  const { drawProgress, progress } = useSimulationClock({
+    isActive,
+    paused,
+    isStatic,
+    reenterKey,
+    drawMs: 1000,
+    algoMs: 3400,
+  });
   const stepIndex = isStatic
     ? steps.length - 1
     : Math.min(steps.length - 1, Math.floor(progress * (steps.length - 1)));
@@ -108,7 +138,7 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile }) {
 
       {/* LEFT: Weighted Graph running Dijkstra */}
       <g transform={`translate(${graphTranslateX}, 0)`}>
-        {DIJKSTRA_EDGES.map((edge) => {
+        {DIJKSTRA_EDGES.map((edge, eIdx) => {
           const a = DIJKSTRA_NODES[edge.from];
           const b = DIJKSTRA_NODES[edge.to];
           const key = edgeKey(edge.from, edge.to);
@@ -118,6 +148,8 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile }) {
           const isHighlighted = isPath || isRelaxed || isInspecting;
           const midX = (a.x + b.x) / 2;
           const midY = (a.y + b.y) / 2;
+          const edgeStart = (eIdx / DIJKSTRA_EDGES.length) * 0.45;
+          const edgeEnd = Math.min(1, edgeStart + 0.55);
 
           return (
             <g key={key}>
@@ -132,6 +164,7 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile }) {
                 vectorEffect="non-scaling-stroke"
                 filter={isHighlighted ? 'url(#dijkstra-glow)' : undefined}
                 style={{ transition: 'stroke-opacity 180ms ease, stroke-width 180ms ease' }}
+                {...drawStrokeProps(drawProgress, edgeStart, edgeEnd)}
               />
 
               {!isMobile && (
@@ -165,7 +198,7 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile }) {
           );
         })}
 
-        {DIJKSTRA_NODES.map((node) => {
+        {DIJKSTRA_NODES.map((node, nIdx) => {
           const isCurrent = step.currentNode === node.id;
           const isUpdated = step.updatedNode === node.id;
           const isOnPath = pathNodeSet.has(node.id);
@@ -173,6 +206,8 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile }) {
           const isBright = isCurrent || isUpdated || isOnPath;
           const distVal = step.dist[node.id];
           const distStr = Number.isFinite(distVal) ? `d=${distVal}` : 'd=∞';
+          const nodeStart = (nIdx / DIJKSTRA_NODES.length) * 0.35;
+          const nodeEnd = Math.min(1, nodeStart + 0.55);
 
           return (
             <g key={node.id}>
@@ -185,6 +220,7 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile }) {
                   strokeWidth={1}
                   strokeOpacity={isCurrent ? 0.65 : 0.45}
                   filter="url(#dijkstra-glow)"
+                  {...drawStrokeProps(drawProgress, nodeStart, nodeEnd)}
                 />
               )}
 
@@ -198,6 +234,7 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile }) {
                 strokeOpacity={isBright ? 1 : isVisited ? 0.72 : 0.52}
                 filter={isBright ? 'url(#dijkstra-glow)' : undefined}
                 style={{ transition: 'stroke-opacity 180ms ease, fill 180ms ease' }}
+                {...drawStrokeProps(drawProgress, nodeStart, nodeEnd)}
               />
 
               {!isMobile && (
@@ -369,6 +406,7 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile }) {
               stroke={CORAL}
               strokeOpacity={0.48}
               strokeWidth={1}
+              {...drawStrokeProps(drawProgress, 0.2, 1)}
             />
             {DIJKSTRA_CODE.map((line, lineIdx) => {
               const isLineActive = step.activeLine === lineIdx;
@@ -417,9 +455,16 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile }) {
 }
 
 // 2. Full Stack Developer: Browser -> API -> Cache Miss -> DB Query -> Cache Write -> 200 Response
-function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile }) {
+function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile, reenterKey }) {
   const phases = useMemo(() => computeFullStackSimulation(), []);
-  const progress = useSimulationClock({ isActive, paused, isStatic, activeRunMs: 5200 });
+  const { drawProgress, progress } = useSimulationClock({
+    isActive,
+    paused,
+    isStatic,
+    reenterKey,
+    drawMs: 1000,
+    algoMs: 3400,
+  });
 
   const travelCount = phases.length - 1;
   const scaled = isStatic ? travelCount : progress * travelCount;
@@ -458,10 +503,12 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile }) {
 
       {/* LEFT: Architecture Diagram + Traveling Request Packet */}
       <g transform={`translate(${archTranslateX}, 0)`}>
-        {FULLSTACK_EDGES.map((edge) => {
+        {FULLSTACK_EDGES.map((edge, eIdx) => {
           const a = nodeMap.get(edge.from);
           const b = nodeMap.get(edge.to);
           const active = phase.activeEdge === edge.id;
+          const edgeStart = 0.2 + eIdx * 0.15;
+          const edgeEnd = Math.min(1, edgeStart + 0.5);
           return (
             <line
               key={edge.id}
@@ -474,15 +521,18 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile }) {
               strokeOpacity={active ? 0.92 : 0.48}
               vectorEffect="non-scaling-stroke"
               filter={active ? 'url(#fs-glow)' : undefined}
+              {...drawStrokeProps(drawProgress, edgeStart, edgeEnd)}
             />
           );
         })}
 
-        {FULLSTACK_NODES.map((node) => {
+        {FULLSTACK_NODES.map((node, nIdx) => {
           const isNodeActive = phase.activeNode === node.id || phase.targetNode === node.id;
           const isCacheWarm = node.id === 'cache' && phase.cacheSize > 0;
           const x = node.x - node.w / 2;
           const y = node.y - node.h / 2;
+          const nodeStart = nIdx * 0.12;
+          const nodeEnd = Math.min(1, nodeStart + 0.55);
 
           return (
             <g key={node.id}>
@@ -498,6 +548,7 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile }) {
                 strokeWidth={isNodeActive ? 1.65 : 1}
                 strokeOpacity={isNodeActive ? 0.98 : 0.52}
                 filter={isNodeActive ? 'url(#fs-glow)' : undefined}
+                {...drawStrokeProps(drawProgress, nodeStart, nodeEnd)}
               />
 
               {/* Subtle database disc accent or browser window chrome */}
@@ -517,6 +568,7 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile }) {
                   stroke={isNodeActive ? CORAL_BRIGHT : CORAL}
                   strokeOpacity={0.55}
                   strokeWidth={0.9}
+                  {...drawStrokeProps(drawProgress, nodeStart + 0.1, 1)}
                 />
               )}
 
@@ -677,6 +729,7 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile }) {
               stroke={CORAL}
               strokeOpacity={0.48}
               strokeWidth={1}
+              {...drawStrokeProps(drawProgress, 0.2, 1)}
             />
             <text
               x={14}
@@ -696,6 +749,7 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile }) {
               stroke={CORAL}
               strokeOpacity={0.35}
               strokeWidth={0.8}
+              {...drawStrokeProps(drawProgress, 0.25, 0.9)}
             />
             {phase.logs.map((line, lineIdx) => {
               const isLineActive = phase.activeLogIdx === lineIdx;
@@ -744,9 +798,16 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile }) {
 }
 
 // 3. AI Enthusiast: Transformer Input Tokens -> Attention Weights -> Token-by-Token Probabilities
-function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile }) {
+function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile, reenterKey }) {
   const steps = useMemo(() => computeTransformerSimulation(), []);
-  const progress = useSimulationClock({ isActive, paused, isStatic, activeRunMs: 5200 });
+  const { drawProgress, progress } = useSimulationClock({
+    isActive,
+    paused,
+    isStatic,
+    reenterKey,
+    drawMs: 1000,
+    algoMs: 3400,
+  });
 
   const totalTokens = steps.length;
   const scaled = isStatic ? totalTokens - 0.001 : progress * totalTokens;
@@ -810,6 +871,9 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile }) {
                 ? 0.25 + weight * 0.55
                 : 0.18 + weight * 0.35;
 
+            const edgeStart = 0.15 + ((i * 4 + j) / 16) * 0.35;
+            const edgeEnd = Math.min(1, edgeStart + 0.5);
+
             return (
               <line
                 key={`${i}-${j}`}
@@ -822,6 +886,7 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile }) {
                 strokeOpacity={strokeOp}
                 vectorEffect="non-scaling-stroke"
                 filter={isFromActive && weight > 0.26 ? 'url(#ai-glow)' : undefined}
+                {...drawStrokeProps(drawProgress, edgeStart, edgeEnd)}
               />
             );
           })
@@ -862,6 +927,7 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile }) {
                 strokeWidth={isTokActive ? 1.6 : 1}
                 strokeOpacity={isTokActive ? 0.98 : isTokDone ? 0.65 : 0.48}
                 filter={isTokActive ? 'url(#ai-glow)' : undefined}
+                {...drawStrokeProps(drawProgress, idx * 0.1, 0.55 + idx * 0.1)}
               />
               {!isMobile && (
                 <text
@@ -891,6 +957,7 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile }) {
                 strokeWidth={isStrongTarget ? 1.4 : 1}
                 strokeOpacity={Math.min(0.96, 0.45 + incomingWeight * 1.1)}
                 filter={isStrongTarget ? 'url(#ai-glow)' : undefined}
+                {...drawStrokeProps(drawProgress, 0.25 + idx * 0.1, 0.7 + idx * 0.08)}
               />
               {!isMobile && (
                 <text
@@ -1002,6 +1069,7 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile }) {
               stroke={CORAL}
               strokeOpacity={0.48}
               strokeWidth={1}
+              {...drawStrokeProps(drawProgress, 0.2, 1)}
             />
             <text
               x={14}
@@ -1083,7 +1151,7 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile }) {
 /**
  * Live algorithm/system simulations strictly behind the portrait & role text.
  */
-export default function HeroRoleBackdrop({ activeIndex, paused, isStatic, isMobile }) {
+export default function HeroRoleBackdrop({ activeIndex, paused, isStatic, isMobile, reenterKey = 0 }) {
   const effectiveIndex = isStatic ? 0 : activeIndex;
 
   return (
@@ -1105,6 +1173,7 @@ export default function HeroRoleBackdrop({ activeIndex, paused, isStatic, isMobi
             paused={paused}
             isStatic={isStatic}
             isMobile={isMobile}
+            reenterKey={reenterKey}
           />
         </div>
 
@@ -1120,6 +1189,7 @@ export default function HeroRoleBackdrop({ activeIndex, paused, isStatic, isMobi
             paused={paused}
             isStatic={isStatic}
             isMobile={isMobile}
+            reenterKey={reenterKey}
           />
         </div>
 
@@ -1135,6 +1205,7 @@ export default function HeroRoleBackdrop({ activeIndex, paused, isStatic, isMobi
             paused={paused}
             isStatic={isStatic}
             isMobile={isMobile}
+            reenterKey={reenterKey}
           />
         </div>
       </div>
