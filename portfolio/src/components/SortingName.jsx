@@ -83,7 +83,7 @@ export default function SortingName({ text = 'Raghuwanshi', isMotionDisabled = f
   }, [chars.length, isMotionDisabled]);
 
   // Run Selection Sort right as PageLoader lifts & Hero name fades in (~620ms),
-  // completing the visible sort in under 1 second (~820ms animation duration).
+  // pacing the visible swaps calmly over ~3.4 seconds (3-4s).
   useEffect(() => {
     if (isMotionDisabled) {
       setSettled(true);
@@ -95,7 +95,7 @@ export default function SortingName({ text = 'Raghuwanshi', isMotionDisabled = f
 
     const swapCount = Math.max(1, steps.length - 1);
     const initialDelay = 620;
-    const stepMs = Math.min(68, Math.floor(660 / swapCount));
+    const stepMs = Math.round(3100 / swapCount);
     const timers = [];
 
     for (let s = 1; s < steps.length; s++) {
@@ -106,7 +106,7 @@ export default function SortingName({ text = 'Raghuwanshi', isMotionDisabled = f
       );
     }
 
-    const finishAt = initialDelay + (steps.length - 1) * stepMs + 170;
+    const finishAt = initialDelay + (steps.length - 1) * stepMs + 320;
     timers.push(
       window.setTimeout(() => {
         setSettled(true);
@@ -158,7 +158,7 @@ export default function SortingName({ text = 'Raghuwanshi', isMotionDisabled = f
                   key={charIdx}
                   style={{
                     transform: `translate3d(${x}px, 0, 0)`,
-                    transition: 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1)',
+                    transition: 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)',
                   }}
                   className="inline-block absolute left-0 top-0 will-change-transform"
                 >
