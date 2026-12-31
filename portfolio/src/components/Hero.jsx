@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Pause, Play, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import {
   motion,
   useInView,
@@ -104,7 +104,6 @@ export default function Hero({ onJumpToSection }) {
   const heroRef = useRef(null);
   const scrollProgressRef = useRef(0);
   const [isMobile, setIsMobile] = useState(false);
-  const [isRolePaused, setIsRolePaused] = useState(false);
   const [isHeroInView, setIsHeroInView] = useState(true);
   const [isTabHidden, setIsTabHidden] = useState(() =>
     typeof document !== 'undefined' ? document.hidden : false
@@ -115,7 +114,7 @@ export default function Hero({ onJumpToSection }) {
 
   const rolesCount = hero.roles?.length || 0;
   const isRoleLoopRunning =
-    !isMotionDisabled && !isRolePaused && isHeroInView && !isTabHidden && rolesCount > 0;
+    !isMotionDisabled && isHeroInView && !isTabHidden && rolesCount > 0;
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -164,12 +163,12 @@ export default function Hero({ onJumpToSection }) {
     return () => window.clearTimeout(startTimer);
   }, [hasRoleCycleStarted, isRoleLoopRunning]);
 
-  // Hold each role for 4 seconds on a continuous loop
+  // Hold each role for 7 seconds on a continuous loop
   useEffect(() => {
     if (!hasRoleCycleStarted || !isRoleLoopRunning) return undefined;
     const cycleTimer = window.setInterval(() => {
       setActiveRoleIndex((prev) => (prev === null ? 0 : (prev + 1) % rolesCount));
-    }, 4000);
+    }, 7000);
     return () => window.clearInterval(cycleTimer);
   }, [hasRoleCycleStarted, isRoleLoopRunning, rolesCount]);
 
@@ -284,6 +283,7 @@ export default function Hero({ onJumpToSection }) {
               activeIndex={activeRoleIndex}
               paused={!isRoleLoopRunning}
               isStatic={isMotionDisabled}
+              isMobile={isMobile}
             />
 
             <div className="relative z-10 w-full flex justify-center">
@@ -314,7 +314,7 @@ export default function Hero({ onJumpToSection }) {
                 {/* Delicate vertical horizon spine linking the 3 disciplines on desktop */}
                 <span
                   aria-hidden="true"
-                  className="hidden lg:block absolute right-0 top-2 bottom-9 w-[1px] bg-gradient-to-b from-transparent via-[#F25943]/40 to-transparent"
+                  className="hidden lg:block absolute right-0 top-2 bottom-2 w-[1px] bg-gradient-to-b from-transparent via-[#F25943]/40 to-transparent"
                 />
 
                 <ul
@@ -362,23 +362,6 @@ export default function Hero({ onJumpToSection }) {
                     );
                   })}
                 </ul>
-
-                {!isMotionDisabled && (
-                  <button
-                    type="button"
-                    onClick={() => setIsRolePaused((p) => !p)}
-                    aria-label={isRolePaused ? 'Play role animation' : 'Pause role animation'}
-                    aria-pressed={isRolePaused}
-                    className="mt-2 lg:mt-2.5 lg:mr-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.015] hover:border-coral/35 text-[10px] font-mono uppercase tracking-[0.1em] text-muted/80 hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
-                  >
-                    {isRolePaused ? (
-                      <Play className="w-2.5 h-2.5" aria-hidden="true" />
-                    ) : (
-                      <Pause className="w-2.5 h-2.5" aria-hidden="true" />
-                    )}
-                    <span>{isRolePaused ? 'Play' : 'Pause'}</span>
-                  </button>
-                )}
               </motion.div>
             )}
           </div>
