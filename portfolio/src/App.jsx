@@ -14,6 +14,7 @@ import ResumePanel from './components/ResumePanel';
 import AboutPanel from './components/AboutPanel';
 import ContactPanel from './components/ContactPanel';
 import VoteWiseCaseStudy from './components/VoteWiseCaseStudy';
+import ContestGraphDivider from './components/ContestGraphDivider';
 import Footer from './components/Footer';
 import { SITE_CONTENT } from './data/content';
 import khabibBg from './assets/khabib-bg.webp';
@@ -251,6 +252,8 @@ function AppContent() {
                   headlineLead={narrative.codingIntro.headlineLead}
                   headlineItalic={narrative.codingIntro.headlineItalic}
                 />
+
+                <ContestGraphDivider data={null} />
 
                 <AccordionRow
                   id="coding"

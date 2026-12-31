@@ -357,7 +357,7 @@
   transform-box: fill-box;
   transform-origin: center;
   opacity: 0.22;
-  animation: roleBfsNode 1.45s ease-in-out forwards;
+  animation: roleBfsNode 2.4s ease-in-out forwards;
   animation-delay: var(--delay, 650ms);
 }
 
@@ -365,14 +365,14 @@
   transform-box: fill-box;
   transform-origin: center;
   opacity: 0;
-  animation: roleBfsRing 1.15s ease-out forwards;
+  animation: roleBfsRing 1.45s ease-out forwards;
   animation-delay: var(--delay, 650ms);
 }
 
 .role-wire-trace {
   stroke-dasharray: var(--dash-len, 420);
   stroke-dashoffset: var(--dash-len, 420);
-  animation: roleWireframeTrace 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: roleWireframeTrace 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   animation-delay: var(--delay, 0ms);
 }
 

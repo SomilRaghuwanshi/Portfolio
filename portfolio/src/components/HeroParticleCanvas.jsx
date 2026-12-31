@@ -24,8 +24,80 @@ export default function HeroParticleCanvas({
   const canvasRef = useRef(null);
   const pointerRef = useRef({ x: -9999, y: -9999, active: false });
   const isVisibleRef = useRef(true);
+  const spotlightRef = useRef(null);
+  const spotRef = useRef({
+    raf: 0,
+    running: false,
+    curX: 50,
+    curY: 34,
+    curAlpha: 0,
+    targetX: 50,
+    targetY: 34,
+    targetAlpha: 0,
+    isFine: false,
+  });
   const [imgLoaded, setImgLoaded] = useState(false);
   const [photoOpacity, setPhotoOpacity] = useState(isMotionDisabled ? 1 : 0);
+
+  // Detect fine hover pointer (leave portrait untouched on touch devices)
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const update = () => {
+      spotRef.current.isFine = mq.matches;
+      if (!mq.matches && spotlightRef.current) {
+        spotlightRef.current.style.opacity = '0';
+      }
+    };
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    return () => cancelAnimationFrame(spotRef.current.raf);
+  }, []);
+
+  const ensureSpotlightLoop = () => {
+    const s = spotRef.current;
+    if (s.running) return;
+    s.running = true;
+
+    const tick = () => {
+      const el = spotlightRef.current;
+      if (!el || isMotionDisabled || !s.isFine) {
+        s.running = false;
+        return;
+      }
+
+      const ease = 0.085;
+      s.curX += (s.targetX - s.curX) * ease;
+      s.curY += (s.targetY - s.curY) * ease;
+      s.curAlpha += (s.targetAlpha - s.curAlpha) * ease;
+
+      el.style.setProperty('--spot-x', `${s.curX.toFixed(2)}%`);
+      el.style.setProperty('--spot-y', `${s.curY.toFixed(2)}%`);
+      el.style.opacity = s.curAlpha.toFixed(3);
+
+      const settled =
+        Math.abs(s.targetX - s.curX) < 0.08 &&
+        Math.abs(s.targetY - s.curY) < 0.08 &&
+        Math.abs(s.targetAlpha - s.curAlpha) < 0.004;
+
+      if (settled) {
+        s.curX = s.targetX;
+        s.curY = s.targetY;
+        s.curAlpha = s.targetAlpha;
+        el.style.opacity = String(s.targetAlpha);
+        s.running = false;
+        return;
+      }
+
+      s.raf = requestAnimationFrame(tick);
+    };
+
+    s.raf = requestAnimationFrame(tick);
+  };
 
   // Subtle GPU-only spring hover animation (scale + micro cursor parallax, zero filters/glows)
   const hoverScaleTarget = useMotionValue(1);
@@ -321,12 +393,19 @@ export default function HeroParticleCanvas({
       active: true,
     };
 
-    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (spotRef.current.isFine) {
+      const pctX = Math.min(92, Math.max(8, (relX / rect.width) * 100));
+      const pctY = Math.min(92, Math.max(8, (relY / rect.height) * 100));
       const nx = (relX / rect.width - 0.5) * 2;
       const ny = (relY / rect.height - 0.5) * 2;
       hoverScaleTarget.set(1.035);
       hoverXTarget.set(nx * 5);
       hoverYTarget.set(ny * 4);
+
+      spotRef.current.targetX = pctX;
+      spotRef.current.targetY = pctY;
+      spotRef.current.targetAlpha = 1;
+      ensureSpotlightLoop();
     }
   };
 
@@ -335,6 +414,11 @@ export default function HeroParticleCanvas({
     hoverScaleTarget.set(1);
     hoverXTarget.set(0);
     hoverYTarget.set(0);
+
+    spotRef.current.targetX = 50;
+    spotRef.current.targetY = 34;
+    spotRef.current.targetAlpha = 0;
+    ensureSpotlightLoop();
   };
 
   return (
@@ -362,6 +446,33 @@ export default function HeroParticleCanvas({
         }}
         className="absolute inset-0 w-full h-full object-cover object-top portrait-fade-mask will-change-transform"
       />
+
+      {/* Soft Studio Lamp Cursor Spotlight (desktop fine pointer only, clipped to portrait shape) */}
+      {!isMotionDisabled && (
+        <motion.div
+          aria-hidden="true"
+          style={{
+            opacity: photoOpacity,
+            scale: hoverScale,
+            x: hoverX,
+            y: hoverY,
+            transformOrigin: '50% 35%',
+          }}
+          className="absolute inset-0 pointer-events-none portrait-fade-mask will-change-transform"
+        >
+          <div
+            ref={spotlightRef}
+            data-portrait-spotlight="true"
+            style={{
+              opacity: 0,
+              mixBlendMode: 'soft-light',
+              background:
+                'radial-gradient(circle 185px at var(--spot-x, 50%) var(--spot-y, 34%), rgba(255, 240, 226, 0.24) 0%, rgba(242, 89, 67, 0.08) 40%, transparent 74%)',
+            }}
+            className="w-full h-full"
+          />
+        </motion.div>
+      )}
 
       {/* Optional subtle halftone overlay (default false) */}
       {HALFTONE_OVERLAY && (

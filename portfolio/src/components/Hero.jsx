@@ -16,6 +16,7 @@ import { usePortfolioStats } from '../context/StatsContext';
 import HeroParticleCanvas from './HeroParticleCanvas';
 import HeroRoleBackdrop from './HeroRoleBackdrop';
 import Display from './Display';
+import SortingName from './SortingName';
 import LeetCodeTierBadge from './LeetCodeTierBadge';
 import { useMagnetic } from '../utils/useInteractiveMotion';
 
@@ -163,12 +164,12 @@ export default function Hero({ onJumpToSection }) {
     return () => window.clearTimeout(startTimer);
   }, [hasRoleCycleStarted, isRoleLoopRunning]);
 
-  // Hold each role for 2.4 seconds on a continuous loop
+  // Hold each role for 4 seconds on a continuous loop
   useEffect(() => {
     if (!hasRoleCycleStarted || !isRoleLoopRunning) return undefined;
     const cycleTimer = window.setInterval(() => {
       setActiveRoleIndex((prev) => (prev === null ? 0 : (prev + 1) % rolesCount));
-    }, 2400);
+    }, 4000);
     return () => window.clearInterval(cycleTimer);
   }, [hasRoleCycleStarted, isRoleLoopRunning, rolesCount]);
 
@@ -405,7 +406,11 @@ export default function Hero({ onJumpToSection }) {
               className="font-normal text-ink tracking-[0.005em] leading-[1.02] text-[clamp(2.2rem,7.2vw,7.35rem)] md:whitespace-nowrap [font-synthesis:none]"
             >
               <Display className="block md:inline">{hero.firstName}</Display>{' '}
-              <em className="block md:inline font-serif italic font-normal">{hero.lastName}</em>
+              <SortingName
+                text={hero.lastName}
+                isMotionDisabled={isMotionDisabled}
+                className="block md:inline"
+              />
             </motion.h1>
           </motion.div>
 
