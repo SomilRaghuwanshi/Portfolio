@@ -28,6 +28,126 @@ const PLATFORM_ACCENTS = {
   codeforces: '#22C55E',
 };
 
+const GRAPH_REVEAL_DURATION_MS = 3500;
+const playedCodingGraphs = new Set();
+
+function applyClipToPlotLayers(wrap, clipValue) {
+  if (!wrap) return;
+  const targets = wrap.querySelectorAll('.recharts-area, .recharts-reference-dot');
+  targets.forEach((el) => {
+    el.style.clipPath = clipValue;
+  });
+}
+
+/**
+ * Triggers a single 3.5s left-to-right clip reveal when ~40% of the graph enters view.
+ * Plays once per page visit, keeps axes/labels visible, and respects reduced motion.
+ */
+function useChartScrollReveal({ graphKey, reduced, ratingTarget = null, onRatingFrame = null }) {
+  const wrapRef = useRef(null);
+  const onRatingFrameRef = useRef(onRatingFrame);
+  onRatingFrameRef.current = onRatingFrame;
+  const ratingTargetRef = useRef(ratingTarget);
+  ratingTargetRef.current = ratingTarget;
+
+  const [revealState, setRevealState] = useState(() =>
+    reduced || playedCodingGraphs.has(graphKey) ? 'done' : 'pending'
+  );
+
+  // Sync state when switching between platforms or toggling reduced motion
+  useEffect(() => {
+    if (reduced || playedCodingGraphs.has(graphKey)) {
+      playedCodingGraphs.add(graphKey);
+      applyClipToPlotLayers(wrapRef.current, '');
+      setRevealState('done');
+      if (ratingTargetRef.current != null && onRatingFrameRef.current) {
+        onRatingFrameRef.current(ratingTargetRef.current);
+      }
+      return;
+    }
+    setRevealState('pending');
+  }, [graphKey, reduced]);
+
+  useEffect(() => {
+    if (reduced || playedCodingGraphs.has(graphKey)) return undefined;
+    const el = wrapRef.current;
+    if (!el) return undefined;
+
+    let rafId = 0;
+    let cancelled = false;
+
+    const startReveal = () => {
+      if (cancelled || playedCodingGraphs.has(graphKey)) return;
+      playedCodingGraphs.add(graphKey);
+
+      // Apply full right-clip before unhiding plotted curve/area/dots to prevent any flash
+      applyClipToPlotLayers(el, 'inset(-24px 100% -12px -6px)');
+      setRevealState('drawing');
+
+      const startTime = performance.now();
+      const tick = (now) => {
+        if (cancelled) return;
+        const t = Math.min(1, (now - startTime) / GRAPH_REVEAL_DURATION_MS);
+        const eased = 1 - Math.pow(1 - t, 2.4);
+
+        const svg = el.querySelector('svg.recharts-surface');
+        if (svg) {
+          const svgRect = svg.getBoundingClientRect();
+          const grid = el.querySelector('.recharts-cartesian-grid');
+          const gridRect = grid ? grid.getBoundingClientRect() : null;
+          const plotLeft = gridRect ? Math.max(0, gridRect.left - svgRect.left) : 2;
+          const plotWidth = gridRect ? Math.max(1, gridRect.width) : Math.max(1, svgRect.width - 4);
+          const revealRightX = plotLeft + (plotWidth + 8) * eased - 4;
+          const rightClipPx = Math.max(0, svgRect.width - revealRightX);
+          applyClipToPlotLayers(el, `inset(-24px ${rightClipPx.toFixed(1)}px -12px -6px)`);
+        }
+
+        if (ratingTargetRef.current != null && onRatingFrameRef.current) {
+          onRatingFrameRef.current(Math.round(ratingTargetRef.current * eased));
+        }
+
+        if (t < 1) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          applyClipToPlotLayers(el, '');
+          if (ratingTargetRef.current != null && onRatingFrameRef.current) {
+            onRatingFrameRef.current(ratingTargetRef.current);
+          }
+          setRevealState('done');
+        }
+      };
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      startReveal();
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry && entry.intersectionRatio >= 0.4) {
+          observer.disconnect();
+          startReveal();
+        }
+      },
+      { threshold: [0, 0.4] }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
+  }, [graphKey, reduced]);
+
+  return { wrapRef, revealState };
+}
+
 function PlatformLogo({ platform }) {
   if (platform === 'LeetCode') {
     return (
@@ -202,6 +322,10 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
   const [range, setRange] = useState('All');
   const [showAllContests, setShowAllContests] = useState(false);
   const reduced = useReducedMotion();
+  const chartReveal = useChartScrollReveal({
+    graphKey: `detail-${platformKey}`,
+    reduced: Boolean(reduced),
+  });
 
   const data = useMemo(() => {
     if (platformKey === 'leetcode') return leetcode;
@@ -299,7 +423,12 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
           </div>
         </div>
 
-        <div className="w-full h-72" aria-label={`${data.platform} rating chart`}>
+        <div
+          ref={chartReveal.wrapRef}
+          data-chart-reveal={chartReveal.revealState}
+          className="w-full h-72"
+          aria-label={`${data.platform} rating chart`}
+        >
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={chartData} margin={{ top: 14, right: 16, left: -12, bottom: 0 }}>
               <defs>
@@ -374,7 +503,7 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
                 strokeWidth={2}
                 dot={{ r: 2.5, fill: '#F2F2F2', stroke: '#0A0A0A', strokeWidth: 1 }}
                 fill={`url(#grad-${platformKey})`}
-                isAnimationActive={!reduced}
+                isAnimationActive={false}
                 activeDot={{ r: 5, fill: accent, stroke: '#0A0A0A', strokeWidth: 2 }}
               />
               {maxPoint && (
@@ -643,6 +772,24 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
 
 function SummaryMetricCard({ card, reduced, onSelect }) {
   const tilt = useCardTilt(2);
+  const ratingNumRef = useRef(null);
+  const sparkReveal = useChartScrollReveal({
+    graphKey: `spark-${card.key}`,
+    reduced: Boolean(reduced),
+    ratingTarget: card.rating,
+    onRatingFrame: (val) => {
+      if (ratingNumRef.current) {
+        ratingNumRef.current.textContent = Number(val).toLocaleString('en-US');
+      }
+    },
+  });
+
+  useEffect(() => {
+    if ((reduced || sparkReveal.revealState === 'done') && ratingNumRef.current) {
+      ratingNumRef.current.textContent = card.rating.toLocaleString('en-US');
+    }
+  }, [card.rating, reduced, sparkReveal.revealState]);
+
   return (
     <article
       ref={tilt.ref}
@@ -670,8 +817,12 @@ function SummaryMetricCard({ card, reduced, onSelect }) {
 
         <div className="font-mono text-xs text-muted mb-2">@{card.username}</div>
         <div className="flex items-center gap-2.5 flex-wrap">
-          <div className="font-heading text-3xl font-bold text-ink">
-            {card.rating.toLocaleString('en-US')}
+          <div
+            ref={ratingNumRef}
+            data-summary-rating={card.key}
+            className="font-heading text-3xl font-bold text-ink tabular-nums"
+          >
+            {(reduced || sparkReveal.revealState === 'done' ? card.rating : 0).toLocaleString('en-US')}
           </div>
           {card.key === 'leetcode' && (
             <LeetCodeTierBadge
@@ -688,7 +839,12 @@ function SummaryMetricCard({ card, reduced, onSelect }) {
         <div className="font-mono text-[11px] text-muted mt-1">{card.contests} contests</div>
 
         {/* Sparkline with true dataMin -> dataMax slope */}
-        <div className="h-16 mt-4" aria-hidden="true">
+        <div
+          ref={sparkReveal.wrapRef}
+          data-chart-reveal={sparkReveal.revealState}
+          className="h-16 mt-4"
+          aria-hidden="true"
+        >
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={card.history} margin={{ top: 4, right: 2, left: 2, bottom: 2 }}>
               <defs>
@@ -705,7 +861,7 @@ function SummaryMetricCard({ card, reduced, onSelect }) {
                 strokeWidth={1.75}
                 fill={`url(#spark-${card.key})`}
                 dot={false}
-                isAnimationActive={!reduced}
+                isAnimationActive={false}
               />
             </AreaChart>
           </ResponsiveContainer>

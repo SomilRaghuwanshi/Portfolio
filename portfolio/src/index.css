@@ -412,3 +412,9 @@
   -webkit-backdrop-filter: none;
   background: rgba(8, 12, 24, 0.10);
 }
+
+/* Hide only plotted curve/fill/dots before 40%-in-view reveal starts; axes & labels stay visible */
+[data-chart-reveal="pending"] .recharts-area,
+[data-chart-reveal="pending"] .recharts-reference-dot {
+  opacity: 0 !important;
+}
