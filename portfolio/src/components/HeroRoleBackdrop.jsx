@@ -37,11 +37,11 @@ function drawStrokeProps(drawProgress, start = 0, end = 1) {
 }
 
 /**
- * Shared 60fps simulation clock synchronized with the 5s role window.
+ * Shared 60fps simulation clock synchronized with the 6s role window.
  * Phase 1 (0 -> drawMs): draws edges & outlines progressively via stroke-dashoffset.
  * Phase 2 (drawMs -> drawMs + algoMs): advances the role's real algorithm simulation.
  */
-function useSimulationClock({ isActive, paused, isStatic, reenterKey = 0, drawMs = 1000, algoMs = 3400 }) {
+function useSimulationClock({ isActive, paused, isStatic, reenterKey = 0, drawMs = 1000, algoMs = 4200 }) {
   const [clock, setClock] = useState(() =>
     isStatic ? { drawProgress: 1, progress: 1 } : { drawProgress: 0, progress: 0 }
   );
@@ -108,7 +108,7 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile, reenterKe
     isStatic,
     reenterKey,
     drawMs: 1000,
-    algoMs: 3400,
+    algoMs: 4200,
   });
   const stepIndex = isStatic
     ? steps.length - 1
@@ -465,7 +465,7 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile, reenterK
     isStatic,
     reenterKey,
     drawMs: 1000,
-    algoMs: 3400,
+    algoMs: 4200,
   });
 
   const travelCount = phases.length - 1;
@@ -808,7 +808,7 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile, reente
     isStatic,
     reenterKey,
     drawMs: 1000,
-    algoMs: 3400,
+    algoMs: 4200,
   });
 
   const totalTokens = steps.length;

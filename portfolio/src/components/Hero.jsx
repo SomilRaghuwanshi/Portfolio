@@ -170,12 +170,12 @@ export default function Hero({ onJumpToSection }) {
     return undefined;
   }, [hasRoleCycleStarted, isRoleLoopRunning]);
 
-  // Hold each role for 5 seconds on a continuous loop
+  // Hold each role for 6 seconds on a continuous loop
   useEffect(() => {
     if (!hasRoleCycleStarted || !isRoleLoopRunning) return undefined;
     const cycleTimer = window.setInterval(() => {
       setActiveRoleIndex((prev) => (prev === null ? 0 : (prev + 1) % rolesCount));
-    }, 5000);
+    }, 6000);
     return () => window.clearInterval(cycleTimer);
   }, [hasRoleCycleStarted, isRoleLoopRunning, rolesCount]);
 
