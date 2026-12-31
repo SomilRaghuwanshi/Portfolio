@@ -11,7 +11,7 @@ export const CF_CACHE_KEY = 'somil_cf_live_cache_v1';
 export const CF_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 export const LIVE_STATS_CACHE_KEY = 'somil_portfolio_live_stats_v2';
-export const LIVE_STATS_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+export const LIVE_STATS_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
 export const LIVE_SNAPSHOT = liveStats;
 export const LEETCODE_DATA = liveStats.leetcode;

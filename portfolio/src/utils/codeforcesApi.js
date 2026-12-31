@@ -121,29 +121,32 @@ function parseLiveCodeforces(infoData, ratingData, statusData) {
   };
 }
 
-export async function fetchCodeforcesProfile() {
+export async function fetchCodeforcesProfile({ forceRefresh = false } = {}) {
   if (!USE_LIVE_CODEFORCES) {
     return { ...CODEFORCES_STATIC, source: 'static' };
   }
 
-  try {
-    const raw = localStorage.getItem(CF_CACHE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && Date.now() - parsed.timestamp < CF_CACHE_TTL_MS && parsed.data) {
-        return { ...parsed.data, source: 'cached' };
+  if (!forceRefresh) {
+    try {
+      const raw = localStorage.getItem(CF_CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Date.now() - parsed.timestamp < CF_CACHE_TTL_MS && parsed.data) {
+          return { ...parsed.data, source: 'cached' };
+        }
       }
+    } catch {
+      // Ignore storage read errors
     }
-  } catch {
-    // Ignore storage read errors
   }
 
   try {
     const handle = CODEFORCES_STATIC.handle;
+    const fetchInit = forceRefresh ? { cache: 'no-store' } : undefined;
     const [infoRes, ratingRes, statusRes] = await Promise.all([
-      fetch(`${CF_API}/user.info?handles=${encodeURIComponent(handle)}`),
-      fetch(`${CF_API}/user.rating?handle=${encodeURIComponent(handle)}`),
-      fetch(`${CF_API}/user.status?handle=${encodeURIComponent(handle)}&from=1&count=1000`),
+      fetch(`${CF_API}/user.info?handles=${encodeURIComponent(handle)}`, fetchInit),
+      fetch(`${CF_API}/user.rating?handle=${encodeURIComponent(handle)}`, fetchInit),
+      fetch(`${CF_API}/user.status?handle=${encodeURIComponent(handle)}&from=1&count=2000`, fetchInit),
     ]);
 
     if (!infoRes.ok || !ratingRes.ok || !statusRes.ok) {

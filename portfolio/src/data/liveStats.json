@@ -1,21 +1,21 @@
 {
-  "syncedAt": "2026-12-25T03:32:52.261Z",
+  "syncedAt": "2026-12-31T02:42:50.517Z",
   "syncStatus": {
     "leetcode": {
       "ok": true,
-      "syncedAt": "2026-12-25T03:32:52.261Z"
+      "syncedAt": "2026-12-31T02:42:50.517Z"
     },
     "codechef": {
       "ok": true,
-      "syncedAt": "2026-12-25T03:32:52.261Z"
+      "syncedAt": "2026-12-31T02:42:50.517Z"
     },
     "codeforces": {
       "ok": true,
-      "syncedAt": "2026-12-25T03:32:52.261Z"
+      "syncedAt": "2026-12-31T02:42:50.517Z"
     },
     "github": {
       "ok": true,
-      "syncedAt": "2026-12-25T03:32:52.261Z"
+      "syncedAt": "2026-12-31T02:42:50.517Z"
     }
   },
   "leetcode": {
@@ -23,25 +23,25 @@
     "username": "Somil_Raghu7719",
     "displayName": "SomilRaghuwanshi19",
     "url": "https://leetcode.com/u/Somil_Raghu7719",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-31",
     "contestRating": 1874,
     "maxRating": 1874,
     "topPercent": 5.62,
     "globalRank": 49235,
     "globalTotal": 897632,
     "contestsAttended": 32,
-    "profileRank": 69569,
+    "profileRank": 67179,
     "solved": {
-      "easy": 270,
-      "medium": 489,
+      "easy": 273,
+      "medium": 500,
       "hard": 53,
-      "total": 812
+      "total": 826
     },
     "totals": {
-      "easy": 982,
-      "medium": 2166,
-      "hard": 1004,
-      "all": 4152
+      "easy": 983,
+      "medium": 2168,
+      "hard": 1006,
+      "all": 4157
     },
     "attempting": 23,
     "badgesCount": 6,
@@ -63,8 +63,8 @@
         "detail": "Earned 2026-04-20"
       }
     ],
-    "submissionsPastYear": 1762,
-    "activeDays": 309,
+    "submissionsPastYear": 1799,
+    "activeDays": 310,
     "maxStreak": 98,
     "ratingHistory": [
       {
@@ -302,68 +302,38 @@
     "topTopics": [
       {
         "name": "Array",
-        "count": 446
+        "count": 455
       },
       {
         "name": "String",
-        "count": 174
+        "count": 178
       },
       {
         "name": "Hash Table",
-        "count": 151
+        "count": 154
       },
       {
         "name": "Math",
-        "count": 137
+        "count": 140
       },
       {
         "name": "Sorting",
-        "count": 128
+        "count": 131
       },
       {
         "name": "Two Pointers",
-        "count": 87
+        "count": 90
       },
       {
         "name": "Greedy",
-        "count": 82
+        "count": 83
       },
       {
         "name": "Dynamic Programming",
-        "count": 78
+        "count": 79
       }
     ],
     "heatmap": [
-      {
-        "date": "2025-12-27",
-        "count": 1,
-        "level": 1
-      },
-      {
-        "date": "2025-12-28",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-29",
-        "count": 1,
-        "level": 1
-      },
-      {
-        "date": "2025-12-30",
-        "count": 2,
-        "level": 1
-      },
-      {
-        "date": "2025-12-31",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2026-01-01",
-        "count": 2,
-        "level": 1
-      },
       {
         "date": "2026-01-02",
         "count": 1,
@@ -2153,6 +2123,36 @@
         "date": "2026-12-25",
         "count": 0,
         "level": 0
+      },
+      {
+        "date": "2026-12-26",
+        "count": 3,
+        "level": 2
+      },
+      {
+        "date": "2026-12-27",
+        "count": 14,
+        "level": 4
+      },
+      {
+        "date": "2026-12-28",
+        "count": 6,
+        "level": 3
+      },
+      {
+        "date": "2026-12-29",
+        "count": 1,
+        "level": 1
+      },
+      {
+        "date": "2026-12-30",
+        "count": 18,
+        "level": 4
+      },
+      {
+        "date": "2026-12-31",
+        "count": 0,
+        "level": 0
       }
     ],
     "source": "snapshot"
@@ -2161,21 +2161,21 @@
     "platform": "CodeChef",
     "username": "somilraghu1",
     "url": "https://www.codechef.com/users/somilraghu1",
-    "lastUpdated": "2026-12-25",
-    "rating": 1506,
+    "lastUpdated": "2026-12-31",
+    "rating": 1475,
     "division": "Div 3",
-    "maxRating": 1506,
+    "maxRating": 1502,
     "stars": 2,
     "league": "Bronze",
-    "globalRank": 24346,
-    "countryRank": 23041,
-    "contests": 16,
-    "totalSolved": 337,
+    "globalRank": 28646,
+    "countryRank": 27242,
+    "contests": 17,
+    "totalSolved": 340,
     "latestContest": {
-      "name": "Starters 270(Rated)",
-      "rank": 1223,
-      "change": "+4",
-      "date": "2026-12-23"
+      "name": "Starters 271(Rated)",
+      "rank": 1460,
+      "change": "-2",
+      "date": "2026-12-30"
     },
     "ratingHistory": [
       {
@@ -2286,9 +2286,16 @@
       {
         "contest": "Starters 270(Rated)",
         "date": "2026-12-23",
-        "rank": 1223,
-        "delta": "+4",
-        "rating": 1506
+        "rank": 1166,
+        "delta": "-25",
+        "rating": 1477
+      },
+      {
+        "contest": "Starters 271(Rated)",
+        "date": "2026-12-30",
+        "rank": 1460,
+        "delta": "-2",
+        "rating": 1475
       }
     ],
     "starBands": [
@@ -2371,36 +2378,6 @@
       }
     ],
     "heatmap": [
-      {
-        "date": "2025-12-27",
-        "count": 7,
-        "level": 3
-      },
-      {
-        "date": "2025-12-28",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-29",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-30",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-31",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2026-01-01",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2026-01-02",
         "count": 0,
@@ -4190,6 +4167,36 @@
         "date": "2026-12-25",
         "count": 0,
         "level": 0
+      },
+      {
+        "date": "2026-12-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-30",
+        "count": 7,
+        "level": 3
+      },
+      {
+        "date": "2026-12-31",
+        "count": 0,
+        "level": 0
       }
     ],
     "source": "snapshot"
@@ -4198,7 +4205,7 @@
     "platform": "Codeforces",
     "handle": "SomilR",
     "url": "https://codeforces.com/profile/SomilR",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-31",
     "rank": "Newbie",
     "maxRank": "Pupil",
     "rating": 1115,
@@ -4210,23 +4217,23 @@
     "difficultyBuckets": [
       {
         "bucket": "800",
-        "count": 153
+        "count": 160
       },
       {
         "bucket": "900",
-        "count": 26
+        "count": 27
       },
       {
         "bucket": "1000",
-        "count": 11
+        "count": 12
       },
       {
         "bucket": "1100",
-        "count": 4
+        "count": 6
       },
       {
         "bucket": "1200+",
-        "count": 3
+        "count": 5
       }
     ],
     "ratingHistory": [
@@ -4363,36 +4370,6 @@
       }
     ],
     "heatmap": [
-      {
-        "date": "2025-12-27",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-28",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-29",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-30",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-31",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2026-01-01",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2026-01-02",
         "count": 0,
@@ -6182,6 +6159,36 @@
         "date": "2026-12-25",
         "count": 0,
         "level": 0
+      },
+      {
+        "date": "2026-12-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-31",
+        "count": 0,
+        "level": 0
       }
     ],
     "badges": [
@@ -6209,8 +6216,8 @@
     "username": "SomilRaghuwanshi",
     "url": "https://github.com/SomilRaghuwanshi",
     "source": "snapshot",
-    "lastUpdated": "2026-12-25",
-    "publicRepos": 4,
+    "lastUpdated": "2026-12-31",
+    "publicRepos": 5,
     "followers": 0,
     "following": 2,
     "totalStars": 3,
@@ -6234,6 +6241,18 @@
     ],
     "repos": [
       {
+        "name": "SomilRaghuwanshi",
+        "description": "",
+        "htmlUrl": "https://github.com/SomilRaghuwanshi/SomilRaghuwanshi",
+        "homepage": "",
+        "stars": 0,
+        "forks": 0,
+        "language": "",
+        "topics": [],
+        "pushedAt": "2026-12-30",
+        "updatedAt": "2026-12-26"
+      },
+      {
         "name": "data-Structures-Algo",
         "description": "My journey through Data Structures & Algorithms in C++. Solutions to LeetCode, Striver A2Z, and other coding platforms with well-structured implementations.",
         "htmlUrl": "https://github.com/SomilRaghuwanshi/data-Structures-Algo",
@@ -6254,7 +6273,7 @@
         "forks": 0,
         "language": "TypeScript",
         "topics": [],
-        "pushedAt": "2026-12-25",
+        "pushedAt": "2026-12-29",
         "updatedAt": "2026-12-13"
       },
       {
@@ -6266,7 +6285,7 @@
         "forks": 0,
         "language": "JavaScript",
         "topics": [],
-        "pushedAt": "2026-12-24",
+        "pushedAt": "2026-12-30",
         "updatedAt": "2026-12-08"
       },
       {

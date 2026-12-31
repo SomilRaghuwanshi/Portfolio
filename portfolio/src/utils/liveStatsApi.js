@@ -24,15 +24,21 @@ function mergePlatform(base = {}, incoming = {}) {
   return merged;
 }
 
-async function fetchGitHubBrowserProfile(username = GITHUB_STATIC.username) {
+async function fetchGitHubBrowserProfile(
+  username = GITHUB_STATIC.username,
+  { forceRefresh = false } = {}
+) {
   try {
+    const fetchOpts = {
+      signal: AbortSignal.timeout(8000),
+      ...(forceRefresh ? { cache: 'no-store' } : {}),
+    };
     const [userRes, reposRes] = await Promise.all([
-      fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
-        signal: AbortSignal.timeout(8000),
-      }),
-      fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`, {
-        signal: AbortSignal.timeout(8000),
-      }),
+      fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, fetchOpts),
+      fetch(
+        `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`,
+        fetchOpts
+      ),
     ]);
 
     if (!userRes.ok || !reposRes.ok) return null;
@@ -82,7 +88,9 @@ export async function fetchAllLiveStats({ forceRefresh = false } = {}) {
       const raw = localStorage.getItem(LIVE_STATS_CACHE_KEY);
       if (raw) {
         const cached = JSON.parse(raw);
-        if (cached && Date.now() - cached.timestamp < LIVE_STATS_CACHE_TTL_MS && cached.data) {
+        const isFresh = cached && Date.now() - cached.timestamp < LIVE_STATS_CACHE_TTL_MS;
+        const matchesSnapshot = cached?.snapshotSyncedAt === LIVE_SNAPSHOT.syncedAt;
+        if (isFresh && matchesSnapshot && cached.data) {
           return { ...cached.data, source: 'cached' };
         }
       }
@@ -91,60 +99,75 @@ export async function fetchAllLiveStats({ forceRefresh = false } = {}) {
     }
   }
 
+  let proxyPlatforms = null;
+  let proxySyncedAt = null;
+
   // 1. Try serverless proxy (/api/cp-proxy?platform=all) when hosted on Vercel
   try {
-    const res = await fetch('/api/cp-proxy?platform=all', {
+    const proxyUrl = forceRefresh
+      ? `/api/cp-proxy?platform=all&refresh=1&t=${Date.now()}`
+      : '/api/cp-proxy?platform=all';
+    const res = await fetch(proxyUrl, {
       signal: AbortSignal.timeout(10000),
+      ...(forceRefresh ? { cache: 'no-store' } : {}),
     });
     const contentType = res.headers.get('content-type') || '';
     if (res.ok && contentType.includes('application/json')) {
       const payload = await res.json();
       if (payload?.ok && payload.platforms) {
-        const merged = {
-          syncedAt: payload.syncedAt || new Date().toISOString(),
-          source: 'live',
-          leetcode: mergePlatform(LIVE_SNAPSHOT.leetcode, payload.platforms.leetcode),
-          codechef: mergePlatform(LIVE_SNAPSHOT.codechef, payload.platforms.codechef),
-          codeforces: mergePlatform(LIVE_SNAPSHOT.codeforces, payload.platforms.codeforces),
-          github: mergePlatform(LIVE_SNAPSHOT.github, payload.platforms.github),
-        };
-
-        try {
-          localStorage.setItem(
-            LIVE_STATS_CACHE_KEY,
-            JSON.stringify({ timestamp: Date.now(), data: merged })
-          );
-        } catch {
-          // Ignore storage quota errors
-        }
-
-        return merged;
+        proxyPlatforms = payload.platforms;
+        proxySyncedAt = payload.syncedAt || new Date().toISOString();
       }
     }
   } catch {
     // Fallback to CORS-friendly browser APIs below
   }
 
-  // 2. Fallback: direct browser fetches for Codeforces & GitHub on top of auto-synced snapshot
-  const [cfResult, ghResult] = await Promise.all([
-    fetchCodeforcesProfile(),
-    fetchGitHubBrowserProfile(),
+  // 2. If proxy didn't return live GitHub or Codeforces (e.g. GitHub IP rate limit on Vercel or local dev),
+  //    fall back directly to CORS-enabled browser APIs for those missing platforms.
+  const [cfFallback, ghFallback] = await Promise.all([
+    proxyPlatforms?.codeforces
+      ? Promise.resolve(null)
+      : fetchCodeforcesProfile({ forceRefresh }),
+    proxyPlatforms?.github
+      ? Promise.resolve(null)
+      : fetchGitHubBrowserProfile(GITHUB_STATIC.username, { forceRefresh }),
   ]);
 
+  const codeforces = mergePlatform(
+    LIVE_SNAPSHOT.codeforces,
+    proxyPlatforms?.codeforces || cfFallback
+  );
+  const github = mergePlatform(
+    LIVE_SNAPSHOT.github,
+    proxyPlatforms?.github || ghFallback
+  );
+  const leetcode = mergePlatform(LIVE_SNAPSHOT.leetcode, proxyPlatforms?.leetcode);
+  const codechef = mergePlatform(LIVE_SNAPSHOT.codechef, proxyPlatforms?.codechef);
+
+  const hasFullProxy = Boolean(proxyPlatforms?.leetcode && proxyPlatforms?.github);
+  const hasPartialLive = Boolean(
+    proxyPlatforms || cfFallback?.source === 'live' || ghFallback?.source === 'live'
+  );
+
   const merged = {
-    syncedAt: LIVE_SNAPSHOT.syncedAt || new Date().toISOString(),
-    source: cfResult?.source === 'live' || ghResult?.source === 'live' ? 'partial-live' : 'snapshot',
-    leetcode: LIVE_SNAPSHOT.leetcode,
-    codechef: LIVE_SNAPSHOT.codechef,
-    codeforces: mergePlatform(LIVE_SNAPSHOT.codeforces, cfResult),
-    github: mergePlatform(LIVE_SNAPSHOT.github, ghResult),
+    syncedAt: proxySyncedAt || LIVE_SNAPSHOT.syncedAt || new Date().toISOString(),
+    source: hasFullProxy ? 'live' : hasPartialLive ? 'partial-live' : 'snapshot',
+    leetcode,
+    codechef,
+    codeforces,
+    github,
   };
 
-  if (merged.source === 'partial-live') {
+  if (hasPartialLive) {
     try {
       localStorage.setItem(
         LIVE_STATS_CACHE_KEY,
-        JSON.stringify({ timestamp: Date.now(), data: merged })
+        JSON.stringify({
+          timestamp: Date.now(),
+          snapshotSyncedAt: LIVE_SNAPSHOT.syncedAt,
+          data: merged,
+        })
       );
     } catch {
       // Ignore storage quota errors

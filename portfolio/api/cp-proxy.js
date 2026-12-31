@@ -12,7 +12,8 @@ import {
  * Supports ?platform=all (default) | leetcode | codeforces | codechef | github
  */
 export default async function handler(req, res) {
-  const { platform = 'all', username } = req.query || {};
+  const { platform = 'all', username, refresh } = req.query || {};
+  const bypassCache = refresh === '1' || refresh === 'true';
 
   const fetchers = {
     leetcode: () => fetchLeetCodeStats(username || PLATFORM_HANDLES.leetcode),
@@ -38,8 +39,10 @@ export default async function handler(req, res) {
       });
 
       const okCount = Object.keys(platforms).length;
-      if (okCount > 0) {
-        res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+      if (bypassCache) {
+        res.setHeader('Cache-Control', 'no-store');
+      } else if (okCount > 0) {
+        res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=3600');
       }
 
       return res.status(200).json({
@@ -60,7 +63,10 @@ export default async function handler(req, res) {
     }
 
     const data = await fetcher();
-    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    res.setHeader(
+      'Cache-Control',
+      bypassCache ? 'no-store' : 'public, s-maxage=900, stale-while-revalidate=3600'
+    );
     return res.status(200).json({
       ok: true,
       source: 'live',

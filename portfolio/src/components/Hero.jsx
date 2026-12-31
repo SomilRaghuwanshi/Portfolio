@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { RefreshCw } from 'lucide-react';
 import {
   motion,
   useInView,
@@ -19,9 +20,11 @@ import { useMagnetic } from '../utils/useInteractiveMotion';
 
 function StripStat({ value, suffix = '', label, badge = null }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.25 });
+  const inView = useInView(ref, { once: true, amount: 0.1 });
   const { isMotionDisabled } = usePortfolioMotion();
   const [count, setCount] = useState(isMotionDisabled ? value : 0);
+  const countRef = useRef(count);
+  countRef.current = count;
 
   useEffect(() => {
     if (isMotionDisabled) {
@@ -33,11 +36,12 @@ function StripStat({ value, suffix = '', label, badge = null }) {
     let rafId;
     const duration = 950;
     const start = performance.now();
+    const fromValue = countRef.current;
 
     const step = (now) => {
       const p = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - p, 3);
-      setCount(Math.round(value * eased));
+      setCount(Math.round(fromValue + (value - fromValue) * eased));
       if (p < 1) rafId = requestAnimationFrame(step);
     };
 
@@ -63,7 +67,7 @@ function StripStat({ value, suffix = '', label, badge = null }) {
 
 export default function Hero({ onJumpToSection }) {
   const { hero } = SITE_CONTENT;
-  const { leetcode, codechef, codeforces, github } = usePortfolioStats();
+  const { leetcode, codechef, codeforces, github, refreshing, refreshAll } = usePortfolioStats();
   const { isMotionDisabled } = usePortfolioMotion();
 
   const totalSolved =
@@ -373,15 +377,26 @@ export default function Hero({ onJumpToSection }) {
               />
             ))}
 
-            <div className="px-5 sm:px-8 py-5 sm:py-6 flex flex-col justify-center">
-              {hero.statsClosing.map((line) => (
-                <span
-                  key={line}
-                  className="font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-muted leading-relaxed"
-                >
-                  {line}
-                </span>
-              ))}
+            <div className="px-5 sm:px-8 py-5 sm:py-6 flex flex-col justify-center gap-2">
+              <div className="flex flex-col">
+                {hero.statsClosing.map((line) => (
+                  <span
+                    key={line}
+                    className="font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-muted leading-relaxed"
+                  >
+                    {line}
+                  </span>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={refreshAll}
+                disabled={refreshing}
+                className="inline-flex items-center gap-1.5 self-start font-mono text-[10px] uppercase tracking-[0.1em] text-muted hover:text-coral transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+              >
+                <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
+                <span>{refreshing ? 'Syncing stats...' : 'Refresh live stats'}</span>
+              </button>
             </div>
           </motion.div>
         </motion.div>
