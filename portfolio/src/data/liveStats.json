@@ -1,21 +1,21 @@
 {
-  "syncedAt": "2026-12-31T03:58:12.565Z",
+  "syncedAt": "2026-12-31T19:08:46.468Z",
   "syncStatus": {
     "leetcode": {
       "ok": true,
-      "syncedAt": "2026-12-31T03:58:12.565Z"
+      "syncedAt": "2026-12-31T19:08:46.468Z"
     },
     "codechef": {
       "ok": true,
-      "syncedAt": "2026-12-31T03:58:12.565Z"
+      "syncedAt": "2026-12-31T19:08:46.468Z"
     },
     "codeforces": {
       "ok": true,
-      "syncedAt": "2026-12-31T03:58:12.565Z"
+      "syncedAt": "2026-12-31T19:08:46.468Z"
     },
     "github": {
       "ok": true,
-      "syncedAt": "2026-12-31T03:58:12.565Z"
+      "syncedAt": "2026-12-31T19:08:46.468Z"
     }
   },
   "leetcode": {
@@ -30,12 +30,12 @@
     "globalRank": 49235,
     "globalTotal": 897632,
     "contestsAttended": 32,
-    "profileRank": 67179,
+    "profileRank": 66060,
     "solved": {
       "easy": 273,
-      "medium": 500,
+      "medium": 501,
       "hard": 53,
-      "total": 826
+      "total": 827
     },
     "totals": {
       "easy": 983,
@@ -63,8 +63,8 @@
         "detail": "Earned 2026-04-20"
       }
     ],
-    "submissionsPastYear": 1799,
-    "activeDays": 310,
+    "submissionsPastYear": 1804,
+    "activeDays": 311,
     "maxStreak": 98,
     "ratingHistory": [
       {
@@ -302,7 +302,7 @@
     "topTopics": [
       {
         "name": "Array",
-        "count": 455
+        "count": 456
       },
       {
         "name": "String",
@@ -330,7 +330,7 @@
       },
       {
         "name": "Dynamic Programming",
-        "count": 79
+        "count": 80
       }
     ],
     "heatmap": [
@@ -2151,8 +2151,8 @@
       },
       {
         "date": "2026-12-31",
-        "count": 0,
-        "level": 0
+        "count": 5,
+        "level": 2
       }
     ],
     "source": "snapshot"
@@ -2162,20 +2162,20 @@
     "username": "somilraghu1",
     "url": "https://www.codechef.com/users/somilraghu1",
     "lastUpdated": "2026-12-31",
-    "rating": 1475,
+    "rating": 1462,
     "division": "Div 3",
-    "maxRating": 1502,
+    "maxRating": 1462,
     "stars": 2,
     "league": "Bronze",
-    "globalRank": 28646,
-    "countryRank": 27242,
-    "contests": 17,
+    "globalRank": 29365,
+    "countryRank": 27964,
+    "contests": 14,
     "totalSolved": 340,
     "latestContest": {
-      "name": "Starters 271(Rated)",
-      "rank": 1460,
-      "change": "-2",
-      "date": "2026-12-30"
+      "name": "Starters 267(Rated)",
+      "rank": 574,
+      "change": "+30",
+      "date": "2026-12-02"
     },
     "ratingHistory": [
       {
@@ -2275,27 +2275,6 @@
         "rank": 574,
         "delta": "+30",
         "rating": 1462
-      },
-      {
-        "contest": "Starters 269(Rated)",
-        "date": "2026-12-16",
-        "rank": 383,
-        "delta": "+40",
-        "rating": 1502
-      },
-      {
-        "contest": "Starters 270(Rated)",
-        "date": "2026-12-23",
-        "rank": 1166,
-        "delta": "-25",
-        "rating": 1477
-      },
-      {
-        "contest": "Starters 271(Rated)",
-        "date": "2026-12-30",
-        "rank": 1460,
-        "delta": "-2",
-        "rating": 1475
       }
     ],
     "starBands": [
@@ -4217,11 +4196,11 @@
     "difficultyBuckets": [
       {
         "bucket": "800",
-        "count": 160
+        "count": 159
       },
       {
         "bucket": "900",
-        "count": 27
+        "count": 28
       },
       {
         "bucket": "1000",
