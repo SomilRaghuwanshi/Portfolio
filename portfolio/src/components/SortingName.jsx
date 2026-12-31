@@ -82,7 +82,8 @@ export default function SortingName({ text = 'Raghuwanshi', isMotionDisabled = f
     };
   }, [chars.length, isMotionDisabled]);
 
-  // Run Selection Sort steps on first load, completing in under 1 second (~840ms)
+  // Run Selection Sort right as PageLoader lifts & Hero name fades in (~620ms),
+  // completing the visible sort in under 1 second (~820ms animation duration).
   useEffect(() => {
     if (isMotionDisabled) {
       setSettled(true);
@@ -93,8 +94,8 @@ export default function SortingName({ text = 'Raghuwanshi', isMotionDisabled = f
     setSettled(false);
 
     const swapCount = Math.max(1, steps.length - 1);
-    const initialDelay = 90;
-    const stepMs = Math.min(64, Math.floor(640 / swapCount));
+    const initialDelay = 620;
+    const stepMs = Math.min(68, Math.floor(660 / swapCount));
     const timers = [];
 
     for (let s = 1; s < steps.length; s++) {

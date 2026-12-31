@@ -82,34 +82,40 @@ async function fetchGitHubBrowserProfile(
   }
 }
 
-export async function fetchAllLiveStats({ forceRefresh = false } = {}) {
-  if (!forceRefresh) {
-    try {
-      const raw = localStorage.getItem(LIVE_STATS_CACHE_KEY);
-      if (raw) {
-        const cached = JSON.parse(raw);
-        const isFresh = cached && Date.now() - cached.timestamp < LIVE_STATS_CACHE_TTL_MS;
-        const matchesSnapshot = cached?.snapshotSyncedAt === LIVE_SNAPSHOT.syncedAt;
-        if (isFresh && matchesSnapshot && cached.data) {
-          return { ...cached.data, source: 'cached' };
-        }
+export function getCachedLiveStats() {
+  try {
+    const raw = localStorage.getItem(LIVE_STATS_CACHE_KEY);
+    if (raw) {
+      const cached = JSON.parse(raw);
+      const isFresh = cached && Date.now() - cached.timestamp < LIVE_STATS_CACHE_TTL_MS;
+      const matchesSnapshot = cached?.snapshotSyncedAt === LIVE_SNAPSHOT.syncedAt;
+      if (isFresh && matchesSnapshot && cached.data) {
+        return { ...cached.data, source: 'cached' };
       }
-    } catch {
-      // Ignore storage read errors
     }
+  } catch {
+    // Ignore storage read errors
+  }
+  return null;
+}
+
+export async function fetchAllLiveStats({ forceRefresh = false, skipLocalCache = true } = {}) {
+  if (!forceRefresh && !skipLocalCache) {
+    const cached = getCachedLiveStats();
+    if (cached) return cached;
   }
 
   let proxyPlatforms = null;
   let proxySyncedAt = null;
 
-  // 1. Try serverless proxy (/api/cp-proxy?platform=all) when hosted on Vercel
+  // 1. Try serverless proxy (/api/cp-proxy?platform=all) on Vercel & local Vite dev
   try {
     const proxyUrl = forceRefresh
       ? `/api/cp-proxy?platform=all&refresh=1&t=${Date.now()}`
       : '/api/cp-proxy?platform=all';
     const res = await fetch(proxyUrl, {
-      signal: AbortSignal.timeout(10000),
-      ...(forceRefresh ? { cache: 'no-store' } : {}),
+      signal: AbortSignal.timeout(12000),
+      cache: forceRefresh ? 'no-store' : 'no-cache',
     });
     const contentType = res.headers.get('content-type') || '';
     if (res.ok && contentType.includes('application/json')) {

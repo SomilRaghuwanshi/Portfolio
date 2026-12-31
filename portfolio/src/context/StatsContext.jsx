@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { LIVE_SNAPSHOT } from '../data/cpData';
-import { fetchAllLiveStats } from '../utils/liveStatsApi';
+import { fetchAllLiveStats, getCachedLiveStats } from '../utils/liveStatsApi';
 
 const StatsContext = createContext({
   leetcode: LIVE_SNAPSHOT.leetcode,
@@ -15,26 +15,25 @@ const StatsContext = createContext({
 });
 
 export function StatsProvider({ children }) {
-  const [state, setState] = useState({
-    leetcode: LIVE_SNAPSHOT.leetcode,
-    codechef: LIVE_SNAPSHOT.codechef,
-    codeforces: LIVE_SNAPSHOT.codeforces,
-    github: LIVE_SNAPSHOT.github,
-    syncedAt: LIVE_SNAPSHOT.syncedAt,
-    source: 'snapshot',
+  const [state, setState] = useState(() => {
+    const cached = getCachedLiveStats();
+    return {
+      leetcode: cached?.leetcode || LIVE_SNAPSHOT.leetcode,
+      codechef: cached?.codechef || LIVE_SNAPSHOT.codechef,
+      codeforces: cached?.codeforces || LIVE_SNAPSHOT.codeforces,
+      github: cached?.github || LIVE_SNAPSHOT.github,
+      syncedAt: cached?.syncedAt || LIVE_SNAPSHOT.syncedAt,
+      source: cached ? 'cached' : 'snapshot',
+    };
   });
-  const [loading, setLoading] = useState(true);
+  const [loading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
   const loadStats = useCallback(async (forceRefresh = false) => {
-    if (forceRefresh) {
-      setRefreshing(true);
-    } else {
-      setLoading(true);
-    }
+    setRefreshing(true);
 
     try {
-      const next = await fetchAllLiveStats({ forceRefresh });
+      const next = await fetchAllLiveStats({ forceRefresh, skipLocalCache: true });
       setState({
         leetcode: next.leetcode || LIVE_SNAPSHOT.leetcode,
         codechef: next.codechef || LIVE_SNAPSHOT.codechef,
@@ -44,7 +43,6 @@ export function StatsProvider({ children }) {
         source: next.source || 'snapshot',
       });
     } finally {
-      setLoading(false);
       setRefreshing(false);
     }
   }, []);
