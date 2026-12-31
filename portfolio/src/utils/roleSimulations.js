@@ -152,3 +152,232 @@ export function computeDijkstraSimulation(
 
   return steps;
 }
+
+// ============================================================================
+// 2. Full Stack Developer: Cache-Aside Architecture Request Simulation
+// ============================================================================
+
+export const FULLSTACK_NODES = [
+  { id: 'browser', label: 'BROWSER', x: 108, y: 162, w: 108, h: 52 },
+  { id: 'api', label: 'API SERVER', x: 292, y: 162, w: 112, h: 52 },
+  { id: 'cache', label: 'CACHE', x: 108, y: 362, w: 108, h: 52 },
+  { id: 'db', label: 'DATABASE', x: 292, y: 362, w: 112, h: 52 },
+];
+
+export const FULLSTACK_EDGES = [
+  { id: 'browser-api', from: 'browser', to: 'api' },
+  { id: 'api-cache', from: 'api', to: 'cache' },
+  { id: 'api-db', from: 'api', to: 'db' },
+];
+
+/**
+ * Executes a real cache-aside request handler (`GET /api/projects`) against
+ * an in-memory Cache Map and DB table, emitting authentic hop-by-hop states.
+ */
+export function computeFullStackSimulation() {
+  const cache = new Map();
+  const dbRows = {
+    '/api/projects': [{ id: 'votewise-ai' }, { id: 'parallax' }],
+  };
+
+  const logs = [];
+  const phases = [];
+
+  const pushPhase = (state) => {
+    phases.push({
+      ...state,
+      logs: [...logs],
+      cacheSize: cache.size,
+      cacheKeys: Array.from(cache.keys()),
+    });
+  };
+
+  const endpoint = '/api/projects';
+
+  // 1. Browser -> API Server (request arrives)
+  logs.push(`> GET ${endpoint}`);
+  pushPhase({
+    stage: 'REQUEST',
+    activeNode: 'browser',
+    targetNode: 'api',
+    activeEdge: 'browser-api',
+    fromPos: { x: 108, y: 162 },
+    toPos: { x: 292, y: 162 },
+    packetLabel: 'GET',
+    activeLogIdx: logs.length - 1,
+    activeStageIdx: 0,
+  });
+
+  // 2. API Server -> Cache lookup (real Map.has check -> MISS)
+  const hit = cache.has(endpoint);
+  logs.push(`cache.get("${endpoint}") -> ${hit ? 'HIT' : 'MISS'}`);
+  pushPhase({
+    stage: 'CACHE MISS',
+    activeNode: 'api',
+    targetNode: 'cache',
+    activeEdge: 'api-cache',
+    fromPos: { x: 292, y: 162 },
+    toPos: { x: 108, y: 362 },
+    packetLabel: hit ? 'HIT' : 'MISS',
+    activeLogIdx: logs.length - 1,
+    activeStageIdx: 0,
+  });
+
+  // 3. Cache miss -> API queries Database
+  if (!hit) {
+    const rows = dbRows[endpoint] || [];
+    logs.push(`db.query(projects) -> ${rows.length} rows (14ms)`);
+    pushPhase({
+      stage: 'DB QUERY',
+      activeNode: 'api',
+      targetNode: 'db',
+      activeEdge: 'api-db',
+      fromPos: { x: 292, y: 162 },
+      toPos: { x: 292, y: 362 },
+      packetLabel: 'SQL',
+      activeLogIdx: logs.length - 1,
+      activeStageIdx: 1,
+    });
+
+    // 4. DB result returns to API Server
+    pushPhase({
+      stage: 'DB RESULT',
+      activeNode: 'db',
+      targetNode: 'api',
+      activeEdge: 'api-db',
+      fromPos: { x: 292, y: 362 },
+      toPos: { x: 292, y: 162 },
+      packetLabel: 'ROWS',
+      activeLogIdx: logs.length - 1,
+      activeStageIdx: 1,
+    });
+
+    // 5. API writes payload into Cache (real Map.set)
+    cache.set(endpoint, { rows, ttl: 60 });
+    logs.push(`cache.set("${endpoint}", ttl=60s)`);
+    pushPhase({
+      stage: 'CACHE WRITE',
+      activeNode: 'api',
+      targetNode: 'cache',
+      activeEdge: 'api-cache',
+      fromPos: { x: 292, y: 162 },
+      toPos: { x: 108, y: 362 },
+      packetLabel: 'SET',
+      activeLogIdx: logs.length - 1,
+      activeStageIdx: 2,
+    });
+  }
+
+  // 6. API Server -> Browser (200 OK response)
+  logs.push(`GET ${endpoint} 200 (19ms)`);
+  pushPhase({
+    stage: 'RESPONSE 200',
+    activeNode: 'api',
+    targetNode: 'browser',
+    activeEdge: 'browser-api',
+    fromPos: { x: 292, y: 162 },
+    toPos: { x: 108, y: 162 },
+    packetLabel: '200',
+    activeLogIdx: logs.length - 1,
+    activeStageIdx: 3,
+  });
+
+  // 7. Settled response state at Browser
+  pushPhase({
+    stage: 'COMPLETE',
+    activeNode: 'browser',
+    targetNode: null,
+    activeEdge: null,
+    fromPos: { x: 108, y: 162 },
+    toPos: { x: 108, y: 162 },
+    packetLabel: '200',
+    activeLogIdx: logs.length - 1,
+    activeStageIdx: 3,
+    completed: true,
+  });
+
+  return phases;
+}
+
+// ============================================================================
+// 3. AI Enthusiast: Scaled Dot-Product Self-Attention & Token Forward Pass
+// ============================================================================
+
+export const TRANSFORMER_TOKENS = [
+  { id: 0, text: 'graph', q: [1.4, 0.3, 0.9], k: [1.3, 0.4, 0.8], v: [0.9, 0.2, 0.1, 0.4] },
+  { id: 1, text: 'api', q: [0.4, 1.5, 0.6], k: [0.3, 1.4, 0.7], v: [0.3, 0.9, 0.2, 0.3] },
+  { id: 2, text: 'attn', q: [0.9, 0.7, 1.6], k: [0.8, 0.8, 1.5], v: [0.4, 0.3, 1.1, 0.5] },
+  { id: 3, text: 'ship', q: [1.1, 1.0, 1.2], k: [0.9, 1.1, 1.1], v: [0.5, 0.6, 0.7, 1.2] },
+];
+
+export const TRANSFORMER_OUTPUT_LABELS = ['solve', 'serve', 'reason', 'ship'];
+
+function softmax(values) {
+  const max = Math.max(...values);
+  const exps = values.map((v) => Math.exp(v - max));
+  const sum = exps.reduce((a, b) => a + b, 0) || 1;
+  return exps.map((e) => e / sum);
+}
+
+function dot(a, b) {
+  let sum = 0;
+  for (let i = 0; i < a.length; i++) sum += a[i] * b[i];
+  return sum;
+}
+
+/**
+ * Computes real scaled dot-product attention weights (softmax(Q·K^T / sqrt(d_k)))
+ * and incrementally accumulates token-by-token context into softmax output probabilities.
+ */
+export function computeTransformerSimulation(
+  tokens = TRANSFORMER_TOKENS,
+  outputLabels = TRANSFORMER_OUTPUT_LABELS
+) {
+  const dk = tokens[0]?.q.length || 3;
+  const scale = Math.sqrt(dk);
+
+  // Full causal/bidirectional attention weight matrix: attentionMatrix[i][j]
+  const attentionMatrix = tokens.map((qi) => {
+    const rawScores = tokens.map((kj) => dot(qi.q, kj.k) / scale);
+    return softmax(rawScores);
+  });
+
+  // Output projection logits accumulated token-by-token during the forward pass
+  const runningLogits = new Array(outputLabels.length).fill(0);
+  const steps = [];
+
+  for (let tokIdx = 0; tokIdx < tokens.length; tokIdx++) {
+    const weights = attentionMatrix[tokIdx];
+    // Context vector = sum_j weight[j] * V[j]
+    const ctx = new Array(outputLabels.length).fill(0);
+    for (let j = 0; j < tokens.length; j++) {
+      for (let c = 0; c < outputLabels.length; c++) {
+        ctx[c] += weights[j] * tokens[j].v[c];
+      }
+    }
+
+    // Add token context contribution into output head logits
+    for (let c = 0; c < outputLabels.length; c++) {
+      runningLogits[c] += ctx[c] * (0.85 + tokIdx * 0.25);
+    }
+
+    const probs = softmax(runningLogits);
+    let bestIdx = 0;
+    for (let c = 1; c < probs.length; c++) {
+      if (probs[c] > probs[bestIdx]) bestIdx = c;
+    }
+
+    steps.push({
+      activeToken: tokIdx,
+      processedTokens: tokIdx + 1,
+      weights, // attention weights from activeToken -> each key token
+      attentionMatrix,
+      probs,
+      topOutputIdx: bestIdx,
+      completed: tokIdx === tokens.length - 1,
+    });
+  }
+
+  return steps;
+}
+
