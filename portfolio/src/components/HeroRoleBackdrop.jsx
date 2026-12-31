@@ -25,7 +25,9 @@ function easeInOutQuad(t) {
 }
 
 function drawStrokeProps(drawProgress, start = 0, end = 1) {
-  if (drawProgress >= 1) return {};
+  if (drawProgress >= 1) {
+    return { strokeDasharray: undefined, strokeDashoffset: undefined };
+  }
   const t = Math.max(0, Math.min(1, (drawProgress - start) / Math.max(0.01, end - start)));
   return {
     pathLength: 1,
@@ -69,7 +71,7 @@ function useSimulationClock({ isActive, paused, isStatic, reenterKey = 0, drawMs
 
     const tick = (now) => {
       if (!lastFrameRef.current) lastFrameRef.current = now;
-      const dt = Math.min(now - lastFrameRef.current, 64);
+      const dt = Math.max(0, Math.min(now - lastFrameRef.current, 500));
       lastFrameRef.current = now;
       elapsedRef.current = Math.min(totalMs, elapsedRef.current + dt);
 
