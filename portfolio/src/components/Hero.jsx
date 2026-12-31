@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { RefreshCw } from 'lucide-react';
+import { Pause, Play, RefreshCw } from 'lucide-react';
 import {
   motion,
   useInView,
@@ -14,6 +14,7 @@ import { SITE_CONTENT } from '../data/content';
 import { usePortfolioMotion } from '../context/MotionContext';
 import { usePortfolioStats } from '../context/StatsContext';
 import HeroParticleCanvas from './HeroParticleCanvas';
+import HeroRoleBackdrop from './HeroRoleBackdrop';
 import Display from './Display';
 import LeetCodeTierBadge from './LeetCodeTierBadge';
 import { useMagnetic } from '../utils/useInteractiveMotion';
@@ -102,7 +103,18 @@ export default function Hero({ onJumpToSection }) {
   const heroRef = useRef(null);
   const scrollProgressRef = useRef(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [isRolePaused, setIsRolePaused] = useState(false);
+  const [isHeroInView, setIsHeroInView] = useState(true);
+  const [isTabHidden, setIsTabHidden] = useState(() =>
+    typeof document !== 'undefined' ? document.hidden : false
+  );
+  const [hasRoleCycleStarted, setHasRoleCycleStarted] = useState(false);
+  const [activeRoleIndex, setActiveRoleIndex] = useState(null);
   const magneticExplore = useMagnetic(6);
+
+  const rolesCount = hero.roles?.length || 0;
+  const isRoleLoopRunning =
+    !isMotionDisabled && !isRolePaused && isHeroInView && !isTabHidden && rolesCount > 0;
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -110,6 +122,55 @@ export default function Hero({ onJumpToSection }) {
     window.addEventListener('resize', check);
     return () => window.removeEventListener('resize', check);
   }, []);
+
+  // Pause role loop & SVG animations when Hero is off-screen
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsHeroInView(entries[0]?.isIntersecting ?? true);
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Pause role loop & SVG animations when browser tab is hidden
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    const onVisibilityChange = () => setIsTabHidden(document.hidden);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, []);
+
+  // Reset cycle cleanly when reduced motion / Motion Off is enabled
+  useEffect(() => {
+    if (isMotionDisabled) {
+      setHasRoleCycleStarted(false);
+      setActiveRoleIndex(null);
+    }
+  }, [isMotionDisabled]);
+
+  // Start automatic role animation ~1 second after page load
+  useEffect(() => {
+    if (hasRoleCycleStarted || !isRoleLoopRunning) return undefined;
+    const startTimer = window.setTimeout(() => {
+      setHasRoleCycleStarted(true);
+      setActiveRoleIndex(0);
+    }, 1000);
+    return () => window.clearTimeout(startTimer);
+  }, [hasRoleCycleStarted, isRoleLoopRunning]);
+
+  // Hold each role for 2.4 seconds on a continuous loop
+  useEffect(() => {
+    if (!hasRoleCycleStarted || !isRoleLoopRunning) return undefined;
+    const cycleTimer = window.setInterval(() => {
+      setActiveRoleIndex((prev) => (prev === null ? 0 : (prev + 1) % rolesCount));
+    }, 2400);
+    return () => window.clearInterval(cycleTimer);
+  }, [hasRoleCycleStarted, isRoleLoopRunning, rolesCount]);
 
   // Layered scroll parallax across 150vh sticky hero
   const { scrollYProgress } = useScroll({
@@ -216,54 +277,108 @@ export default function Hero({ onJumpToSection }) {
 
         {/* Main Centered Editorial Stage */}
         <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-0 pb-2 text-center">
-          {/* 1. Portrait (back layer) + Dot Wave (middle layer) + Right-side Identity Stack */}
+          {/* 1. Role Backdrop (z-0) + Portrait (z-10) + Right-side Identity Stack (z-20) */}
           <div className="relative z-0 w-full flex flex-col items-center justify-center mb-4 lg:mb-0">
-            <HeroParticleCanvas
-              src={heroPortrait}
-              alt={hero.portraitAlt}
-              isMotionDisabled={isMotionDisabled}
-              scrollProgressRef={scrollProgressRef}
-              onResolved={handleResolved}
-              photoParallaxStyle={{
-                y: portraitY,
-                scale: portraitScale,
-                opacity: portraitOpacity,
-              }}
-              waveParallaxStyle={{
-                y: waveY,
-                x: waveX,
-              }}
+            <HeroRoleBackdrop
+              activeIndex={activeRoleIndex}
+              paused={!isRoleLoopRunning}
+              isStatic={isMotionDisabled}
             />
+
+            <div className="relative z-10 w-full flex justify-center">
+              <HeroParticleCanvas
+                src={heroPortrait}
+                alt={hero.portraitAlt}
+                isMotionDisabled={isMotionDisabled}
+                scrollProgressRef={scrollProgressRef}
+                onResolved={handleResolved}
+                photoParallaxStyle={{
+                  y: portraitY,
+                  scale: portraitScale,
+                  opacity: portraitOpacity,
+                }}
+                waveParallaxStyle={{
+                  y: waveY,
+                  x: waveX,
+                }}
+              />
+            </div>
 
             {/* 3 stacked right-aligned role items flanking the upper portrait on desktop, compactly centered on smaller screens */}
             {hero.roles && hero.roles.length > 0 && (
-              <motion.ul
-                aria-label="Core disciplines"
+              <motion.div
                 style={isMotionDisabled ? undefined : { y: eyebrowY, opacity: eyebrowOpacity }}
-                className="relative z-20 mt-2 mb-1 lg:my-0 flex flex-wrap justify-center gap-2 lg:absolute lg:right-0 lg:top-[30%] lg:-translate-y-1/2 lg:flex-col lg:items-end lg:text-right lg:gap-3.5 lg:pr-5 will-change-transform"
+                className="relative z-20 mt-2 mb-1 lg:my-0 flex flex-col items-center lg:items-end lg:absolute lg:right-0 lg:top-[30%] lg:-translate-y-1/2 lg:pr-5 will-change-transform"
               >
                 {/* Delicate vertical horizon spine linking the 3 disciplines on desktop */}
                 <span
                   aria-hidden="true"
-                  className="hidden lg:block absolute right-0 top-2 bottom-2 w-[1px] bg-gradient-to-b from-transparent via-[#F25943]/40 to-transparent"
+                  className="hidden lg:block absolute right-0 top-2 bottom-9 w-[1px] bg-gradient-to-b from-transparent via-[#F25943]/40 to-transparent"
                 />
 
-                {hero.roles.map((role, idx) => (
-                  <motion.li
-                    key={role}
-                    {...enterUp(0.58 + idx * 0.14)}
-                    className="group relative flex items-center gap-2 lg:flex-row-reverse rounded-full px-2.5 py-1 lg:px-4 lg:py-2 border border-white/[0.04] lg:border-transparent bg-white/[0.02] lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none hover:border-[#F25943]/25 hover:bg-[#F25943]/[0.06] lg:hover:-translate-x-1.5 transition-all duration-300"
+                <ul
+                  aria-label="Core disciplines"
+                  className="flex flex-wrap justify-center gap-2 lg:flex-col lg:items-end lg:text-right lg:gap-3.5"
+                >
+                  {hero.roles.map((role, idx) => {
+                    const isCycling = !isMotionDisabled && activeRoleIndex !== null;
+                    const isActive = isCycling && activeRoleIndex === idx;
+                    const isDimmed = isCycling && activeRoleIndex !== idx;
+
+                    return (
+                      <motion.li
+                        key={role}
+                        {...enterUp(0.58 + idx * 0.14)}
+                        className="list-none"
+                      >
+                        <div
+                          style={{ opacity: isDimmed ? 0.35 : 1 }}
+                          className={`group relative flex items-center gap-2 lg:flex-row-reverse rounded-full px-2.5 py-1 lg:px-4 lg:py-2 border border-white/[0.04] lg:border-transparent bg-white/[0.02] lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none transition-all duration-500 ${
+                            isActive ? 'lg:-translate-x-1' : ''
+                          }`}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`w-1.5 h-1.5 rounded-full flex-shrink-0 transition-all duration-500 ${
+                              isActive
+                                ? 'bg-[#FF6B4A] scale-125 shadow-[0_0_16px_rgba(242,89,67,0.95)]'
+                                : isDimmed
+                                  ? 'bg-[#F25943]/60 scale-90 shadow-none'
+                                  : 'bg-[#F25943] shadow-[0_0_12px_rgba(242,89,67,0.7)]'
+                            }`}
+                          />
+                          <span
+                            className={`font-heading text-[11px] sm:text-sm lg:text-lg xl:text-[1.3rem] font-medium tracking-[-0.01em] whitespace-nowrap bg-clip-text text-transparent transition-all duration-500 ${
+                              isActive
+                                ? 'bg-gradient-to-r from-[#FF9F7A] via-[#FF684B] to-[#F25943] drop-shadow-[0_0_22px_rgba(242,89,67,0.42)]'
+                                : 'bg-gradient-to-r from-[#FF7D54] via-[#F25943] to-[#E8423F] drop-shadow-[0_0_18px_rgba(242,89,67,0.18)]'
+                            }`}
+                          >
+                            {role}
+                          </span>
+                        </div>
+                      </motion.li>
+                    );
+                  })}
+                </ul>
+
+                {!isMotionDisabled && (
+                  <button
+                    type="button"
+                    onClick={() => setIsRolePaused((p) => !p)}
+                    aria-label={isRolePaused ? 'Play role animation' : 'Pause role animation'}
+                    aria-pressed={isRolePaused}
+                    className="mt-2 lg:mt-2.5 lg:mr-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/[0.06] bg-white/[0.015] hover:border-coral/35 text-[10px] font-mono uppercase tracking-[0.1em] text-muted/80 hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="w-1.5 h-1.5 rounded-full bg-[#F25943] shadow-[0_0_12px_rgba(242,89,67,0.7)] flex-shrink-0 transition-transform duration-300 group-hover:scale-125"
-                    />
-                    <span className="font-heading text-[11px] sm:text-sm lg:text-lg xl:text-[1.3rem] font-medium tracking-[-0.01em] whitespace-nowrap bg-gradient-to-r from-[#FF7D54] via-[#F25943] to-[#E8423F] bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(242,89,67,0.18)]">
-                      {role}
-                    </span>
-                  </motion.li>
-                ))}
-              </motion.ul>
+                    {isRolePaused ? (
+                      <Play className="w-2.5 h-2.5" aria-hidden="true" />
+                    ) : (
+                      <Pause className="w-2.5 h-2.5" aria-hidden="true" />
+                    )}
+                    <span>{isRolePaused ? 'Play' : 'Pause'}</span>
+                  </button>
+                )}
+              </motion.div>
             )}
           </div>
 
@@ -280,17 +395,17 @@ export default function Hero({ onJumpToSection }) {
             </motion.p>
           </motion.div>
 
-          {/* 3. Name (front layer, scaled -20% smaller, wraps cleanly on narrow mobile) */}
+          {/* 3. Name (front layer, scaled cleanly so first name never clips on narrow mobile/tablet) */}
           <motion.div
             style={isMotionDisabled ? undefined : { y: nameY, opacity: nameOpacity }}
-            className="relative z-20 mt-1 sm:mt-1.5 will-change-transform"
+            className="relative z-20 mt-1 sm:mt-1.5 max-w-full px-1 will-change-transform"
           >
             <motion.h1
               {...enterUp(0.55)}
-              className="font-normal text-ink tracking-[0.005em] leading-[0.94] text-[clamp(2.65rem,7.6vw,7.35rem)] sm:whitespace-nowrap [font-synthesis:none]"
+              className="font-normal text-ink tracking-[0.005em] leading-[1.02] text-[clamp(2.2rem,7.2vw,7.35rem)] md:whitespace-nowrap [font-synthesis:none]"
             >
-              <Display className="block sm:inline">{hero.firstName}</Display>{' '}
-              <em className="block sm:inline font-serif italic font-normal">{hero.lastName}</em>
+              <Display className="block md:inline">{hero.firstName}</Display>{' '}
+              <em className="block md:inline font-serif italic font-normal">{hero.lastName}</em>
             </motion.h1>
           </motion.div>
 

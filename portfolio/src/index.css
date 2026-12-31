@@ -257,11 +257,155 @@
 
 @media (prefers-reduced-motion: reduce) {
   .btn-sheen::after,
-  .hero-ambient-grid {
-    animation: none;
-    transition: none;
+  .hero-ambient-grid,
+  .role-svg-animate,
+  .role-svg-animate * {
+    animation: none !important;
+    transition: none !important;
   }
 }
+
+/* Hero role illustration animations (1px coral strokes, calm low-opacity telemetry) */
+@keyframes roleDrawLine {
+  0% {
+    stroke-dashoffset: var(--dash-len, 240);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--edge-opacity, 0.3);
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: var(--edge-opacity, 0.3);
+  }
+}
+
+@keyframes roleBfsNode {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.95);
+  }
+  28%,
+  65% {
+    opacity: 0.45;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes roleBfsRing {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  30% {
+    opacity: 0.42;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+@keyframes roleWireframeTrace {
+  0% {
+    stroke-dashoffset: var(--dash-len, 420);
+    opacity: 0.12;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: var(--wire-opacity, 0.34);
+  }
+}
+
+@keyframes roleNeuralPulse {
+  0% {
+    stroke-dashoffset: 180;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.42;
+  }
+  100% {
+    stroke-dashoffset: -180;
+    opacity: 0;
+  }
+}
+
+@keyframes roleNeuralLayer {
+  0%,
+  100% {
+    opacity: 0.24;
+  }
+  45% {
+    opacity: 0.45;
+  }
+}
+
+.role-draw-edge {
+  stroke-dasharray: var(--dash-len, 240);
+  stroke-dashoffset: var(--dash-len, 240);
+  animation: roleDrawLine 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+.role-bfs-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.22;
+  animation: roleBfsNode 1.45s ease-in-out forwards;
+  animation-delay: var(--delay, 650ms);
+}
+
+.role-bfs-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: roleBfsRing 1.15s ease-out forwards;
+  animation-delay: var(--delay, 650ms);
+}
+
+.role-wire-trace {
+  stroke-dasharray: var(--dash-len, 420);
+  stroke-dashoffset: var(--dash-len, 420);
+  animation: roleWireframeTrace 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+.role-neural-pulse {
+  stroke-dasharray: 38 142;
+  stroke-dashoffset: 180;
+  animation: roleNeuralPulse 1.3s ease-in-out infinite;
+  animation-delay: var(--delay, 0ms);
+}
+
+.role-neural-node {
+  opacity: 0.25;
+  animation: roleNeuralLayer 1.3s ease-in-out infinite;
+  animation-delay: var(--delay, 0ms);
+}
+
+.role-anim-paused *,
+.role-anim-paused .role-draw-edge,
+.role-anim-paused .role-bfs-node,
+.role-anim-paused .role-bfs-ring,
+.role-anim-paused .role-wire-trace,
+.role-anim-paused .role-neural-pulse,
+.role-anim-paused .role-neural-node {
+  animation-play-state: paused !important;
+}
+
+.role-anim-static .role-draw-edge,
+.role-anim-static .role-bfs-node {
+  animation: none !important;
+  stroke-dashoffset: 0 !important;
+  opacity: 0.3 !important;
+}
+
 /* Coding section: keep the portrait sharp behind the glass cards */
 #coding .glass-card {
   backdrop-filter: none;

@@ -10,7 +10,7 @@ export default function Display({ children, as: Tag = 'span', className = '' }) 
 
   return (
     <Tag
-      className={`font-normal tracking-[0.005em] leading-[0.95] ${className}`}
+      className={`font-normal tracking-[0.005em] leading-[1.02] px-[0.04em] ${className}`}
       style={{
         fontFamily: 'var(--font-display)',
         fontWeight: 400,
