@@ -40,7 +40,7 @@ function ProjectCard({ project, repoMeta, reverse = false }) {
         } ${reverse ? 'lg:order-2' : 'lg:order-1'}`}
       >
         {project.featured && (
-          <span className="absolute top-4 left-4 z-10 font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 bg-coral text-white rounded-sm shadow-sm">
+          <span className="absolute top-4 left-4 z-10 font-ui font-semibold text-[10px] uppercase tracking-[0.06em] px-2.5 py-1 bg-coral text-white rounded-sm shadow-sm">
             Featured
           </span>
         )}
@@ -53,7 +53,7 @@ function ProjectCard({ project, repoMeta, reverse = false }) {
             className="w-full h-full"
           />
         ) : (
-          <span className="font-mono text-[11px] tracking-[0.18em] text-muted uppercase text-center px-6">
+          <span className="font-ui font-semibold text-[11px] tracking-[0.06em] text-muted uppercase text-center px-6">
             {project.thumbnailLabel}
           </span>
         )}
@@ -68,7 +68,7 @@ function ProjectCard({ project, repoMeta, reverse = false }) {
         <div>
           <div className="flex items-start justify-between gap-2 mb-2.5">
             <h3
-              className={`font-heading font-semibold text-ink ${
+              className={`font-heading font-bold text-ink ${
                 project.featured ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'
               }`}
             >
@@ -152,13 +152,13 @@ function GitHubProfileBanner({ github }) {
       <div className="px-4 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-2 bg-[#0D1117]/80 border-b border-white/[0.05]">
         <div className="flex items-center gap-2.5 min-w-0">
           <Github className="w-4 h-4 text-coral flex-shrink-0" aria-hidden="true" />
-          <span className="font-mono text-xs uppercase tracking-[0.1em] lg:tracking-[0.12em] text-ink break-words lg:truncate">
+          <span className="font-ui font-semibold text-xs tracking-[0.02em] text-ink break-words lg:truncate">
             GitHub Profile · @{username}
           </span>
         </div>
         <div className="flex items-center gap-4 flex-shrink-0">
           {github && (
-            <span className="hidden sm:inline-block font-mono text-[11px] text-muted">
+            <span className="hidden sm:inline-block font-ui tabular-nums text-[11px] text-muted">
               {github.publicRepos} repos · {github.totalStars} stars · {github.followers} followers
             </span>
           )}
@@ -167,7 +167,7 @@ function GitHubProfileBanner({ github }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Open Somil Raghuwanshi GitHub profile"
-            className="inline-flex items-center gap-1 min-h-[44px] lg:min-h-0 px-2 py-2 lg:p-0 font-mono text-xs lg:text-[11px] uppercase tracking-[0.08em] text-muted hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+            className="inline-flex items-center gap-1 min-h-[44px] lg:min-h-0 px-2 py-2 lg:p-0 font-ui font-semibold text-xs lg:text-[11px] uppercase tracking-[0.06em] text-muted hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
           >
             <span>View Profile</span>
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5" />
@@ -197,8 +197,8 @@ function GitHubProfileBanner({ github }) {
           {/* Right Popular Repositories Grid */}
           <div className="flex-1 w-full min-w-0">
             <div className="flex items-center justify-between gap-2 mb-3">
-              <h3 className="text-base lg:text-[15px] font-normal text-[#f0f6fc]">Popular repositories</h3>
-              <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8b949e]">
+              <h3 className="font-heading text-base lg:text-[15px] font-bold text-[#f0f6fc]">Popular repositories</h3>
+              <span className="font-ui font-semibold text-[10px] uppercase tracking-[0.06em] text-[#8b949e]">
                 {github?.source === 'live' ? 'Live GitHub' : 'Auto-synced'}
               </span>
             </div>

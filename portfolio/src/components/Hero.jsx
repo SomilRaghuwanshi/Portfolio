@@ -54,13 +54,13 @@ function StripStat({ value, suffix = '', label, badge = null }) {
   return (
     <div ref={ref} className="px-5 sm:px-8 py-5 sm:py-6 flex flex-col justify-between">
       <div className="flex items-center gap-2.5 flex-wrap">
-        <div className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] leading-none text-ink tabular-nums">
+        <div className="font-heading font-bold text-3xl sm:text-4xl lg:text-[2.65rem] leading-none text-ink tabular-nums">
           {count.toLocaleString('en-US')}
           {suffix && <span className="text-coral">{suffix}</span>}
         </div>
         {badge}
       </div>
-      <p className="text-base lg:text-xs text-muted mt-2 leading-snug max-w-[26ch]">
+      <p className="font-ui text-base lg:text-xs text-muted mt-2 leading-snug max-w-[26ch]">
         {label}
       </p>
     </div>
@@ -383,7 +383,7 @@ export default function Hero({ onJumpToSection }) {
           >
             <motion.p
               {...enterUp(0.35)}
-              className="font-mono text-xs sm:text-sm lg:text-[11px] tracking-[0.12em] sm:tracking-[0.22em] uppercase text-muted"
+              className="font-ui font-semibold text-xs sm:text-sm lg:text-[11px] tracking-[0.06em] uppercase text-muted"
             >
               {hero.eyebrow}
             </motion.p>
@@ -464,7 +464,7 @@ export default function Hero({ onJumpToSection }) {
           >
             <motion.p
               {...enterUp(1.12)}
-              className="font-mono text-xs lg:text-[10px] tracking-[0.14em] sm:tracking-[0.22em] uppercase text-muted"
+              className="font-ui font-medium text-xs lg:text-xs tracking-[0.02em] text-muted"
             >
               {hero.caption}
             </motion.p>
@@ -495,7 +495,7 @@ export default function Hero({ onJumpToSection }) {
                 {hero.statsClosing.map((line) => (
                   <span
                     key={line}
-                    className="font-mono text-xs tracking-[0.12em] uppercase text-muted leading-relaxed"
+                    className="font-ui font-semibold text-xs tracking-[0.06em] uppercase text-muted leading-relaxed"
                   >
                     {line}
                   </span>
@@ -505,7 +505,7 @@ export default function Hero({ onJumpToSection }) {
                 type="button"
                 onClick={refreshAll}
                 disabled={refreshing}
-                className="inline-flex items-center gap-1.5 self-start min-h-[44px] lg:min-h-0 py-2 lg:py-0 font-mono text-xs lg:text-[10px] uppercase tracking-[0.1em] text-muted hover:text-coral transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+                className="inline-flex items-center gap-1.5 self-start min-h-[44px] lg:min-h-0 py-2 lg:py-0 font-ui font-medium text-xs lg:text-[11px] tracking-[0.02em] text-muted hover:text-coral transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
               >
                 <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
                 <span>{refreshing ? 'Syncing stats...' : 'Refresh live stats'}</span>

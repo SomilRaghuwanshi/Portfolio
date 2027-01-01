@@ -26,8 +26,8 @@ function ProcessStepCard({ step, idx, isMotionDisabled }) {
         className="glass-card rounded-[20px] p-6 h-full flex flex-col justify-between gap-4"
       >
         <div>
-          <span className="font-mono text-xs text-coral block mb-3">{step.num}</span>
-          <h3 className="font-heading text-lg font-semibold text-ink mb-2">
+          <span className="font-ui font-semibold text-xs text-coral block mb-3 tabular-nums">{step.num}</span>
+          <h3 className="font-heading text-lg font-bold text-ink mb-2">
             {step.title}
           </h3>
           <p className="text-base lg:text-sm text-muted leading-relaxed">
@@ -66,7 +66,7 @@ export default function ProcessTabs() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setActiveId(tab.id)}
-                className={`relative min-h-[44px] lg:min-h-0 px-4 py-2.5 lg:py-2 text-sm font-mono rounded-[14px] border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
+                className={`relative min-h-[44px] lg:min-h-0 px-4 py-2.5 lg:py-2 text-sm font-ui font-medium rounded-[14px] border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
                   active
                     ? 'text-white border-coral/80 shadow-[0_0_24px_-6px_rgba(232,66,63,0.3)]'
                     : 'bg-white/[0.025] border-white/[0.06] text-muted hover:text-ink hover:border-white/[0.12] hover:shadow-[0_0_24px_-6px_rgba(56,189,248,0.12)]'

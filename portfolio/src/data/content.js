@@ -9,7 +9,7 @@ import parallaxPreview from '../assets/projects/parallax-preview.jpg';
 export const SITE_CONTENT = {
   brand: {
     name: 'Somil Raghuwanshi',
-    tagline: 'BUILT WITH INTENT. ALWAYS EVOLVING.',
+    tagline: 'Built with intent. Always evolving.',
     location: 'INDORE, INDIA',
     copyright: '© 2026 Somil Raghuwanshi',
   },
@@ -35,7 +35,7 @@ export const SITE_CONTENT = {
     tagline: 'I build full-stack products and solve hard problems, one contest at a time.',
     primaryCta: { label: 'Explore my work', targetSection: 'work', targetAccordion: 'projects' },
     secondaryCta: { label: 'Start a conversation', targetSection: 'closing', targetAccordion: 'contact' },
-    caption: 'CODING & COMPETING SINCE 2025', // [CONFIRM year]
+    caption: 'Coding & competing since 2025', // [CONFIRM year]
     portraitAlt: 'Portrait of Somil Raghuwanshi',
     stats: [
       { value: 1832, suffix: '', label: 'LeetCode contest rating (Top 7.21%)' },

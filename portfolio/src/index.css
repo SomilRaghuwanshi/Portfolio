@@ -13,16 +13,29 @@
 :root {
   --font-display: 'Cravelo', 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
   --font-serif-fallback: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-code: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     background-color: #050816;
     color: #F2F2F2;
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: var(--font-ui);
     overflow-x: clip;
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.12) #050816;
+  }
+
+  button,
+  [role="tab"] {
+    font-family: var(--font-ui);
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-code);
   }
 
   body {
@@ -417,4 +430,13 @@
 [data-chart-reveal="pending"] .recharts-area,
 [data-chart-reveal="pending"] .recharts-reference-dot {
   opacity: 0 !important;
+}
+
+/* Recharts axes, ticks, tooltips & labels consistently use Plus Jakarta Sans + tabular numerals */
+.recharts-wrapper,
+.recharts-text,
+.recharts-cartesian-axis-tick-value,
+.recharts-label {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
 }

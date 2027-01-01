@@ -33,7 +33,7 @@ export default function SectionTitle({
     <header className="mb-8 lg:mb-12">
       <motion.p
         {...lineProps(0)}
-        className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.16em] text-muted mb-3"
+        className="font-ui font-semibold text-xs lg:text-[11px] uppercase tracking-[0.06em] text-muted mb-3"
       >
         {eyebrow}
       </motion.p>

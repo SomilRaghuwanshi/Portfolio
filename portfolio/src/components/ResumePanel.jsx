@@ -76,7 +76,7 @@ export default function ResumePanel() {
           </a>
         </div>
 
-        <p className="font-mono text-base lg:text-xs text-muted">Last updated: {lastUpdated}</p>
+        <p className="font-ui tabular-nums text-base lg:text-xs text-muted">Last updated: {lastUpdated}</p>
       </div>
     </div>
   );

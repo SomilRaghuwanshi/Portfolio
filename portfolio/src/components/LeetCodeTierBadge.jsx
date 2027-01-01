@@ -54,7 +54,7 @@ export default function LeetCodeTierBadge({ rating, topPercent, size = 'sm', cla
   return (
     <span
       title={`LeetCode ${tier} Badge`}
-      className={`inline-flex items-center rounded-full border font-mono uppercase tracking-[0.08em] leading-none align-middle select-none ${colorClasses} ${sizeClasses} ${className}`}
+      className={`inline-flex items-center rounded-full border font-ui font-semibold uppercase tracking-[0.06em] tabular-nums leading-none align-middle select-none ${colorClasses} ${sizeClasses} ${className}`}
     >
       <KnightEmblem className={size === 'xs' ? 'w-2.5 h-2.5' : 'w-3 h-3'} />
       <span>{tier}</span>

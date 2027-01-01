@@ -108,7 +108,7 @@ export default function ContactPanel() {
                   aria-hidden="true"
                 />
                 <div className="min-w-0">
-                  <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+                  <div className="font-ui font-semibold text-[11px] uppercase tracking-[0.06em] text-muted">
                     {ch.label}
                   </div>
                   <div className="text-base lg:text-sm text-ink truncate">{ch.value}</div>

@@ -9,18 +9,18 @@ export default function Footer({ onNavigate }) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 lg:pb-8">
           <div className="flex items-center gap-3">
             <AsteriskLogo className="w-12 h-12 sm:w-14 sm:h-14 lg:w-55 lg:h-55 flex-shrink-0" />
-            <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-ink">
+            <span className="font-ui text-xs tracking-[0.02em] font-medium text-ink">
               {SITE_CONTENT.brand.tagline}
             </span>
           </div>
           <div className="flex items-center flex-wrap gap-4 sm:gap-6">
-            <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-muted">
+            <span className="font-ui font-semibold text-[11px] tracking-[0.06em] uppercase text-muted">
               {SITE_CONTENT.brand.location}
             </span>
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-2 py-2 lg:px-0 lg:py-1 font-mono text-xs lg:text-[11px] uppercase tracking-[0.12em] text-muted hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
+              className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-2 py-2 lg:px-0 lg:py-1 font-ui font-semibold text-xs lg:text-[11px] uppercase tracking-[0.06em] text-muted hover:text-coral transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm"
             >
               <span>Back to top</span>
               <ArrowUp className="w-3.5 h-3.5" />

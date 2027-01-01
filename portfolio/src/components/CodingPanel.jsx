@@ -213,7 +213,7 @@ function RatingTooltip({ active, payload }) {
     <div className="bg-[#0A0A0A] border border-[#222222] px-3.5 py-2.5 rounded-sm text-xs shadow-lg">
       <div className="font-heading font-medium text-ink mb-1">{pt.contest}</div>
       <div className="font-mono text-muted text-[11px] mb-1.5">{pt.date}</div>
-      <div className="flex items-center justify-between gap-4 font-mono">
+      <div className="flex items-center justify-between gap-4 font-ui tabular-nums">
         <span className="text-muted">Rank #{pt.rank}</span>
         <span className={isNeg ? 'text-coral' : 'text-emerald-400'}>{pt.delta}</span>
         <span className="text-ink font-semibold">{pt.rating}</span>
@@ -283,17 +283,17 @@ function TopicBars({ topics, note }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h4 className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
+        <h4 className="font-ui font-semibold text-xs uppercase tracking-[0.06em] text-muted">
           Top 8 Topics / Tags
         </h4>
-        <span className="font-mono text-[10px] text-muted uppercase">{note}</span>
+        <span className="font-ui font-semibold text-[10px] tracking-[0.06em] text-muted uppercase">{note}</span>
       </div>
       <div className="space-y-2.5">
         {topics.map((t) => (
           <div key={t.name} className="space-y-1">
             <div className="flex justify-between text-xs">
               <span className="text-ink">{t.name}</span>
-              <span className="font-mono text-muted">{t.count}</span>
+              <span className="font-ui tabular-nums text-muted">{t.count}</span>
             </div>
             <div className="w-full h-1.5 bg-[#151515] rounded-full overflow-hidden">
               <div
@@ -377,7 +377,7 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div className="min-w-0">
             <div className="flex items-center flex-wrap gap-2">
-              <h3 className="font-heading text-lg font-semibold text-ink">
+              <h3 className="font-heading text-lg font-bold text-ink">
                 {data.platform} Rating Progression
               </h3>
               {platformKey === 'leetcode' && (
@@ -532,7 +532,7 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
       {/* 2. PROBLEMS SOLVED BREAKDOWN & 3. TOPIC STRENGTH */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="glass-card rounded-[20px] p-4 sm:p-5 lg:p-6">
-          <h4 className="font-mono text-xs uppercase tracking-[0.12em] text-muted mb-4">
+          <h4 className="font-ui font-semibold text-xs uppercase tracking-[0.06em] text-muted mb-4">
             Problems Solved Breakdown
           </h4>
 
@@ -568,33 +568,33 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
                   </PieChart>
                 </ResponsiveContainer>
               </div>
-              <div className="space-y-3 text-base lg:text-xs">
+              <div className="space-y-3 text-base lg:text-xs tabular-nums">
                 <div className="flex justify-between">
                   <span className="text-muted">Easy</span>
-                  <span className="font-mono text-ink">
+                  <span className="font-ui text-ink">
                     {leetcode.solved.easy.toLocaleString('en-US')} / {leetcode.totals.easy.toLocaleString('en-US')}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted">Medium</span>
-                  <span className="font-mono text-ink">
+                  <span className="font-ui text-ink">
                     {leetcode.solved.medium.toLocaleString('en-US')} / {leetcode.totals.medium.toLocaleString('en-US')}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-coral">Hard</span>
-                  <span className="font-mono text-ink">
+                  <span className="font-ui text-ink">
                     {leetcode.solved.hard.toLocaleString('en-US')} / {leetcode.totals.hard.toLocaleString('en-US')}
                   </span>
                 </div>
                 <div className="pt-2 border-t border-hairline flex justify-between">
                   <span className="text-ink font-medium">Total Solved</span>
-                  <span className="font-mono text-ink font-semibold">
+                  <span className="font-ui text-ink font-semibold">
                     {leetcode.solved.total.toLocaleString('en-US')} / {leetcode.totals.all.toLocaleString('en-US')}
                   </span>
                 </div>
                 {Number(leetcode.attempting) > 0 && (
-                  <div className="font-mono text-[11px] text-muted">
+                  <div className="font-ui text-[11px] text-muted">
                     {leetcode.attempting} attempting
                   </div>
                 )}
@@ -605,23 +605,23 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
           {platformKey === 'codechef' && (
             <div className="space-y-4">
               <div className="bg-canvas border border-hairline rounded-sm p-5">
-                <div className="font-heading text-4xl font-bold text-ink">
+                <div className="font-heading text-4xl font-bold text-ink tabular-nums">
                   {(codechef.totalSolved ?? 0).toLocaleString('en-US')}
                 </div>
                 <div className="text-xs text-muted mt-1">
                   Total problems solved on CodeChef ({codechef.division} · {codechef.league})
                 </div>
               </div>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-base lg:text-xs">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-base lg:text-xs tabular-nums">
                 <div className="bg-canvas border border-hairline rounded-sm p-3">
                   <div className="text-muted">Global Rank</div>
-                  <div className="font-mono text-ink mt-1">
+                  <div className="font-ui text-ink mt-1">
                     #{(codechef.globalRank ?? 0).toLocaleString('en-US')}
                   </div>
                 </div>
                 <div className="bg-canvas border border-hairline rounded-sm p-3">
                   <div className="text-muted">Country Rank</div>
-                  <div className="font-mono text-ink mt-1">
+                  <div className="font-ui text-ink mt-1">
                     #{(codechef.countryRank ?? 0).toLocaleString('en-US')}
                   </div>
                 </div>
@@ -651,7 +651,7 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
                 </div>
               ) : (
                 <div className="bg-canvas border border-hairline rounded-sm p-5 text-xs text-muted leading-relaxed">
-                  Difficulty buckets populate automatically when live Codeforces <code className="text-ink">user.status</code> loads. Current fallback rank: <span className="text-ink">{cfData.rank} ({cfData.rating})</span>.
+                  Difficulty buckets populate automatically when live Codeforces <code className="font-code text-ink">user.status</code> loads. Current fallback rank: <span className="text-ink">{cfData.rank} ({cfData.rating})</span>.
                 </div>
               )}
             </div>
@@ -681,14 +681,14 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
       {/* 5. CONTEST HISTORY TABLE */}
       <div className="glass-card rounded-[20px] p-4 sm:p-5 lg:p-6">
         <div className="flex items-center justify-between gap-3 mb-4">
-          <h4 className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
+          <h4 className="font-ui font-semibold text-xs uppercase tracking-[0.06em] text-muted tabular-nums">
             Contest History ({data.ratingHistory.length})
           </h4>
           {data.ratingHistory.length > 10 && (
             <button
               type="button"
               onClick={() => setShowAllContests((p) => !p)}
-              className="inline-flex items-center min-h-[44px] lg:min-h-0 px-2 font-mono text-xs text-coral hover:underline"
+              className="inline-flex items-center min-h-[44px] lg:min-h-0 px-2 font-ui font-medium text-xs text-coral hover:underline"
             >
               {showAllContests ? 'Show last 10' : 'Show all'}
             </button>
@@ -702,7 +702,7 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
             return (
               <div key={`m-${row.contest}-${idx}`} className="border-b border-hairline/60 pb-3 last:border-none last:pb-0 space-y-1">
                 <div className="text-base text-ink font-medium">{row.contest}</div>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-mono">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-ui tabular-nums">
                   <span className="text-muted">{row.date} · #{row.rank}</span>
                   <div className="flex items-center gap-3">
                     <span className={isNeg ? 'text-coral' : 'text-emerald-400'}>{row.delta}</span>
@@ -717,7 +717,7 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse text-base lg:text-sm min-w-[540px]">
             <thead>
-              <tr className="border-b border-hairline font-mono text-[11px] uppercase text-muted">
+              <tr className="border-b border-hairline font-ui font-semibold text-[11px] uppercase tracking-[0.06em] text-muted">
                 <th className="py-2.5 pr-4">Contest</th>
                 <th className="py-2.5 pr-4">Date</th>
                 <th className="py-2.5 pr-4">Rank</th>
@@ -731,12 +731,12 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
                 return (
                   <tr key={`${row.contest}-${idx}`} className="border-b border-hairline/60 last:border-none">
                     <td className="py-2.5 pr-4 text-ink font-medium">{row.contest}</td>
-                    <td className="py-2.5 pr-4 font-mono text-muted">{row.date}</td>
-                    <td className="py-2.5 pr-4 font-mono text-muted">#{row.rank}</td>
-                    <td className={`py-2.5 pr-4 font-mono ${isNeg ? 'text-coral' : 'text-emerald-400'}`}>
+                    <td className="py-2.5 pr-4 font-ui tabular-nums text-muted">{row.date}</td>
+                    <td className="py-2.5 pr-4 font-ui tabular-nums text-muted">#{row.rank}</td>
+                    <td className={`py-2.5 pr-4 font-ui tabular-nums ${isNeg ? 'text-coral' : 'text-emerald-400'}`}>
                       {row.delta}
                     </td>
-                    <td className="py-2.5 font-mono text-ink">{row.rating}</td>
+                    <td className="py-2.5 font-ui tabular-nums text-ink">{row.rating}</td>
                   </tr>
                 );
               })}
@@ -749,14 +749,14 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
         {data.badges.map((badge) => (
           <div key={badge.name} className="glass-card rounded-[18px] p-4">
-            <div className="font-heading text-base lg:text-sm font-semibold text-ink">{badge.name}</div>
+            <div className="font-heading text-base lg:text-sm font-bold text-ink">{badge.name}</div>
             <div className="text-base lg:text-xs text-muted mt-1">{badge.detail}</div>
           </div>
         ))}
       </div>
 
       {platformKey === 'leetcode' && (
-        <div className="glass-card rounded-[18px] px-4 py-3 flex flex-wrap gap-x-8 gap-y-2 text-base lg:text-xs font-mono text-muted">
+        <div className="glass-card rounded-[18px] px-4 py-3 flex flex-wrap gap-x-8 gap-y-2 text-base lg:text-xs font-ui tabular-nums text-muted">
           <span>
             Global Rank:{' '}
             <strong className="text-ink">
@@ -822,7 +822,7 @@ function SummaryMetricCard({ card, reduced, onSelect }) {
         <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/[0.06] mb-4">
           <div className="flex items-center gap-2">
             <PlatformLogo platform={card.platform} />
-            <h3 className="font-heading text-lg font-semibold text-ink">{card.platform}</h3>
+            <h3 className="font-heading text-lg font-bold text-ink">{card.platform}</h3>
           </div>
           {card.url && (
             <a
@@ -853,11 +853,11 @@ function SummaryMetricCard({ card, reduced, onSelect }) {
             />
           )}
         </div>
-        <div className="flex items-center justify-between text-base lg:text-xs text-muted mt-2">
+        <div className="flex items-center justify-between text-base lg:text-xs tabular-nums text-muted mt-2">
           <span>Max: {card.maxRating.toLocaleString('en-US')}</span>
           <span style={{ color: card.accent }}>{card.rank}</span>
         </div>
-        <div className="font-mono text-xs lg:text-[11px] text-muted mt-1">{card.contests} contests</div>
+        <div className="font-ui tabular-nums text-xs lg:text-[11px] text-muted mt-1">{card.contests} contests</div>
 
         {/* Sparkline with true dataMin -> dataMax slope */}
         <div
@@ -972,37 +972,37 @@ export default function CodingPanel() {
       {/* A. Overview Strip */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
         <div className="glass-card rounded-[20px] p-4 sm:p-5">
-          <div className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.1em] text-muted">
+          <div className="font-ui font-semibold text-xs lg:text-[11px] uppercase tracking-[0.06em] text-muted">
             Total Solved
           </div>
-          <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1.5">
+          <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1.5 tabular-nums">
             <CountUpNumber value={totalSolved} />
             <span className="text-coral">+</span>
           </div>
-          <div className="text-sm lg:text-[11px] text-muted mt-1">
+          <div className="font-ui tabular-nums text-sm lg:text-[11px] text-muted mt-1">
             LC {leetcode.solved.total} + CC {codechef.totalSolved}
             {cfData.solvedCount ? ` + CF ${cfData.solvedCount}` : ''}
           </div>
         </div>
 
         <div className="glass-card rounded-[20px] p-4 sm:p-5">
-          <div className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.1em] text-muted">
+          <div className="font-ui font-semibold text-xs lg:text-[11px] uppercase tracking-[0.06em] text-muted">
             Total Contests
           </div>
-          <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1.5">
+          <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1.5 tabular-nums">
             <CountUpNumber value={totalContests} />
           </div>
-          <div className="text-sm lg:text-[11px] text-muted mt-1">
+          <div className="font-ui tabular-nums text-sm lg:text-[11px] text-muted mt-1">
             {leetcode.contestsAttended} LC + {codechef.contests} CC + {cfData.contests} CF
           </div>
         </div>
 
         <div className="glass-card rounded-[20px] p-4 sm:p-5">
-          <div className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.1em] text-muted">
+          <div className="font-ui font-semibold text-xs lg:text-[11px] uppercase tracking-[0.06em] text-muted">
             Highest Rating
           </div>
           <div className="flex items-center gap-2 flex-wrap mt-1.5">
-            <div className="font-heading text-2xl sm:text-3xl font-bold text-ink">
+            <div className="font-heading text-2xl sm:text-3xl font-bold text-ink tabular-nums">
               <CountUpNumber value={leetcode.contestRating} />
             </div>
             <LeetCodeTierBadge
@@ -1011,19 +1011,19 @@ export default function CodingPanel() {
               size="xs"
             />
           </div>
-          <div className="text-sm lg:text-[11px] text-coral mt-1">
+          <div className="font-ui tabular-nums text-sm lg:text-[11px] text-coral mt-1">
             LeetCode · Top {leetcode.topPercent}%
           </div>
         </div>
 
         <div className="glass-card rounded-[20px] p-4 sm:p-5">
-          <div className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.1em] text-muted">
+          <div className="font-ui font-semibold text-xs lg:text-[11px] uppercase tracking-[0.06em] text-muted">
             Active Days (1Y)
           </div>
-          <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1.5">
+          <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1.5 tabular-nums">
             <CountUpNumber value={leetcode.activeDays} />
           </div>
-          <div className="text-sm lg:text-[11px] text-muted mt-1">
+          <div className="font-ui tabular-nums text-sm lg:text-[11px] text-muted mt-1">
             LeetCode · {leetcode.maxStreak}d max streak
           </div>
         </div>

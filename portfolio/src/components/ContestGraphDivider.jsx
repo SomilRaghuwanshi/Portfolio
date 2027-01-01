@@ -105,7 +105,7 @@ export default function ContestGraphDivider({ data = null }) {
       className="relative my-6 pt-5 pb-2"
     >
       <div className="flex items-center justify-end mb-1.5">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted tracking-[0.06em]">
+        <span className="inline-flex items-center gap-1.5 font-ui font-semibold text-[11px] text-muted tracking-[0.04em] tabular-nums">
           <span className="w-1.5 h-1.5 rounded-full bg-coral" aria-hidden="true" />
           <span>{data.platform}</span>
           <span className="text-ink font-medium">{labelRating}</span>

@@ -68,8 +68,8 @@ export default function Navbar({ activeNav, onNavigate }) {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={(e) => handleLinkClick(e, item)}
-                className={`relative whitespace-nowrap text-xs uppercase tracking-[0.08em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm py-1 ${
-                  isActive ? 'text-ink font-medium' : 'text-muted hover:text-ink'
+                className={`relative whitespace-nowrap font-ui font-semibold text-xs uppercase tracking-[0.06em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-sm py-1 ${
+                  isActive ? 'text-ink' : 'text-muted hover:text-ink'
                 }`}
               >
                 {item.label}
@@ -141,7 +141,7 @@ export default function Navbar({ activeNav, onNavigate }) {
                   ? 'Open Resume on Google Drive'
                   : 'Drive link placeholder — update SITE_CONTENT.socials.resumeDriveUrl'
               }
-              className="btn-sheen group inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-4 py-2 sm:px-5 lg:py-2 border border-coral/60 bg-coral/15 hover:bg-coral hover:border-coral hover:text-white rounded-full font-mono text-xs sm:text-[13px] font-semibold tracking-[0.1em] uppercase text-ink shadow-[0_0_24px_-4px_rgba(232,66,63,0.45)] hover:shadow-[0_0_30px_-2px_rgba(232,66,63,0.7)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+              className="btn-sheen group inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-4 py-2 sm:px-5 lg:py-2 border border-coral/60 bg-coral/15 hover:bg-coral hover:border-coral hover:text-white rounded-full font-ui text-xs sm:text-[13px] font-semibold tracking-[0.06em] uppercase text-ink shadow-[0_0_24px_-4px_rgba(232,66,63,0.45)] hover:shadow-[0_0_30px_-2px_rgba(232,66,63,0.7)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
             >
               <span className="relative z-10">Resume</span>
               <span
@@ -192,8 +192,8 @@ export default function Navbar({ activeNav, onNavigate }) {
                         ? { duration: 0 }
                         : { duration: 0.25, delay: idx * 0.035, ease: [0.22, 1, 0.36, 1] }
                     }
-                    className={`min-h-[44px] flex items-center py-2.5 text-base uppercase tracking-[0.08em] border-b border-white/[0.05] last:border-none transition-colors ${
-                      isActive ? 'text-coral font-medium' : 'text-ink hover:text-coral'
+                    className={`min-h-[44px] flex items-center py-2.5 font-ui font-semibold text-base uppercase tracking-[0.06em] border-b border-white/[0.05] last:border-none transition-colors ${
+                      isActive ? 'text-coral' : 'text-ink hover:text-coral'
                     }`}
                   >
                     {item.label}
@@ -237,7 +237,7 @@ export default function Navbar({ activeNav, onNavigate }) {
                         ? () => setMobileOpen(false)
                         : (e) => handleLinkClick(e, { id: 'resume', accordionKey: 'resume' })
                     }
-                    className="inline-flex items-center justify-center min-h-[44px] gap-1.5 px-5 py-2.5 border border-coral/60 bg-coral/15 hover:bg-coral hover:text-white rounded-full font-mono text-sm font-semibold tracking-[0.1em] uppercase text-ink transition-colors"
+                    className="inline-flex items-center justify-center min-h-[44px] gap-1.5 px-5 py-2.5 border border-coral/60 bg-coral/15 hover:bg-coral hover:text-white rounded-full font-ui text-sm font-semibold tracking-[0.06em] uppercase text-ink transition-colors"
                   >
                     <span>Resume</span>
                     <span aria-hidden="true" className="text-coral text-xs leading-none">

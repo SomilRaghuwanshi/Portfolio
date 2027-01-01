@@ -55,7 +55,7 @@ export default function PerspectiveSwitcher({ onSelectAction }) {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="max-w-[1280px] mx-auto px-5 sm:px-8"
       >
-        <p className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.16em] text-muted mb-6">
+        <p className="font-ui font-semibold text-xs lg:text-[11px] uppercase tracking-[0.06em] text-muted mb-6">
           {eyebrow}
         </p>
 

@@ -21,7 +21,7 @@ export default function VoteWiseCaseStudy({ onBack }) {
           <span>Back to Work</span>
         </button>
 
-        <p className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.16em] text-coral mb-3">
+        <p className="font-ui font-semibold text-xs lg:text-[11px] uppercase tracking-[0.06em] text-coral mb-3">
           CASE STUDY · FEATURED PROJECT
         </p>
         <h1 className="text-[clamp(2rem,6vw,3.75rem)] lg:text-6xl font-normal text-ink mb-4 [font-synthesis:none]">
@@ -62,7 +62,7 @@ export default function VoteWiseCaseStudy({ onBack }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 border-t border-hairline pt-10 lg:pt-12">
         <div className="bg-surface border border-hairline rounded-sm p-6">
-          <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-coral mb-3">
+          <h2 className="font-ui text-xs font-semibold uppercase tracking-[0.06em] text-coral mb-3">
             The Problem
           </h2>
           <p className="text-base lg:text-sm text-muted leading-relaxed">
@@ -71,7 +71,7 @@ export default function VoteWiseCaseStudy({ onBack }) {
         </div>
 
         <div className="bg-surface border border-hairline rounded-sm p-6">
-          <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-coral mb-3">
+          <h2 className="font-ui text-xs font-semibold uppercase tracking-[0.06em] text-coral mb-3">
             The Solution
           </h2>
           <p className="text-base lg:text-sm text-muted leading-relaxed">
@@ -82,12 +82,12 @@ export default function VoteWiseCaseStudy({ onBack }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 border-t border-hairline pt-10 lg:pt-12">
         <div>
-          <h2 className="font-heading text-xl font-semibold text-ink mb-4">Tech Stack</h2>
+          <h2 className="font-heading text-xl font-bold text-ink mb-4">Tech Stack</h2>
           <div className="flex flex-wrap gap-2">
             {['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'AI'].map((item) => (
               <span
                 key={item}
-                className="font-mono text-xs px-3 py-1.5 bg-surface border border-hairline text-ink rounded-sm"
+                className="font-ui font-medium text-xs px-3 py-1.5 bg-surface border border-hairline text-ink rounded-sm"
               >
                 {item}
               </span>
@@ -96,7 +96,7 @@ export default function VoteWiseCaseStudy({ onBack }) {
         </div>
 
         <div>
-          <h2 className="font-heading text-xl font-semibold text-ink mb-4">What I Built</h2>
+          <h2 className="font-heading text-xl font-bold text-ink mb-4">What I Built</h2>
           <ul className="space-y-2.5 text-base lg:text-sm text-muted">
             <li className="flex items-start gap-2.5">
               <span className="w-1.5 h-1.5 rounded-full bg-coral mt-2 flex-shrink-0" />

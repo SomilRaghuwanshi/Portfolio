@@ -40,7 +40,7 @@ export default function AboutPanel() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-3">
             {facts.map((fact) => (
               <div key={fact.label}>
-                <div className="font-mono text-xs lg:text-[11px] uppercase tracking-[0.12em] text-muted">
+                <div className="font-ui font-semibold text-xs lg:text-[11px] uppercase tracking-[0.06em] text-muted">
                   {fact.label}
                 </div>
                 <div className="text-base lg:text-sm text-ink mt-1">{fact.value}</div>
@@ -55,7 +55,7 @@ export default function AboutPanel() {
         {achievements.map((item) => (
           <div
             key={item}
-            className="glass-card rounded-[18px] px-4 py-3 text-base lg:text-xs text-ink flex items-center gap-2.5"
+            className="glass-card rounded-[18px] px-4 py-3 text-base lg:text-xs font-ui tabular-nums text-ink flex items-center gap-2.5"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-coral flex-shrink-0" aria-hidden="true" />
             <span>{item}</span>

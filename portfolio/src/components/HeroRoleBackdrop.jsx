@@ -14,7 +14,8 @@ import {
 
 const CORAL = '#E8423F';
 const CORAL_BRIGHT = '#FF7A66';
-const MONO_FONT = '"JetBrains Mono", ui-monospace, monospace';
+const UI_FONT = 'var(--font-ui)';
+const CODE_FONT = 'var(--font-code)';
 
 function edgeKey(a, b) {
   return a < b ? `${a}-${b}` : `${b}-${a}`;
@@ -190,7 +191,8 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile, reenterKe
                     fill={isHighlighted ? '#F2F2F2' : '#D4D4D4'}
                     fillOpacity={isHighlighted ? 0.98 : 0.72}
                     fontSize={9.5}
-                    fontFamily={MONO_FONT}
+                    fontFamily={UI_FONT}
+                    style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {edge.weight}
                   </text>
@@ -249,7 +251,7 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile, reenterKe
                     fillOpacity={isBright ? 1 : 0.78}
                     fontSize={10.5}
                     fontWeight={isBright ? '600' : '500'}
-                    fontFamily={MONO_FONT}
+                    fontFamily={UI_FONT}
                   >
                     {node.label}
                   </text>
@@ -274,7 +276,8 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile, reenterKe
                       fill={isUpdated ? '#FFB4A2' : isBright ? '#F2F2F2' : '#A3A3A3'}
                       fillOpacity={isUpdated || isBright ? 0.98 : 0.78}
                       fontSize={9}
-                      fontFamily={MONO_FONT}
+                      fontFamily={UI_FONT}
+                      style={{ fontVariantNumeric: 'tabular-nums' }}
                     >
                       {distStr}
                     </text>
@@ -296,8 +299,9 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile, reenterKe
               fill="#A3A3A3"
               fillOpacity={0.88}
               fontSize={9.5}
-              letterSpacing="0.08em"
-              fontFamily={MONO_FONT}
+              fontWeight="600"
+              letterSpacing="0.06em"
+              fontFamily={UI_FONT}
             >
               PRIORITY QUEUE
             </text>
@@ -322,7 +326,9 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile, reenterKe
                 fill={CORAL_BRIGHT}
                 fillOpacity={0.95}
                 fontSize={9.5}
-                fontFamily={MONO_FONT}
+                fontWeight="600"
+                fontFamily={UI_FONT}
+                style={{ fontVariantNumeric: 'tabular-nums' }}
               >
                 O((V + E) log V)
               </text>
@@ -351,7 +357,8 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile, reenterKe
                     fill="#FFFFFF"
                     fillOpacity={0.98}
                     fontSize={10}
-                    fontFamily={MONO_FONT}
+                    fontFamily={UI_FONT}
+                    style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {step.shortestPathNodes.length
                       ? `path: ${step.shortestPathNodes.map((id) => DIJKSTRA_NODES[id].label).join(' → ')} (9)`
@@ -385,7 +392,8 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile, reenterKe
                         fill={active ? '#FFFFFF' : '#D4D4D4'}
                         fillOpacity={active ? 1 : 0.8}
                         fontSize={10}
-                        fontFamily={MONO_FONT}
+                        fontFamily={UI_FONT}
+                        style={{ fontVariantNumeric: 'tabular-nums' }}
                       >
                         {`${item.label}:${item.dist}`}
                       </text>
@@ -442,7 +450,7 @@ function DijkstraSimulationSvg({ isActive, paused, isStatic, isMobile, reenterKe
                     fill={isLineActive ? '#FFFFFF' : '#A3A3A3'}
                     fillOpacity={isLineActive ? 1 : 0.68}
                     fontSize={9.2}
-                    fontFamily={MONO_FONT}
+                    fontFamily={CODE_FONT}
                   >
                     {line}
                   </text>
@@ -584,7 +592,7 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile, reenterK
                     fillOpacity={isNodeActive ? 1 : 0.82}
                     fontSize={10}
                     fontWeight={isNodeActive ? '600' : '500'}
-                    fontFamily={MONO_FONT}
+                    fontFamily={UI_FONT}
                   >
                     {node.label}
                   </text>
@@ -596,7 +604,7 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile, reenterK
                       fill={isCacheWarm ? '#86EFAC' : '#A3A3A3'}
                       fillOpacity={0.85}
                       fontSize={8.2}
-                      fontFamily={MONO_FONT}
+                      fontFamily={UI_FONT}
                     >
                       {isCacheWarm ? 'warm (ttl 60s)' : 'cold (0 keys)'}
                     </text>
@@ -629,7 +637,9 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile, reenterK
                 textAnchor="middle"
                 fill="#FFFFFF"
                 fontSize={8.5}
-                fontFamily={MONO_FONT}
+                fontWeight="600"
+                letterSpacing="0.06em"
+                fontFamily={UI_FONT}
               >
                 {phase.packetLabel}
               </text>
@@ -648,8 +658,9 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile, reenterK
               fill="#A3A3A3"
               fillOpacity={0.88}
               fontSize={9.5}
-              letterSpacing="0.08em"
-              fontFamily={MONO_FONT}
+              fontWeight="600"
+              letterSpacing="0.06em"
+              fontFamily={UI_FONT}
             >
               REQUEST TRACE
             </text>
@@ -674,7 +685,9 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile, reenterK
                 fill={CORAL_BRIGHT}
                 fillOpacity={0.96}
                 fontSize={9.2}
-                fontFamily={MONO_FONT}
+                fontWeight="600"
+                letterSpacing="0.06em"
+                fontFamily={UI_FONT}
               >
                 SIMULATION
               </text>
@@ -708,7 +721,7 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile, reenterK
                       fill={isStageActive ? '#FFFFFF' : isStageDone ? '#E5E5E5' : '#8A8A8A'}
                       fillOpacity={isStageActive ? 1 : isStageDone ? 0.85 : 0.65}
                       fontSize={8.5}
-                      fontFamily={MONO_FONT}
+                      fontFamily={UI_FONT}
                     >
                       {label}
                     </text>
@@ -738,8 +751,9 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile, reenterK
               y={19}
               fill="#8A8A8A"
               fontSize={8.5}
-              letterSpacing="0.08em"
-              fontFamily={MONO_FONT}
+              fontWeight="600"
+              letterSpacing="0.06em"
+              fontFamily={UI_FONT}
             >
               SERVER LOG (SIMULATION)
             </text>
@@ -785,7 +799,7 @@ function FullStackSimulationSvg({ isActive, paused, isStatic, isMobile, reenterK
                     fill={isLineActive ? '#FFFFFF' : '#B5B5B5'}
                     fillOpacity={isLineActive ? 1 : 0.72}
                     fontSize={9.4}
-                    fontFamily={MONO_FONT}
+                    fontFamily={CODE_FONT}
                   >
                     {line}
                   </text>
@@ -940,7 +954,7 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile, reente
                   fillOpacity={isTokActive ? 1 : 0.8}
                   fontSize={10}
                   fontWeight={isTokActive ? '600' : '500'}
-                  fontFamily={MONO_FONT}
+                  fontFamily={UI_FONT}
                 >
                   {tok.text}
                 </text>
@@ -969,7 +983,8 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile, reente
                   fill={isStrongTarget ? '#FFFFFF' : '#C4C4C4'}
                   fillOpacity={isStrongTarget ? 0.98 : 0.78}
                   fontSize={9.5}
-                  fontFamily={MONO_FONT}
+                  fontFamily={UI_FONT}
+                  style={{ fontVariantNumeric: 'tabular-nums' }}
                 >
                   {`α=${incomingWeight.toFixed(2)}`}
                 </text>
@@ -990,8 +1005,9 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile, reente
               fill="#A3A3A3"
               fillOpacity={0.88}
               fontSize={9.5}
-              letterSpacing="0.08em"
-              fontFamily={MONO_FONT}
+              fontWeight="600"
+              letterSpacing="0.06em"
+              fontFamily={UI_FONT}
             >
               FORWARD PASS
             </text>
@@ -1015,8 +1031,11 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile, reente
                 textAnchor="middle"
                 fill={CORAL_BRIGHT}
                 fillOpacity={0.95}
-                fontSize={9}
-                fontFamily={MONO_FONT}
+                fontSize={8.6}
+                fontWeight="600"
+                letterSpacing="0.06em"
+                fontFamily={UI_FONT}
+                style={{ fontVariantNumeric: 'tabular-nums' }}
               >
                 {`TOKEN ${step.processedTokens}/${totalTokens} · SOFTMAX`}
               </text>
@@ -1048,7 +1067,7 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile, reente
                       fill={active ? '#FFFFFF' : done ? '#E5E5E5' : '#8A8A8A'}
                       fillOpacity={active ? 1 : done ? 0.85 : 0.65}
                       fontSize={9}
-                      fontFamily={MONO_FONT}
+                      fontFamily={UI_FONT}
                     >
                       {`t${idx}:${tok.text}`}
                     </text>
@@ -1078,8 +1097,9 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile, reente
               y={20}
               fill="#8A8A8A"
               fontSize={8.5}
-              letterSpacing="0.08em"
-              fontFamily={MONO_FONT}
+              fontWeight="600"
+              letterSpacing="0.06em"
+              fontFamily={UI_FONT}
             >
               OUTPUT PROBABILITIES (SOFTMAX)
             </text>
@@ -1099,7 +1119,7 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile, reente
                     fill={isTop ? '#FFFFFF' : '#B5B5B5'}
                     fillOpacity={isTop ? 1 : 0.78}
                     fontSize={9.5}
-                    fontFamily={MONO_FONT}
+                    fontFamily={UI_FONT}
                   >
                     {label}
                   </text>
@@ -1136,7 +1156,9 @@ function TransformerSimulationSvg({ isActive, paused, isStatic, isMobile, reente
                     fill={isTop ? CORAL_BRIGHT : '#A3A3A3'}
                     fillOpacity={isTop ? 1 : 0.8}
                     fontSize={9.5}
-                    fontFamily={MONO_FONT}
+                    fontWeight="600"
+                    fontFamily={UI_FONT}
+                    style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {`${(prob * 100).toFixed(0)}%`}
                   </text>

@@ -346,7 +346,7 @@ function AppContent() {
                       className="group py-6 sm:py-8 section-horizon-bottom flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                     >
                       <div className="flex items-baseline gap-4 sm:gap-8 min-w-0">
-                        <span className="font-mono text-xs text-coral">
+                        <span className="font-ui font-semibold tabular-nums text-xs text-coral">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
                         <div className="min-w-0">

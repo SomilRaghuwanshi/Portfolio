@@ -60,7 +60,7 @@ export default function AccordionRow({
       >
         <div className="flex items-baseline gap-4 sm:gap-8 min-w-0">
           <span
-            className={`font-mono text-xs sm:text-sm transition-colors duration-200 ${
+            className={`font-ui font-semibold tabular-nums text-xs sm:text-sm transition-colors duration-200 ${
               isOpen ? 'text-coral' : 'text-muted group-hover:text-coral'
             }`}
           >

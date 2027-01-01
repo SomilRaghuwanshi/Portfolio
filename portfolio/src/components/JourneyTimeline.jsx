@@ -117,23 +117,23 @@ function MilestoneDetailCard({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-coral">
+            <span className="font-ui font-semibold tabular-nums text-xs uppercase tracking-[0.06em] text-coral">
               Checkpoint {milestone.stepNumber} / {String(total).padStart(2, '0')}
             </span>
             <span aria-hidden="true" className="text-white/20">
               ·
             </span>
-            <span className="font-mono text-xs text-muted uppercase tracking-[0.1em]">
+            <span className="font-ui font-semibold text-xs text-muted uppercase tracking-[0.06em]">
               {milestone.elevationLabel}
             </span>
-            <span className="font-mono text-xs px-2.5 py-0.5 rounded-full border border-white/[0.08] bg-white/[0.03] text-ink">
+            <span className="font-ui font-medium tabular-nums text-xs px-2.5 py-0.5 rounded-full border border-white/[0.08] bg-white/[0.03] text-ink">
               {milestone.date}
             </span>
           </div>
 
           <h3
             id={`journey-panel-title-${milestone.id}`}
-            className="font-heading text-xl sm:text-2xl lg:text-[1.75rem] font-semibold text-ink tracking-tight"
+            className="font-heading text-xl sm:text-2xl lg:text-[1.75rem] font-bold text-ink tracking-tight"
           >
             {milestone.phase}
           </h3>
@@ -170,10 +170,10 @@ function MilestoneDetailCard({
               key={m.label}
               className="rounded-[14px] border border-white/[0.06] bg-[#0B1220]/55 px-3.5 py-2.5"
             >
-              <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+              <div className="font-ui font-semibold text-[11px] uppercase tracking-[0.06em] text-muted">
                 {m.label}
               </div>
-              <div className="font-mono text-sm sm:text-base font-semibold text-ink mt-1">
+              <div className="font-ui tabular-nums text-sm sm:text-base font-semibold text-ink mt-1">
                 {m.value}
               </div>
             </div>
@@ -791,9 +791,9 @@ export default function JourneyTimeline() {
                 />
                 <circle cx="298" cy="20" r="3.5" fill="#E8423F" />
               </svg>
-              <div className="absolute inset-x-4 bottom-2.5 flex items-center justify-between text-xs font-mono">
-                <span className="text-muted uppercase tracking-[0.1em]">Ascent Trail</span>
-                <span className="text-coral">
+              <div className="absolute inset-x-4 bottom-2.5 flex items-center justify-between text-xs font-ui tabular-nums">
+                <span className="text-muted font-semibold uppercase tracking-[0.06em]">Ascent Trail</span>
+                <span className="text-coral font-semibold">
                   Step {activeMilestone.stepNumber} / 06
                 </span>
               </div>
@@ -853,12 +853,12 @@ export default function JourneyTimeline() {
                       }`}
                     />
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs text-coral">
+                      <span className="font-ui font-semibold tabular-nums text-xs text-coral">
                         {m.stepNumber} · {m.elevationLabel}
                       </span>
-                      <span className="font-mono text-xs text-muted">{m.date}</span>
+                      <span className="font-ui tabular-nums text-xs text-muted">{m.date}</span>
                     </div>
-                    <div className="font-heading text-base font-semibold text-ink mt-0.5">
+                    <div className="font-heading text-base font-bold text-ink mt-0.5">
                       {m.phase}
                     </div>
                   </button>
@@ -882,10 +882,10 @@ export default function JourneyTimeline() {
         <div className="glass-card rounded-[22px] p-5 sm:p-7 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/[0.06]">
             <div className="space-y-1">
-              <div className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
+              <div className="font-ui font-semibold text-xs uppercase tracking-[0.06em] text-muted">
                 Verified Journey Telemetry
               </div>
-              <p className="font-mono text-xs text-muted">
+              <p className="font-ui tabular-nums text-xs text-muted">
                 Last updated: <span className="text-ink">{activeSyncDate}</span>
                 {fallbackSources.length > 0 && (
                   <span className="block text-coral mt-1">
@@ -906,7 +906,7 @@ export default function JourneyTimeline() {
                 type="button"
                 onClick={refreshAll}
                 disabled={refreshing}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-3 py-2 lg:px-2.5 lg:py-1 rounded-full border border-white/[0.12] hover:border-coral font-mono text-xs text-ink hover:text-coral transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-0 px-3 py-2 lg:px-2.5 lg:py-1 rounded-full border border-white/[0.12] hover:border-coral font-ui font-medium text-xs text-ink hover:text-coral transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`}
@@ -920,20 +920,20 @@ export default function JourneyTimeline() {
           {/* 4 Live/Saved Metric Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
             <div className="rounded-[16px] border border-white/[0.06] bg-[#0B1220]/50 p-4">
-              <div className="font-mono text-xs uppercase tracking-[0.1em] text-muted">
+              <div className="font-ui font-semibold text-xs uppercase tracking-[0.06em] text-muted">
                 Contests Attended
               </div>
               <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1 tabular-nums">
                 {totalContests}
               </div>
-              <div className="font-mono text-xs text-muted mt-1">
+              <div className="font-ui tabular-nums text-xs text-muted mt-1">
                 {leetcode?.contestsAttended ?? 0} LC · {codechef?.contests ?? 0} CC ·{' '}
                 {codeforces?.contests ?? 0} CF
               </div>
             </div>
 
             <div className="rounded-[16px] border border-white/[0.06] bg-[#0B1220]/50 p-4">
-              <div className="font-mono text-xs uppercase tracking-[0.1em] text-muted">
+              <div className="font-ui font-semibold text-xs uppercase tracking-[0.06em] text-muted">
                 Current Ratings
               </div>
               <div className="flex items-center flex-wrap gap-2 mt-1">
@@ -948,33 +948,33 @@ export default function JourneyTimeline() {
                   />
                 )}
               </div>
-              <div className="font-mono text-xs text-muted mt-1">
+              <div className="font-ui tabular-nums text-xs text-muted mt-1">
                 CF {codeforces?.rating ?? '—'} ({codeforces?.rank || 'Unrated'}) · CC{' '}
                 {codechef?.rating ?? '—'} ({codechef?.stars ?? '—'}★)
               </div>
             </div>
 
             <div className="rounded-[16px] border border-white/[0.06] bg-[#0B1220]/50 p-4">
-              <div className="font-mono text-xs uppercase tracking-[0.1em] text-muted">
+              <div className="font-ui font-semibold text-xs uppercase tracking-[0.06em] text-muted">
                 Problems Solved
               </div>
               <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1 tabular-nums">
                 {totalSolved.toLocaleString('en-US')}
               </div>
-              <div className="font-mono text-xs text-muted mt-1">
+              <div className="font-ui tabular-nums text-xs text-muted mt-1">
                 LC {leetcode?.solved?.total ?? 0} + CC {codechef?.totalSolved ?? 0} + CF{' '}
                 {codeforces?.solvedCount ?? 0}
               </div>
             </div>
 
             <div className="rounded-[16px] border border-white/[0.06] bg-[#0B1220]/50 p-4">
-              <div className="font-mono text-xs uppercase tracking-[0.1em] text-muted">
+              <div className="font-ui font-semibold text-xs uppercase tracking-[0.06em] text-muted">
                 Max Active Streak
               </div>
               <div className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1 tabular-nums">
                 {leetcode?.maxStreak ? `${leetcode.maxStreak}d` : '—'}
               </div>
-              <div className="font-mono text-xs text-muted mt-1">
+              <div className="font-ui tabular-nums text-xs text-muted mt-1">
                 LeetCode · {leetcode?.activeDays ?? 0} active days (1Y)
               </div>
             </div>
@@ -984,7 +984,7 @@ export default function JourneyTimeline() {
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h4 className="font-heading text-base sm:text-lg font-semibold text-ink">
+                <h4 className="font-heading text-base sm:text-lg font-bold text-ink">
                   Contest Rating Progression ({activeGraphData?.platform || 'LeetCode'})
                 </h4>
                 <p className="font-mono text-xs text-muted">

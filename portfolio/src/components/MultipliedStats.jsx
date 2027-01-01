@@ -63,14 +63,14 @@ function BigStat({ prefix = '', value, decimals = 0, displaySuffix = '', caption
         className="glass-card rounded-[20px] p-6 sm:p-8 h-full flex flex-col justify-between"
       >
         <div className="flex items-center gap-2.5 flex-wrap">
-          <div className="font-serif text-4xl sm:text-5xl lg:text-[3.25rem] font-normal leading-none tracking-tight text-ink tabular-nums">
+          <div className="font-heading font-bold text-4xl sm:text-5xl lg:text-[3.25rem] leading-none tracking-tight text-ink tabular-nums">
             {prefix && <span className="text-coral">{prefix}</span>}
             {formatted}
             {displaySuffix && <span className="text-coral">{displaySuffix}</span>}
           </div>
           {badge}
         </div>
-        <p className="text-base lg:text-sm text-muted mt-3">{caption}</p>
+        <p className="font-ui text-base lg:text-sm text-muted mt-3">{caption}</p>
       </div>
     </motion.div>
   );
