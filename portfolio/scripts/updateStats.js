@@ -11,7 +11,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   PLATFORM_HANDLES,
-  fetchCodeChefStats,
   fetchCodeforcesStats,
   fetchGitHubStats,
   fetchLeetCodeStats,
@@ -20,6 +19,7 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SNAPSHOT_PATH = path.resolve(__dirname, '../src/data/liveStats.json');
+const CODECHEF_MANUAL_PATH = path.resolve(__dirname, '../src/data/codechefManual.json');
 
 function stableStripMeta(platformObj) {
   if (!platformObj || typeof platformObj !== 'object') return platformObj;
@@ -27,30 +27,30 @@ function stableStripMeta(platformObj) {
   return rest;
 }
 
-async function readExistingSnapshot() {
+async function readJsonSafe(filePath, fallback) {
   try {
-    const raw = await fs.readFile(SNAPSHOT_PATH, 'utf8');
+    const raw = await fs.readFile(filePath, 'utf8');
     return JSON.parse(raw);
   } catch {
-    return {
-      syncedAt: null,
-      syncStatus: {},
-      leetcode: {},
-      codechef: {},
-      codeforces: {},
-      github: {},
-    };
+    return fallback;
   }
 }
 
 export async function runSync({ dryRun = false } = {}) {
-  const existing = await readExistingSnapshot();
+  const existing = await readJsonSafe(SNAPSHOT_PATH, {
+    syncedAt: null,
+    syncStatus: {},
+    leetcode: {},
+    codechef: {},
+    codeforces: {},
+    github: {},
+  });
+  const codechefManual = await readJsonSafe(CODECHEF_MANUAL_PATH, null);
   const nowIso = new Date().toISOString();
 
   const tasks = [
     ['leetcode', () => fetchLeetCodeStats(PLATFORM_HANDLES.leetcode)],
     ['codeforces', () => fetchCodeforcesStats(PLATFORM_HANDLES.codeforces)],
-    ['codechef', () => fetchCodeChefStats(PLATFORM_HANDLES.codechef)],
     ['github', () => fetchGitHubStats(PLATFORM_HANDLES.github)],
   ];
 
@@ -58,9 +58,17 @@ export async function runSync({ dryRun = false } = {}) {
 
   const next = {
     syncedAt: existing.syncedAt,
-    syncStatus: { ...(existing.syncStatus || {}) },
+    syncStatus: {
+      ...(existing.syncStatus || {}),
+      codechef: {
+        ok: true,
+        manual: true,
+        syncedAt: codechefManual?.lastUpdated || existing.codechef?.lastUpdated || nowIso,
+        note: 'Manually edited via src/data/codechefManual.json (no dependable CodeChef API)',
+      },
+    },
     leetcode: existing.leetcode || {},
-    codechef: existing.codechef || {},
+    codechef: codechefManual || existing.codechef || {},
     codeforces: existing.codeforces || {},
     github: existing.github || {},
   };

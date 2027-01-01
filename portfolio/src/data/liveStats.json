@@ -1,21 +1,23 @@
 {
-  "syncedAt": "2026-12-31T03:58:12.565Z",
+  "syncedAt": "2027-01-01T09:09:07.300Z",
   "syncStatus": {
     "leetcode": {
       "ok": true,
-      "syncedAt": "2026-12-31T03:58:12.565Z"
+      "syncedAt": "2027-01-01T09:09:07.300Z"
     },
     "codechef": {
       "ok": true,
-      "syncedAt": "2026-12-31T03:58:12.565Z"
+      "manual": true,
+      "syncedAt": "2026-12-31",
+      "note": "Manually edited via src/data/codechefManual.json (no dependable CodeChef API)"
     },
     "codeforces": {
       "ok": true,
-      "syncedAt": "2026-12-31T03:58:12.565Z"
+      "syncedAt": "2027-01-01T09:09:07.300Z"
     },
     "github": {
       "ok": true,
-      "syncedAt": "2026-12-31T03:58:12.565Z"
+      "syncedAt": "2027-01-01T09:09:07.300Z"
     }
   },
   "leetcode": {
@@ -23,19 +25,19 @@
     "username": "Somil_Raghu7719",
     "displayName": "SomilRaghuwanshi19",
     "url": "https://leetcode.com/u/Somil_Raghu7719",
-    "lastUpdated": "2026-12-31",
+    "lastUpdated": "2027-01-01",
     "contestRating": 1874,
     "maxRating": 1874,
     "topPercent": 5.62,
     "globalRank": 49235,
     "globalTotal": 897632,
     "contestsAttended": 32,
-    "profileRank": 67179,
+    "profileRank": 66060,
     "solved": {
-      "easy": 273,
-      "medium": 500,
+      "easy": 274,
+      "medium": 501,
       "hard": 53,
-      "total": 826
+      "total": 828
     },
     "totals": {
       "easy": 983,
@@ -63,8 +65,8 @@
         "detail": "Earned 2026-04-20"
       }
     ],
-    "submissionsPastYear": 1799,
-    "activeDays": 310,
+    "submissionsPastYear": 1810,
+    "activeDays": 312,
     "maxStreak": 98,
     "ratingHistory": [
       {
@@ -302,7 +304,7 @@
     "topTopics": [
       {
         "name": "Array",
-        "count": 455
+        "count": 456
       },
       {
         "name": "String",
@@ -330,15 +332,10 @@
       },
       {
         "name": "Dynamic Programming",
-        "count": 79
+        "count": 80
       }
     ],
     "heatmap": [
-      {
-        "date": "2026-01-02",
-        "count": 1,
-        "level": 1
-      },
       {
         "date": "2026-01-03",
         "count": 1,
@@ -2151,13 +2148,19 @@
       },
       {
         "date": "2026-12-31",
-        "count": 0,
-        "level": 0
+        "count": 5,
+        "level": 2
+      },
+      {
+        "date": "2027-01-01",
+        "count": 8,
+        "level": 3
       }
     ],
     "source": "snapshot"
   },
   "codechef": {
+    "_comment": "Manually maintained CodeChef stats because CodeChef has no dependable public unauthenticated API (HTML scrapes intermittently serve stale cached pages). Edit ratings/contests/lastUpdated here when needed.",
     "platform": "CodeChef",
     "username": "somilraghu1",
     "url": "https://www.codechef.com/users/somilraghu1",
@@ -4199,13 +4202,13 @@
         "level": 0
       }
     ],
-    "source": "snapshot"
+    "source": "manual"
   },
   "codeforces": {
     "platform": "Codeforces",
     "handle": "SomilR",
     "url": "https://codeforces.com/profile/SomilR",
-    "lastUpdated": "2026-12-31",
+    "lastUpdated": "2027-01-01",
     "rank": "Newbie",
     "maxRank": "Pupil",
     "rating": 1115,
@@ -4217,11 +4220,11 @@
     "difficultyBuckets": [
       {
         "bucket": "800",
-        "count": 160
+        "count": 159
       },
       {
         "bucket": "900",
-        "count": 27
+        "count": 28
       },
       {
         "bucket": "1000",
@@ -4370,11 +4373,6 @@
       }
     ],
     "heatmap": [
-      {
-        "date": "2026-01-02",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2026-01-03",
         "count": 0,
@@ -6189,6 +6187,11 @@
         "date": "2026-12-31",
         "count": 0,
         "level": 0
+      },
+      {
+        "date": "2027-01-01",
+        "count": 0,
+        "level": 0
       }
     ],
     "badges": [
@@ -6209,25 +6212,26 @@
         "detail": "0"
       }
     ],
-    "source": "snapshot"
+    "source": "snapshot",
+    "earliestSubmissionDate": "2025-11-24"
   },
   "github": {
     "platform": "GitHub",
     "username": "SomilRaghuwanshi",
     "url": "https://github.com/SomilRaghuwanshi",
     "source": "snapshot",
-    "lastUpdated": "2026-12-31",
+    "lastUpdated": "2027-01-01",
     "publicRepos": 5,
     "followers": 0,
     "following": 2,
     "totalStars": 3,
     "topLanguages": [
       {
-        "name": "C++",
+        "name": "TypeScript",
         "count": 1
       },
       {
-        "name": "TypeScript",
+        "name": "C++",
         "count": 1
       },
       {
@@ -6241,6 +6245,19 @@
     ],
     "repos": [
       {
+        "name": "VoteWiseAI",
+        "description": "AI-powered election candidate comparison platform built with React, Node.js, PostgreSQL, and AI-generated insights from public election affidavit data.",
+        "htmlUrl": "https://github.com/SomilRaghuwanshi/VoteWiseAI",
+        "homepage": "https://votewise-somil.vercel.app/",
+        "stars": 1,
+        "forks": 0,
+        "language": "TypeScript",
+        "topics": [],
+        "createdAt": "2026-11-27",
+        "pushedAt": "2026-12-29",
+        "updatedAt": "2027-01-01"
+      },
+      {
         "name": "SomilRaghuwanshi",
         "description": "",
         "htmlUrl": "https://github.com/SomilRaghuwanshi/SomilRaghuwanshi",
@@ -6249,7 +6266,8 @@
         "forks": 0,
         "language": "",
         "topics": [],
-        "pushedAt": "2026-12-31",
+        "createdAt": "2026-12-26",
+        "pushedAt": "2027-01-01",
         "updatedAt": "2026-12-26"
       },
       {
@@ -6261,20 +6279,9 @@
         "forks": 0,
         "language": "C++",
         "topics": [],
+        "createdAt": "2026-12-14",
         "pushedAt": "2026-12-17",
         "updatedAt": "2026-12-17"
-      },
-      {
-        "name": "VoteWiseAI",
-        "description": "AI-powered election candidate comparison platform built with React, Node.js, PostgreSQL, and AI-generated insights from public election affidavit data.",
-        "htmlUrl": "https://github.com/SomilRaghuwanshi/VoteWiseAI",
-        "homepage": "https://vote-wise-ai-ten.vercel.app",
-        "stars": 1,
-        "forks": 0,
-        "language": "TypeScript",
-        "topics": [],
-        "pushedAt": "2026-12-29",
-        "updatedAt": "2026-12-13"
       },
       {
         "name": "Portfolio",
@@ -6285,7 +6292,8 @@
         "forks": 0,
         "language": "JavaScript",
         "topics": [],
-        "pushedAt": "2026-12-31",
+        "createdAt": "2026-12-05",
+        "pushedAt": "2027-01-01",
         "updatedAt": "2026-12-08"
       },
       {
@@ -6297,6 +6305,7 @@
         "forks": 0,
         "language": "HTML",
         "topics": [],
+        "createdAt": "2026-06-29",
         "pushedAt": "2026-06-30",
         "updatedAt": "2026-06-30"
       }

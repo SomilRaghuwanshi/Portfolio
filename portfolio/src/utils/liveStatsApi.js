@@ -1,4 +1,5 @@
 import {
+  CODECHEF_MANUAL,
   GITHUB_STATIC,
   LIVE_SNAPSHOT,
   LIVE_STATS_CACHE_KEY,
@@ -6,8 +7,10 @@ import {
 } from '../data/cpData';
 import { fetchCodeforcesProfile } from './codeforcesApi';
 
-function mergePlatform(base = {}, incoming = {}) {
-  if (!incoming || typeof incoming !== 'object') return base;
+function mergePlatform(base = {}, incoming = {}, fallbackSource = 'snapshot') {
+  if (!incoming || typeof incoming !== 'object') {
+    return { ...base, source: base.source || fallbackSource };
+  }
   const merged = { ...base, ...incoming };
   if (Array.isArray(incoming.ratingHistory) && !incoming.ratingHistory.length && Array.isArray(base.ratingHistory)) {
     merged.ratingHistory = base.ratingHistory;
@@ -73,6 +76,7 @@ async function fetchGitHubBrowserProfile(
         forks: Number(r.forks_count || 0),
         language: r.language || '',
         topics: Array.isArray(r.topics) ? r.topics : [],
+        createdAt: r.created_at ? r.created_at.slice(0, 10) : '',
         pushedAt: r.pushed_at ? r.pushed_at.slice(0, 10) : '',
         updatedAt: r.updated_at ? r.updated_at.slice(0, 10) : '',
       })),
@@ -90,7 +94,11 @@ export function getCachedLiveStats() {
       const isFresh = cached && Date.now() - cached.timestamp < LIVE_STATS_CACHE_TTL_MS;
       const matchesSnapshot = cached?.snapshotSyncedAt === LIVE_SNAPSHOT.syncedAt;
       if (isFresh && matchesSnapshot && cached.data) {
-        return { ...cached.data, source: 'cached' };
+        return {
+          ...cached.data,
+          codechef: { ...CODECHEF_MANUAL, source: 'manual' },
+          source: 'cached',
+        };
       }
     }
   } catch {
@@ -99,7 +107,7 @@ export function getCachedLiveStats() {
   return null;
 }
 
-export async function fetchAllLiveStats({ forceRefresh = false, skipLocalCache = true } = {}) {
+export async function fetchAllLiveStats({ forceRefresh = false, skipLocalCache = false } = {}) {
   if (!forceRefresh && !skipLocalCache) {
     const cached = getCachedLiveStats();
     if (cached) return cached;
@@ -107,6 +115,7 @@ export async function fetchAllLiveStats({ forceRefresh = false, skipLocalCache =
 
   let proxyPlatforms = null;
   let proxySyncedAt = null;
+  let proxyErrors = {};
 
   // 1. Try serverless proxy (/api/cp-proxy?platform=all) on Vercel & local Vite dev
   try {
@@ -115,22 +124,24 @@ export async function fetchAllLiveStats({ forceRefresh = false, skipLocalCache =
       : '/api/cp-proxy?platform=all';
     const res = await fetch(proxyUrl, {
       signal: AbortSignal.timeout(12000),
-      cache: forceRefresh ? 'no-store' : 'no-cache',
+      cache: forceRefresh ? 'no-store' : 'default',
     });
     const contentType = res.headers.get('content-type') || '';
     if (res.ok && contentType.includes('application/json')) {
       const payload = await res.json();
-      if (payload?.ok && payload.platforms) {
+      if (payload?.platforms) {
         proxyPlatforms = payload.platforms;
         proxySyncedAt = payload.syncedAt || new Date().toISOString();
+      }
+      if (payload?.errors) {
+        proxyErrors = payload.errors;
       }
     }
   } catch {
     // Fallback to CORS-friendly browser APIs below
   }
 
-  // 2. If proxy didn't return live GitHub or Codeforces (e.g. GitHub IP rate limit on Vercel or local dev),
-  //    fall back directly to CORS-enabled browser APIs for those missing platforms.
+  // 2. Fall back directly to CORS-enabled official/REST APIs for Codeforces & GitHub when proxy misses them.
   const [cfFallback, ghFallback] = await Promise.all([
     proxyPlatforms?.codeforces
       ? Promise.resolve(null)
@@ -140,25 +151,39 @@ export async function fetchAllLiveStats({ forceRefresh = false, skipLocalCache =
       : fetchGitHubBrowserProfile(GITHUB_STATIC.username, { forceRefresh }),
   ]);
 
-  const codeforces = mergePlatform(
-    LIVE_SNAPSHOT.codeforces,
-    proxyPlatforms?.codeforces || cfFallback
-  );
-  const github = mergePlatform(
-    LIVE_SNAPSHOT.github,
-    proxyPlatforms?.github || ghFallback
-  );
-  const leetcode = mergePlatform(LIVE_SNAPSHOT.leetcode, proxyPlatforms?.leetcode);
-  const codechef = mergePlatform(LIVE_SNAPSHOT.codechef, proxyPlatforms?.codechef);
+  const codeforcesRaw =
+    proxyPlatforms?.codeforces || (cfFallback?.source === 'live' || cfFallback?.source === 'cached' ? cfFallback : null);
+  const codeforces = mergePlatform(LIVE_SNAPSHOT.codeforces, codeforcesRaw, 'snapshot');
+  if (!codeforcesRaw) {
+    codeforces.source = 'snapshot';
+    codeforces.fetchError = proxyErrors.codeforces || 'Using last saved snapshot';
+  }
 
-  const hasFullProxy = Boolean(proxyPlatforms?.leetcode && proxyPlatforms?.github);
+  const githubRaw = proxyPlatforms?.github || ghFallback;
+  const github = mergePlatform(LIVE_SNAPSHOT.github, githubRaw, 'snapshot');
+  if (!githubRaw) {
+    github.source = 'snapshot';
+    github.fetchError = proxyErrors.github || 'Using last saved snapshot';
+  }
+
+  const leetcode = mergePlatform(LIVE_SNAPSHOT.leetcode, proxyPlatforms?.leetcode, 'snapshot');
+  if (!proxyPlatforms?.leetcode) {
+    leetcode.source = 'snapshot';
+    leetcode.fetchError = proxyErrors.leetcode || 'Using last saved snapshot';
+  }
+
+  const codechef = { ...CODECHEF_MANUAL, source: 'manual' };
+
+  const hasFullLive = Boolean(proxyPlatforms?.leetcode && codeforces.source === 'live' && github.source === 'live');
   const hasPartialLive = Boolean(
-    proxyPlatforms || cfFallback?.source === 'live' || ghFallback?.source === 'live'
+    proxyPlatforms?.leetcode || codeforces.source === 'live' || github.source === 'live'
   );
 
   const merged = {
-    syncedAt: proxySyncedAt || LIVE_SNAPSHOT.syncedAt || new Date().toISOString(),
-    source: hasFullProxy ? 'live' : hasPartialLive ? 'partial-live' : 'snapshot',
+    syncedAt: hasPartialLive
+      ? proxySyncedAt || new Date().toISOString()
+      : LIVE_SNAPSHOT.syncedAt,
+    source: hasFullLive ? 'live' : hasPartialLive ? 'partial-live' : 'snapshot',
     leetcode,
     codechef,
     codeforces,

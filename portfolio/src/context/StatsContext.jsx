@@ -30,10 +30,25 @@ export function StatsProvider({ children }) {
   const [refreshing, setRefreshing] = useState(false);
 
   const loadStats = useCallback(async (forceRefresh = false) => {
+    if (!forceRefresh) {
+      const cached = getCachedLiveStats();
+      if (cached) {
+        setState({
+          leetcode: cached.leetcode || LIVE_SNAPSHOT.leetcode,
+          codechef: cached.codechef || LIVE_SNAPSHOT.codechef,
+          codeforces: cached.codeforces || LIVE_SNAPSHOT.codeforces,
+          github: cached.github || LIVE_SNAPSHOT.github,
+          syncedAt: cached.syncedAt || LIVE_SNAPSHOT.syncedAt,
+          source: 'cached',
+        });
+        return;
+      }
+    }
+
     setRefreshing(true);
 
     try {
-      const next = await fetchAllLiveStats({ forceRefresh, skipLocalCache: true });
+      const next = await fetchAllLiveStats({ forceRefresh, skipLocalCache: forceRefresh });
       setState({
         leetcode: next.leetcode || LIVE_SNAPSHOT.leetcode,
         codechef: next.codechef || LIVE_SNAPSHOT.codechef,

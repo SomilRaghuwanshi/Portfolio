@@ -165,34 +165,58 @@ export const SITE_CONTENT = {
       headlineItalic: 'Built through consistency.',
       entries: [
         {
+          id: 'started-cp',
           phase: 'Started competitive programming',
-          date: '',
-          detail: 'Began practicing data structures and algorithms across LeetCode, CodeChef, and Codeforces.',
+          shortLabel: 'Started CP',
+          elevationLabel: 'Base Camp',
+          date: 'Nov 2025',
+          detail:
+            'Began practicing data structures and algorithms consistently across LeetCode, CodeChef, and Codeforces.',
         },
         {
-          phase: 'First contests',
-          date: '',
-          detail: 'Competed in rated rounds across CodeChef (14 contests), LeetCode (28 contests), and Codeforces.',
+          id: 'first-contests',
+          phase: 'First rated contests',
+          shortLabel: 'First Contests',
+          elevationLabel: 'Ridge I',
+          date: 'Dec 2025 – Apr 2026',
+          detail:
+            'Entered rated rounds across CodeChef (Starters 218), Codeforces (Hello 2026), and LeetCode (Weekly Contest 496).',
         },
         {
-          phase: 'Rating climb to 1,832',
-          date: 'Apr – Nov 2026',
-          detail: 'Reached 1,832 LeetCode contest rating (Top 7.21%), 768 problems solved, and a 98-day max streak.',
+          id: 'leetcode-climb',
+          phase: 'LeetCode rating climb',
+          shortLabel: 'Rating Climb',
+          elevationLabel: 'Camp II',
+          date: 'Apr – Dec 2026',
+          detail:
+            'Climbed from 1,485 to 1,874 rating across 32 contests with Knight tier and a 98-day max streak.',
         },
         {
-          phase: 'Building VoteWise AI',
-          date: '',
-          detail: 'Built and deployed VoteWise AI using React, TypeScript, Node.js, PostgreSQL, and AI to turn public election affidavits into clear insights.',
+          id: 'votewise-ai',
+          phase: 'Built VoteWise AI',
+          shortLabel: 'VoteWise AI',
+          elevationLabel: 'High Camp',
+          date: 'Nov – Dec 2026',
+          detail:
+            'Built VoteWise AI (React, TypeScript, Node.js, PostgreSQL, AI) to turn public election affidavits into clear insights.',
         },
         {
-          phase: 'Today',
+          id: 'today-iet',
+          phase: 'Today: B.Tech CS at IET DAVV',
+          shortLabel: 'IET DAVV Today',
+          elevationLabel: 'Summit Ridge',
           date: 'Present',
-          detail: 'B.Tech Computer Science student at IET DAVV (Indore, India) building AI-powered web apps and solving problems daily.',
+          detail:
+            'B.Tech Computer Science student at IET DAVV, Indore — solving problems weekly and building full-stack products.',
         },
         {
-          phase: 'Next',
+          id: 'next-horizon',
+          phase: 'Next: High-impact engineering',
+          shortLabel: 'Next Horizon',
+          elevationLabel: 'Summit',
           date: 'Upcoming',
-          detail: 'Shipping deeper full-stack products and contributing to high-impact engineering teams.',
+          detail:
+            'Building deeper full-stack products and joining high-impact engineering teams.',
         },
       ],
     },

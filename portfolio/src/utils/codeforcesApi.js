@@ -55,8 +55,12 @@ function parseLiveCodeforces(infoData, ratingData, statusData) {
   // Deduplicate solved problems
   const solvedMap = new Map();
   const tagCounts = new Map();
+  let earliestSec = Infinity;
 
   (statusData.result || []).forEach((sub) => {
+    if (sub.creationTimeSeconds && sub.creationTimeSeconds < earliestSec) {
+      earliestSec = sub.creationTimeSeconds;
+    }
     if (sub.verdict === 'OK' && sub.problem) {
       const key = `${sub.problem.contestId || 'gym'}-${sub.problem.index}`;
       if (!solvedMap.has(key)) {
@@ -102,6 +106,9 @@ function parseLiveCodeforces(infoData, ratingData, statusData) {
     contribution: user.contribution ?? 0,
     contests: contests.length || CODEFORCES_STATIC.contests,
     solvedCount: solvedMap.size,
+    earliestSubmissionDate: Number.isFinite(earliestSec)
+      ? formatUnixDate(earliestSec)
+      : CODEFORCES_STATIC.earliestSubmissionDate || null,
     difficultyBuckets,
     topTopics: topTopics.length ? topTopics : CODEFORCES_STATIC.topTopics,
     ratingHistory: contests.length ? contests : CODEFORCES_STATIC.ratingHistory,

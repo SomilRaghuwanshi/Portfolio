@@ -397,7 +397,9 @@ function DetailedPlatformView({ platformKey, leetcode, codechef, cfData, cfLoadi
                   ? 'Live API'
                   : data.source === 'cached'
                     ? 'Cached'
-                    : 'Auto-synced'}
+                    : data.source === 'manual'
+                      ? 'Manual JSON'
+                      : 'Saved snapshot'}
               </span>
             </div>
             <p className="font-mono text-sm lg:text-[11px] text-muted mt-1">

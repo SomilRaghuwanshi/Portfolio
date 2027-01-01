@@ -10,7 +10,25 @@ const MotionContext = createContext({
 const STORAGE_KEY = 'somil_motion_enabled';
 
 export function MotionProvider({ children }) {
-  const prefersReduced = useReducedMotion();
+  const framerReduced = useReducedMotion();
+  const [mediaReduced, setMediaReduced] = useState(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => setMediaReduced(mq.matches);
+    onChange();
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    }
+    mq.addListener(onChange);
+    return () => mq.removeListener(onChange);
+  }, []);
+
   const [motionEnabled, setMotionEnabled] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -29,7 +47,7 @@ export function MotionProvider({ children }) {
   }, [motionEnabled]);
 
   const toggleMotion = () => setMotionEnabled((prev) => !prev);
-  const isMotionDisabled = Boolean(prefersReduced) || !motionEnabled;
+  const isMotionDisabled = Boolean(framerReduced) || mediaReduced || !motionEnabled;
 
   return (
     <MotionContext.Provider value={{ motionEnabled, isMotionDisabled, toggleMotion }}>

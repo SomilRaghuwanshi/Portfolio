@@ -278,9 +278,13 @@ export function parseCodeforcesResponse(
   const solvedMap = new Map();
   const tagCounts = new Map();
   const dayCounts = new Map();
+  let earliestSec = Infinity;
 
   for (const sub of statusData?.result || []) {
     if (sub.creationTimeSeconds) {
+      if (sub.creationTimeSeconds < earliestSec) {
+        earliestSec = sub.creationTimeSeconds;
+      }
       const day = toIsoDate(sub.creationTimeSeconds, true);
       dayCounts.set(day, (dayCounts.get(day) || 0) + 1);
     }
@@ -335,6 +339,7 @@ export function parseCodeforcesResponse(
     contribution: Number(user.contribution ?? 0),
     contests: contests.length,
     solvedCount: solvedMap.size,
+    earliestSubmissionDate: Number.isFinite(earliestSec) ? toIsoDate(earliestSec, true) : null,
     difficultyBuckets,
     rankBands: [
       { label: 'Newbie', y1: 0, y2: 1199 },
@@ -541,6 +546,7 @@ export function parseGitHubResponse(user, repos, username = PLATFORM_HANDLES.git
     forks: Number(r.forks_count || 0),
     language: r.language || '',
     topics: Array.isArray(r.topics) ? r.topics : [],
+    createdAt: r.created_at ? r.created_at.slice(0, 10) : '',
     pushedAt: r.pushed_at ? r.pushed_at.slice(0, 10) : '',
     updatedAt: r.updated_at ? r.updated_at.slice(0, 10) : '',
   }));
