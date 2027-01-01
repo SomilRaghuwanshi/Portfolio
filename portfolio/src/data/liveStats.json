@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "syncedAt": "2027-01-01T09:09:07.300Z",
   "syncStatus": {
     "leetcode": {
@@ -18,6 +19,25 @@
     "github": {
       "ok": true,
       "syncedAt": "2027-01-01T09:09:07.300Z"
+=======
+  "syncedAt": "2027-01-01T04:13:09.926Z",
+  "syncStatus": {
+    "leetcode": {
+      "ok": true,
+      "syncedAt": "2027-01-01T04:13:09.926Z"
+    },
+    "codechef": {
+      "ok": true,
+      "syncedAt": "2027-01-01T04:13:09.926Z"
+    },
+    "codeforces": {
+      "ok": true,
+      "syncedAt": "2027-01-01T04:13:09.926Z"
+    },
+    "github": {
+      "ok": true,
+      "syncedAt": "2027-01-01T04:13:09.926Z"
+>>>>>>> 784cabaac292471f74bb7d76d6c8b32bc25aeb9d
     }
   },
   "leetcode": {
@@ -2164,21 +2184,21 @@
     "platform": "CodeChef",
     "username": "somilraghu1",
     "url": "https://www.codechef.com/users/somilraghu1",
-    "lastUpdated": "2026-12-31",
-    "rating": 1475,
+    "lastUpdated": "2027-01-01",
+    "rating": 1462,
     "division": "Div 3",
-    "maxRating": 1502,
+    "maxRating": 1462,
     "stars": 2,
     "league": "Bronze",
-    "globalRank": 28646,
-    "countryRank": 27242,
-    "contests": 17,
+    "globalRank": 30837,
+    "countryRank": 29309,
+    "contests": 14,
     "totalSolved": 340,
     "latestContest": {
-      "name": "Starters 271(Rated)",
-      "rank": 1460,
-      "change": "-2",
-      "date": "2026-12-30"
+      "name": "Starters 267(Rated)",
+      "rank": 574,
+      "change": "+30",
+      "date": "2026-12-02"
     },
     "ratingHistory": [
       {
@@ -2278,27 +2298,6 @@
         "rank": 574,
         "delta": "+30",
         "rating": 1462
-      },
-      {
-        "contest": "Starters 269(Rated)",
-        "date": "2026-12-16",
-        "rank": 383,
-        "delta": "+40",
-        "rating": 1502
-      },
-      {
-        "contest": "Starters 270(Rated)",
-        "date": "2026-12-23",
-        "rank": 1166,
-        "delta": "-25",
-        "rating": 1477
-      },
-      {
-        "contest": "Starters 271(Rated)",
-        "date": "2026-12-30",
-        "rank": 1460,
-        "delta": "-2",
-        "rating": 1475
       }
     ],
     "starBands": [
@@ -2381,11 +2380,6 @@
       }
     ],
     "heatmap": [
-      {
-        "date": "2026-01-02",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2026-01-03",
         "count": 0,
@@ -4198,6 +4192,11 @@
       },
       {
         "date": "2026-12-31",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2027-01-01",
         "count": 0,
         "level": 0
       }
