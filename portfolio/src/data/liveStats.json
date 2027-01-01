@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2027-01-01T09:09:07.300Z",
+  "syncedAt": "2027-01-01T19:08:23.879Z",
   "syncStatus": {
     "leetcode": {
       "ok": true,
-      "syncedAt": "2027-01-01T09:09:07.300Z"
+      "syncedAt": "2027-01-01T19:08:23.879Z"
     },
     "codechef": {
       "ok": true,
@@ -13,11 +13,11 @@
     },
     "codeforces": {
       "ok": true,
-      "syncedAt": "2027-01-01T09:09:07.300Z"
+      "syncedAt": "2027-01-01T19:08:23.879Z"
     },
     "github": {
       "ok": true,
-      "syncedAt": "2027-01-01T09:09:07.300Z"
+      "syncedAt": "2027-01-01T19:08:23.879Z"
     }
   },
   "leetcode": {
@@ -28,16 +28,16 @@
     "lastUpdated": "2027-01-01",
     "contestRating": 1874,
     "maxRating": 1874,
-    "topPercent": 5.62,
-    "globalRank": 49235,
-    "globalTotal": 897632,
+    "topPercent": 5.63,
+    "globalRank": 49367,
+    "globalTotal": 899091,
     "contestsAttended": 32,
-    "profileRank": 66060,
+    "profileRank": 65876,
     "solved": {
       "easy": 274,
       "medium": 501,
-      "hard": 53,
-      "total": 828
+      "hard": 54,
+      "total": 829
     },
     "totals": {
       "easy": 983,
@@ -65,8 +65,8 @@
         "detail": "Earned 2026-04-20"
       }
     ],
-    "submissionsPastYear": 1810,
-    "activeDays": 312,
+    "submissionsPastYear": 1813,
+    "activeDays": 311,
     "maxStreak": 98,
     "ratingHistory": [
       {
@@ -304,7 +304,7 @@
     "topTopics": [
       {
         "name": "Array",
-        "count": 456
+        "count": 457
       },
       {
         "name": "String",
@@ -332,7 +332,7 @@
       },
       {
         "name": "Dynamic Programming",
-        "count": 80
+        "count": 81
       }
     ],
     "heatmap": [
@@ -2153,8 +2153,8 @@
       },
       {
         "date": "2027-01-01",
-        "count": 8,
-        "level": 3
+        "count": 11,
+        "level": 4
       }
     ],
     "source": "snapshot"
@@ -2164,21 +2164,21 @@
     "platform": "CodeChef",
     "username": "somilraghu1",
     "url": "https://www.codechef.com/users/somilraghu1",
-    "lastUpdated": "2027-01-01",
-    "rating": 1462,
+    "lastUpdated": "2026-12-31",
+    "rating": 1475,
     "division": "Div 3",
-    "maxRating": 1462,
+    "maxRating": 1502,
     "stars": 2,
     "league": "Bronze",
-    "globalRank": 30837,
-    "countryRank": 29309,
-    "contests": 14,
+    "globalRank": 28646,
+    "countryRank": 27242,
+    "contests": 17,
     "totalSolved": 340,
     "latestContest": {
-      "name": "Starters 267(Rated)",
-      "rank": 574,
-      "change": "+30",
-      "date": "2026-12-02"
+      "name": "Starters 271(Rated)",
+      "rank": 1460,
+      "change": "-2",
+      "date": "2026-12-30"
     },
     "ratingHistory": [
       {
@@ -2278,6 +2278,27 @@
         "rank": 574,
         "delta": "+30",
         "rating": 1462
+      },
+      {
+        "contest": "Starters 269(Rated)",
+        "date": "2026-12-16",
+        "rank": 383,
+        "delta": "+40",
+        "rating": 1502
+      },
+      {
+        "contest": "Starters 270(Rated)",
+        "date": "2026-12-23",
+        "rank": 1166,
+        "delta": "-25",
+        "rating": 1477
+      },
+      {
+        "contest": "Starters 271(Rated)",
+        "date": "2026-12-30",
+        "rank": 1460,
+        "delta": "-2",
+        "rating": 1475
       }
     ],
     "starBands": [
@@ -2360,6 +2381,11 @@
       }
     ],
     "heatmap": [
+      {
+        "date": "2026-01-02",
+        "count": 0,
+        "level": 0
+      },
       {
         "date": "2026-01-03",
         "count": 0,
@@ -4172,11 +4198,6 @@
       },
       {
         "date": "2026-12-31",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2027-01-01",
         "count": 0,
         "level": 0
       }
