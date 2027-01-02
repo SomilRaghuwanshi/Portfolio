@@ -1,7 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import ScrollProgressBar from './components/ScrollProgressBar';
 import SectionTitle from './components/SectionTitle';
 import PerspectiveSwitcher from './components/PerspectiveSwitcher';
 import MarqueeStrip from './components/MarqueeStrip';
@@ -177,7 +176,6 @@ function AppContent() {
     <MotionProvider>
       <PageLoader />
       <div className="min-h-screen bg-transparent text-ink flex flex-col overflow-x-clip">
-        <ScrollProgressBar />
         <Navbar activeNav={activeNav} onNavigate={handleNavigate} />
 
         {isCaseStudy ? (
